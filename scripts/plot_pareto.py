@@ -26,9 +26,9 @@ from cacheverifier.metrics.pareto import ParetoPoint, pareto_frontier
 GROUP_LABELS = {
     "A": "A: Static Threshold (GPTCache-style)",
     "B": "B: Adaptive Threshold (vCache-style)",
-    "C": "C: Synchronous Krites",
-    "D": "D: This proposal",
-    "E": "E: Fine-tuned verifier",
+    "C": "C: Synchronous + oracle verifier",
+    "D": "D: Synchronous + off-the-shelf verifier",
+    "E": "E: Synchronous + fine-tuned verifier",
 }
 
 

@@ -14,7 +14,7 @@ English | [简体中文](README_ZH.md)
 > hit-rate / error-rate trade-off. Code, configs and every reported result are here;
 > the hosted version is [CacheVerifier](https://www.cacheverifier.com).
 
-![Hit-rate vs. error-rate Pareto frontier on LmArena: static threshold, adaptive threshold, oracle verifier, off-the-shelf verifier, and domain-fine-tuned verifier](results/lmarena_pareto_full_with_finetune.png)
+![Hit-rate vs. error-rate Pareto frontier on LmArena: static threshold, adaptive threshold, oracle verifier, off-the-shelf verifier, and domain-fine-tuned verifier](results/paper_core_fig3_lmarena_E.png)
 
 ## Findings
 
@@ -29,7 +29,7 @@ English | [简体中文](README_ZH.md)
 
 | Paper | Question | DOI | Read |
 |---|---|---|---|
-| Part I: Core findings | Does a real verifier help, and when? | [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [EN](PAPER_CORE_STANDALONE_EN.md) · [中文](PAPER_CORE_STANDALONE.md) |
+| Core: Synchronous Verified Semantic Caching | Does a real verifier help, and when? | [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [EN](PAPER_CORE_STANDALONE_EN.md) · [中文](PAPER_CORE_STANDALONE.md) |
 | B: Finite-sample risk control | Can the error rate be certified, and what does it cost? | [10.5281/zenodo.22663724](https://doi.org/10.5281/zenodo.22663724) | [EN](PAPER_B_FORMAL_RISK_CONTROL_EN.md) · [中文](PAPER_B_FORMAL_RISK_CONTROL.md) |
 | C: Adversarial robustness | What fools it, and how much does training fix? | [10.5281/zenodo.22661311](https://doi.org/10.5281/zenodo.22661311) | [EN](PAPER_C_ADVERSARIAL_ROBUSTNESS_EN.md) · [中文](PAPER_C_ADVERSARIAL_ROBUSTNESS.md) |
 | D: Integration & non-stationarity | Which signals help online, and how to adapt to drift? | [10.5281/zenodo.22665784](https://doi.org/10.5281/zenodo.22665784) | [EN](PAPER_D_INTEGRATION_NONSTATIONARY_EN.md) · [中文](PAPER_D_INTEGRATION_NONSTATIONARY.md) |
@@ -63,13 +63,12 @@ Oracle ceiling (upper bound on the mechanism, both benchmark datasets): **+20–
   [`PAPER_EN.md`](PAPER_EN.md)); read them as benchmark-label figures for
   relative comparison. Matched-error-rate comparisons are unaffected.
 - **Group B: adaptive threshold with a formal guarantee (§5.2).** The
-  faithfully-ported vCache algorithm drives hit rate to near zero
-  (0.02%–0.69%) while keeping error rate far below its target δ — a
-  structural cost of requiring the same cache entry to be hit ≥6 times
-  before it can be exploited. **[2026-08-17]** A porting bug (missing two
-  bootstrap seed observations the official code pre-seeds) meant the
-  official algorithm only needs 4, not 6; after the fix, hit rate rises
-  **4.4x–29.1x** across all three datasets with the guarantee still intact.
+  faithfully-ported vCache algorithm keeps error rate far below its target
+  δ, but its hit rate stays at a few percent at most (1.21–3.57% on
+  LmArena, 0.80–3.06% on SearchQueries, 0.12–0.91% on Quora): a cache
+  entry can only be exploited after it has collected 4 real observations
+  of its own (plus vCache's two built-in seed observations), and most
+  entries never do.
 - **Group C: the oracle ceiling (§5.3).** A perfect verifier delivers
   **+20.6pp** (LmArena) / **+27.9pp** (SearchQueries) hit rate at matched
   error rate over the static-threshold frontier — proof the mechanism has
@@ -88,15 +87,13 @@ Oracle ceiling (upper bound on the mechanism, both benchmark datasets): **+20–
   said SearchQueries "reverses to 6/6 wins (+0.78pp to +3.67pp)" under
   honest calibration; that came from an evaluation-set mismatch and is
   withdrawn.
-- **The latency cost of going synchronous (§5.5).** The paper's original
-  70ms oracle-latency modeling assumption undershot a real measurement by
-  **~24x** (1687.8ms mean, DeepSeek as a stand-in for GPT-4.1-nano) —
-  later found to be mostly international-network overhead rather than
-  generation time. A same-region, connection-reused, no-GPU cross-encoder
-  deployment instead measures **p50 ~33ms / p95 ~44ms** full server-side
-  latency — the two numbers bound the real cost depending on whether the
-  gray zone is judged by an LLM or a scoring model.
-- **Group E: fine-tuning closes the gap (§5.6).** Fine-tuning the same
+- **The latency cost of going synchronous (§5.5).** A co-located,
+  CPU-only cross-encoder measures **p50 ~33ms / p95 ~44ms** per call on
+  the full server stack, about 9–19ms added per request at the highest
+  gray-zone call rates. The oracle's 70ms is a modeling assumption for an
+  API-hosted LLM judge; a real LLM judge's latency depends on the model,
+  the provider and the network path.
+- **Group E: fine-tuning narrows the gap (§5.6).** Fine-tuning the same
   base verifier on a dataset's own gray-zone labels (which the online
   system already produces for free) turns LmArena's fragile result into
   one that strictly dominates the static-threshold frontier, and turns
@@ -109,22 +106,23 @@ Oracle ceiling (upper bound on the mechanism, both benchmark datasets): **+20–
   fine-tuning recipe tolerates up to ~30% label noise before turning
   harmful (consistent across all three datasets after a data-defect
   correction), needs up to ~1,000 in-domain examples on the hardest
-  dataset before it helps, and shows only mild continued decay
-  over time — not zero, but not alarming either.
+  dataset before it helps, and as traffic drifts away from its training
+  window it loses most of its same-window gain in the first step, then
+  holds steady.
 - **A genuine production counter-example (§5.8).** On real, multi-year
   customer-support Twitter traffic (Kaggle, Axelbrooke 2017), one of two
   brands (comcastcares) shows fine-tuning turning *harmful* at every noise
   level, cold-start size, and drift distance tested — traced to a single
   monitorable cause: the gray-zone positive rate itself drifting 5x
   between the training and deployment windows, not label quality or data
-  quantity. §5.9's change-point monitor catches this before it does
-  damage.
+  quantity. §5.9's change-point monitor flags this shift from the labels
+  alone.
 
 ## Further ablations (§5.9–§5.25)
 
 - **Drift monitor (§5.9):** two change-point tests on gray-zone labels alone
-  catch the one real-traffic counter-example's degradation before it does
-  damage, with no false alarms on the unaffected brand.
+  flag the shift behind the one real-traffic counter-example partway
+  through the held-out window, with no false alarms on the unaffected brand.
 - **Action-verb bucketing pre-filter (§5.10):** tested and refuted on all
   three datasets.
 - **τ_high sensitivity (§5.11):** **[withdrawn 2026-09-27]** the original
@@ -262,7 +260,7 @@ Why [CacheVerifier](https://www.cacheverifier.com) is built as a loop rather tha
 | Gains depend on the workload; on a real production counter-example, raising the threshold is the better move (§5.8) | The Health Check says so when that's your case, instead of selling you verification |
 | Fine-tuning tolerates realistic label noise, but turns harmful past ~30% (§5.7) | Holds back a fine-tune whose training labels look too noisy, instead of auto-activating it |
 | A calibration-time risk guarantee (CRC) overshoots under real covariate shift (§5.21); online ACI closes it on that benchmark, but not on real Comcast drift (§5.25) | Randomized audits of approved hits measure the live error rate with a conservative (Clopper-Pearson) upper bound; an optional online (ACI) threshold follows the audits |
-| A fine-tune's gain decays mildly over time after deployment, and real traffic can shift outright | Drift monitoring; on Managed plans, scheduled and drift-triggered recalibration on your feedback |
+| A fine-tune loses part of its gain soon after deployment, and real traffic can shift outright | Drift monitoring; on Managed plans, scheduled and drift-triggered recalibration on your feedback |
 
 On top of that, for running a cache after launch: a list of cache entries your feedback
 reports stale or often wrong, and local scoring with your fine-tuned model in your own
@@ -276,7 +274,7 @@ Documents at the top level:
 | File | What it is |
 |---|---|
 | `PAPER_EN.md` · `PAPER.md` · `PAPER_EN.tex` | Full technical report: every experiment, all errata at the top |
-| `PAPER_CORE_STANDALONE_EN.md` · `PAPER_CORE_STANDALONE.md` | Part I, core findings (the shortest entry point) |
+| `PAPER_CORE_STANDALONE_EN.md` · `PAPER_CORE_STANDALONE.md` | Core paper, *Synchronous Verified Semantic Caching: An Empirical Study* (the shortest entry point) |
 | `PAPER_B_FORMAL_RISK_CONTROL*.md` | Paper B, finite-sample risk control |
 | `PAPER_C_ADVERSARIAL_ROBUSTNESS*.md` | Paper C, adversarial robustness |
 | `PAPER_D_INTEGRATION_NONSTATIONARY*.md` | Paper D, integration and non-stationarity |
