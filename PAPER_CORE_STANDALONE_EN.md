@@ -6,6 +6,8 @@
 
 **Date:** 2026-07-26 (revised 2026-11-30)
 
+**arXiv:** [2611.40702](https://arxiv.org/abs/2611.40702)
+
 **Code and full experimental artifacts:** https://github.com/imxinchengyou/CacheVerifier (`cacheverifier/`, `results/`, `configs/`)
 
 **Note:** An earlier technical report (Xin, 2026a) also covered formal risk control, adversarial robustness, and non-stationarity adaptation; those topics are treated in companion papers (Xin, 2026b, 2026c, 2026d). This paper is self-contained. Corrections made since the technical report's first release are summarized in Appendix A.

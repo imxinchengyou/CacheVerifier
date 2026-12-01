@@ -13,6 +13,24 @@ repository-code: "https://github.com/imxinchengyou/CacheVerifier"
 license:
   - "Apache-2.0"
   - "CC-BY-4.0"
+preferred-citation:
+  type: article
+  title: "Synchronous Verified Semantic Caching: An Empirical Study"
+  authors:
+    - family-names: "Xin"
+      given-names: "Chengyou"
+      affiliation: "LoopDot AI Research"
+      orcid: "https://orcid.org/0009-0008-2347-5136"
+    - family-names: "Abouelseoud"
+      given-names: "Maryam Aly Mohamed Aly"
+      affiliation: "Alexandria University"
+  year: 2026
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.40702"
+      description: "arXiv identifier"
+  url: "https://arxiv.org/abs/2611.40702"
 keywords:
   - semantic-caching
   - large-language-models

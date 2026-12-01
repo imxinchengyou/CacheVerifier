@@ -4,6 +4,7 @@
 
 English | [简体中文](README_ZH.md)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.40702-b31b1b.svg)](https://arxiv.org/abs/2611.40702)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21703364.svg)](https://doi.org/10.5281/zenodo.21703364)
 [![PyPI](https://img.shields.io/pypi/v/cacheverifier)](https://pypi.org/project/cacheverifier/)
 [![tests](https://github.com/imxinchengyou/CacheVerifier/actions/workflows/tests.yml/badge.svg)](https://github.com/imxinchengyou/CacheVerifier/actions/workflows/tests.yml)
@@ -27,9 +28,9 @@ English | [简体中文](README_ZH.md)
 
 ## Papers
 
-| Paper | Question | DOI | Read |
+| Paper | Question | arXiv / DOI | Read |
 |---|---|---|---|
-| Core: Synchronous Verified Semantic Caching | Does a real verifier help, and when? | [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [EN](PAPER_CORE_STANDALONE_EN.md) · [中文](PAPER_CORE_STANDALONE.md) |
+| Core: Synchronous Verified Semantic Caching | Does a real verifier help, and when? | [arXiv:2611.40702](https://arxiv.org/abs/2611.40702) · [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [EN](PAPER_CORE_STANDALONE_EN.md) · [中文](PAPER_CORE_STANDALONE.md) |
 | B: Finite-sample risk control | Can the error rate be certified, and what does it cost? | [10.5281/zenodo.22663724](https://doi.org/10.5281/zenodo.22663724) | [EN](PAPER_B_FORMAL_RISK_CONTROL_EN.md) · [中文](PAPER_B_FORMAL_RISK_CONTROL.md) |
 | C: Adversarial robustness | What fools it, and how much does training fix? | [10.5281/zenodo.22661311](https://doi.org/10.5281/zenodo.22661311) | [EN](PAPER_C_ADVERSARIAL_ROBUSTNESS_EN.md) · [中文](PAPER_C_ADVERSARIAL_ROBUSTNESS.md) |
 | D: Integration & non-stationarity | Which signals help online, and how to adapt to drift? | [10.5281/zenodo.22665784](https://doi.org/10.5281/zenodo.22665784) | [EN](PAPER_D_INTEGRATION_NONSTATIONARY_EN.md) · [中文](PAPER_D_INTEGRATION_NONSTATIONARY.md) |
@@ -316,6 +317,23 @@ The Group E fine-tuned verifiers are on the Hugging Face Hub, not in this
 repo — see [`results/PRETRAINED_MODELS.md`](results/PRETRAINED_MODELS.md).
 
 ## Citation
+
+The core paper is on arXiv: *Synchronous Verified Semantic Caching: An Empirical Study*,
+Chengyou Xin (LoopDot AI Research) and Maryam Aly Mohamed Aly Abouelseoud (Alexandria University).
+
+```bibtex
+@misc{xin2026sync,
+  author        = {Xin, Chengyou and Abouelseoud, Maryam Aly Mohamed Aly},
+  title         = {Synchronous Verified Semantic Caching: An Empirical Study},
+  year          = {2026},
+  eprint        = {2611.40702},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.40702}
+}
+```
+
+The full technical report:
 
 Archived on Zenodo with DOI [10.5281/zenodo.21703364](https://doi.org/10.5281/zenodo.21703364)
 (this concept DOI always resolves to the latest version; DOIs for individual versions are listed on the [Zenodo record](https://doi.org/10.5281/zenodo.21703364) under "Versions").
