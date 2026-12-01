@@ -6,6 +6,8 @@
 
 **日期：** 2026-07-26（修订于 2026-11-30）
 
+**arXiv：** [2611.40702](https://arxiv.org/abs/2611.40702)
+
 **代码与完整实验产物：** https://github.com/imxinchengyou/CacheVerifier（`cacheverifier/`、`results/`、`configs/`）
 
 **说明：** 此前的一份技术报告（Xin, 2026a）还涵盖了形式化风险控制、对抗鲁棒性和非平稳性适应，这些主题由几篇姊妹论文分别讨论（Xin, 2026b, 2026c, 2026d）。本文可独立阅读。技术报告首次发布以来所做的更正汇总在附录 A。

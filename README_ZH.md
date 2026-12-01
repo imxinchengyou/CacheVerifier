@@ -4,6 +4,7 @@
 
 [English](README.md) | 简体中文
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.40702-b31b1b.svg)](https://arxiv.org/abs/2611.40702)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21703364.svg)](https://doi.org/10.5281/zenodo.21703364)
 [![PyPI](https://img.shields.io/pypi/v/cacheverifier)](https://pypi.org/project/cacheverifier/)
 [![tests](https://github.com/imxinchengyou/CacheVerifier/actions/workflows/tests.yml/badge.svg)](https://github.com/imxinchengyou/CacheVerifier/actions/workflows/tests.yml)
@@ -25,9 +26,9 @@
 
 ## 论文
 
-| 论文 | 研究问题 | DOI | 阅读 |
+| 论文 | 研究问题 | arXiv / DOI | 阅读 |
 |---|---|---|---|
-| 核心论文:Synchronous Verified Semantic Caching | 真实验证器有没有用、什么时候有用? | [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [中文](PAPER_CORE_STANDALONE.md) · [EN](PAPER_CORE_STANDALONE_EN.md) |
+| 核心论文:Synchronous Verified Semantic Caching | 真实验证器有没有用、什么时候有用? | [arXiv:2611.40702](https://arxiv.org/abs/2611.40702) · [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [中文](PAPER_CORE_STANDALONE.md) · [EN](PAPER_CORE_STANDALONE_EN.md) |
 | B:有限样本风险控制 | 错误率能不能被认证,代价是什么? | [10.5281/zenodo.22663724](https://doi.org/10.5281/zenodo.22663724) | [中文](PAPER_B_FORMAL_RISK_CONTROL.md) · [EN](PAPER_B_FORMAL_RISK_CONTROL_EN.md) |
 | C:对抗鲁棒性 | 什么能骗过它,训练能补上多少? | [10.5281/zenodo.22661311](https://doi.org/10.5281/zenodo.22661311) | [中文](PAPER_C_ADVERSARIAL_ROBUSTNESS.md) · [EN](PAPER_C_ADVERSARIAL_ROBUSTNESS_EN.md) |
 | D:整合与非平稳性 | 哪些信号在线上有用,如何适应漂移? | [10.5281/zenodo.22665784](https://doi.org/10.5281/zenodo.22665784) | [中文](PAPER_D_INTEGRATION_NONSTATIONARY.md) · [EN](PAPER_D_INTEGRATION_NONSTATIONARY_EN.md) |
@@ -155,6 +156,23 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Group E 的微调验证器托管在 Hugging Face Hub,不在这个仓库里——见 [`results/PRETRAINED_MODELS.md`](results/PRETRAINED_MODELS.md)。
 
 ## 引用
+
+核心论文已发表在 arXiv:*Synchronous Verified Semantic Caching: An Empirical Study*,
+作者 Chengyou Xin(LoopDot AI Research)、Maryam Aly Mohamed Aly Abouelseoud(Alexandria University)。
+
+```bibtex
+@misc{xin2026sync,
+  author        = {Xin, Chengyou and Abouelseoud, Maryam Aly Mohamed Aly},
+  title         = {Synchronous Verified Semantic Caching: An Empirical Study},
+  year          = {2026},
+  eprint        = {2611.40702},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.40702}
+}
+```
+
+完整技术报告:
 
 已经在 Zenodo 存档,概念 DOI(始终指向最新版本): [10.5281/zenodo.21703364](https://doi.org/10.5281/zenodo.21703364)
 (各个版本的 DOI 列在 [Zenodo 记录页](https://doi.org/10.5281/zenodo.21703364) 的 "Versions" 一栏)。
