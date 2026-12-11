@@ -328,6 +328,24 @@ S3b 在 Quora、SearchQueries 上与 S3a 完全相同，在 LmArena 上只在小
   L 随 log log T 增长，所以速率是 Õ(1/√T)，而不是全反馈时的 O(1/T)。审计率 p 越低，常数越大。
 - **实际送出的风险**满足同一个上界。
 
+**与标签高效预测的关系，以及速率的阶。** 本节的反馈结构是标签高效预测（Cesa-Bianchi, Lugosi & Stoltz, 2005）与 apple tasting（Helmbold, Littlestone & Long, 2000）的一个变体。
+
+与标签高效预测相比：
+- 拒绝轮的标签免费得到，不占审计预算；
+- 只有放行轮需要付费查询；
+- 目标是长期平均风险约束，而不是相对最佳专家的 regret。
+
+与 apple tasting 相比，提供标签的是拒绝动作，而不是接受动作。
+
+速率的阶与标签高效预测的已知结果一致：
+- **上界**：Cesa-Bianchi 等（2005）的 Theorem 10 给出了依赖最佳专家累计损失 L\* 的一阶界，主项为 √((n/m)·L\*·ln N)，其中 m 为查询次数（oblivious 对手；对非 oblivious 对手，ln N 换成 ln(Nn)）。代入 L\* ≈ αT、m ≈ pT，逐轮即 √(α/(pT))，与推论 2 的主项同阶。
+- **下界**：同文 Theorem 13 用 Bernoulli(1/2) 对 Bernoulli(1/2 − ε) 的构造，证明了 n·√(ln(N−1)/m) 的下界。把 1/2 换成 α 后，单个被审计样本的 KL 散度约为 ε²/α，按同一论证即得逐轮 Ω(√(α/(pT))) 的同阶下界（标准改写，本文不展开）。
+
+因此，推论 2 的速率除对数因子与常数外不可改进。本节的贡献不在速率本身，而在三点：
+1. 把这一速率放到风险约束加自适应阈值的形式下；
+2. 处理拒绝侧免费标签与已知审计概率的结构；
+3. 给出对时间一致成立的高概率界。
+
 **对已发表结果的更正**：Zhao 等（ICLR 2025，arXiv:2410.08852 v2）的 IQT 与 IACI 和本节的纯逆概率加权版本结构相同，用的都是 obs_t/p_t 加权的更新。它们的 Prop 1 写的是"对所有 T ≥ 1"，Prop 2 写的是"以概率 1，对所有 T"，都声称实际误覆盖率与目标的偏差不超过 O(1/T)。这个确定性形式不成立。问题出在其附录式 (9) 与式 (43)：在以全部 err_t（包括未来的）为条件取期望时，仍把 obs_t 当成概率为 p_t 的独立伯努利变量。但未来的 err 取决于阈值，阈值又取决于过去的 obs，所以以未来的 err 为条件后，obs_t 不再独立。他们的论证实际能界住的只是加权估计的平均（对应本节证明要点第 1 步），它与真实误覆盖率之间差一个 O(1/√T) 的鞅项。
 
 逐项按论文的更新式和界的公式复现（α = 0.1，γ = 0.01，分数为 i.i.d. Uniform(0,1)，每格 1000 次；`scripts/iaci_bound_counterexample.py`，结果 `results/iaci_bound_counterexample.json`），违反率如下：
@@ -428,3 +446,5 @@ S3b 在 Quora、SearchQueries 上与 S3a 完全相同，在 LmArena 上只在小
 - Zhao, M., Simmons, R., Admoni, H., Ramdas, A., & Bajcsy, A. (2025). Conformalized interactive imitation learning: Handling expert shift and intermittent feedback. *International Conference on Learning Representations (ICLR 2025)*. arXiv:2410.08852.
 - Freedman, D. A. (1975). On tail probabilities for martingales. *The Annals of Probability*, 3(1), 100–118.
 - Tropp, J. A. (2011). Freedman's inequality for matrix martingales. *Electronic Communications in Probability*, 16, 262–270.
+- Cesa-Bianchi, N., Lugosi, G., & Stoltz, G. (2005). Minimizing regret with label efficient prediction. *IEEE Transactions on Information Theory*, 51(6), 2152–2162.
+- Helmbold, D. P., Littlestone, N., & Long, P. M. (2000). Apple tasting. *Information and Computation*, 161(2), 85–139.

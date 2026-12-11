@@ -345,6 +345,24 @@ The full proof is in `AUDITED_ACI_PROOF_DRAFT.md` §1–§5 (Chinese).
   L grows like log log T, so the rate is Õ(1/√T), not the O(1/T) of full feedback. The lower the audit rate p, the larger the constant.
 - **Served risk** satisfies the same bound.
 
+**Relation to label-efficient prediction, and the order of the rate.** The feedback structure in this section is a variant of label-efficient prediction (Cesa-Bianchi, Lugosi & Stoltz, 2005) and of apple tasting (Helmbold, Littlestone & Long, 2000).
+
+Compared with label-efficient prediction:
+- labels on reject rounds come free and do not use the audit budget;
+- only approve rounds need paid queries;
+- the target is a long-run average risk constraint, not regret against the best expert.
+
+Compared with apple tasting, the label comes from rejecting rather than from accepting.
+
+The order of the rate matches known label-efficient results:
+- **Upper bound.** Theorem 10 of Cesa-Bianchi et al. (2005) gives a first-order bound in the best expert's cumulative loss L\*, with leading term √((n/m)·L\*·ln N), where m is the number of queries (oblivious adversary; ln N becomes ln(Nn) for a non-oblivious one). With L\* ≈ αT and m ≈ pT this is √(α/(pT)) per round, the same order as the leading term of Corollary 2.
+- **Lower bound.** Their Theorem 13 proves a lower bound of n·√(ln(N−1)/m) using a Bernoulli(1/2) vs. Bernoulli(1/2 − ε) construction. Replacing 1/2 with α makes the KL divergence per audited sample about ε²/α, and the same argument gives a per-round lower bound of the same order, Ω(√(α/(pT))). This is a standard adaptation, not worked out here.
+
+So the rate of Corollary 2 cannot be improved beyond logarithmic factors and constants. This section's contribution is not the rate itself but three things:
+1. putting the rate in a risk-constraint form with an adaptive threshold;
+2. handling free reject-side labels together with a known audit probability;
+3. giving a high-probability bound that holds uniformly in time.
+
 **Correction to a published result.** The IQT and IACI algorithms of Zhao et al. (ICLR 2025, arXiv:2410.08852 v2) have the same structure as this section's plain-IPW version: both use updates weighted by obs_t/p_t. Their Prop 1 states "for all T ≥ 1" and their Prop 2 states "with probability one, for all T" that the realized miscoverage deviates from target by at most O(1/T). This deterministic form does not hold. The problem is in their appendix equations (9) and (43): when taking expectations conditional on all err_t (including future ones), obs_t is still treated as an independent Bernoulli(p_t) variable. But future err depends on the threshold, which depends on past obs, so conditional on future err, obs_t is no longer independent. What their argument actually bounds is the average of the weighted estimate (step 1 of the proof outline above), which differs from the true miscoverage by an O(1/√T) martingale term.
 
 Reproducing their update rules and claimed bounds term by term (α = 0.1, γ = 0.01, i.i.d. Uniform(0,1) scores, 1000 runs per cell; `scripts/iaci_bound_counterexample.py`, results in `results/iaci_bound_counterexample.json`) gives these violation rates:
@@ -445,3 +463,5 @@ This paper's experimental setup builds directly on the main paper and on the dat
 - Zhao, M., Simmons, R., Admoni, H., Ramdas, A., & Bajcsy, A. (2025). Conformalized interactive imitation learning: Handling expert shift and intermittent feedback. *International Conference on Learning Representations (ICLR 2025)*. arXiv:2410.08852.
 - Freedman, D. A. (1975). On tail probabilities for martingales. *The Annals of Probability*, 3(1), 100–118.
 - Tropp, J. A. (2011). Freedman's inequality for matrix martingales. *Electronic Communications in Probability*, 16, 262–270.
+- Cesa-Bianchi, N., Lugosi, G., & Stoltz, G. (2005). Minimizing regret with label efficient prediction. *IEEE Transactions on Information Theory*, 51(6), 2152–2162.
+- Helmbold, D. P., Littlestone, N., & Long, P. M. (2000). Apple tasting. *Information and Computation*, 161(2), 85–139.
