@@ -353,7 +353,7 @@ Archived on Zenodo with DOI [10.5281/zenodo.21703364](https://doi.org/10.5281/ze
 
 Groups A/B of this work build directly on public benchmarks and reference
 code from the **vCache** project (L. G. Schroeder, A. Desai, A. Cuadron,
-K. Chu, S. Liu, M. Zhao, S. Krusche, A. Kemper, I. Stoica, M. Zaharia, and
+K. Chu, S. Liu, M. Zhao, S. Krusche, A. Kemper, M. Zaharia, and
 J. E. Gonzalez) — the SemCacheLmArena/SemCacheSearchQueries datasets, the
 static-threshold grid, and the `VerifiedDecisionPolicy` this paper ports
 line-by-line. Sections 5.6 and 5.8 further build on **Quora Question
