@@ -659,7 +659,7 @@ Chengyou Xin develops and operates CacheVerifier (https://www.cacheverifier.com)
 
 ## Acknowledgments
 
-Groups A/B of this paper build directly on vCache's public benchmarks and reference implementation: the SemCacheLmArena and SemCacheSearchQueries datasets, the `STATIC_THRESHOLDS`/`DELTAS` grids used in Groups A/B, and the `VerifiedDecisionPolicy` this paper ports line-by-line in Group B are all from the vCache project. This paper's evaluation framework would not have been possible without this public infrastructure. Thanks to the vCache authors — L. G. Schroeder, A. Desai, A. Cuadron, K. Chu, S. Liu, M. Zhao, S. Krusche, A. Kemper, I. Stoica, M. Zaharia, and J. E. Gonzalez — for open-sourcing it.
+Groups A/B of this paper build directly on vCache's public benchmarks and reference implementation: the SemCacheLmArena and SemCacheSearchQueries datasets, the `STATIC_THRESHOLDS`/`DELTAS` grids used in Groups A/B, and the `VerifiedDecisionPolicy` this paper ports line-by-line in Group B are all from the vCache project. This paper's evaluation framework would not have been possible without this public infrastructure. Thanks to the vCache authors — L. G. Schroeder, A. Desai, A. Cuadron, K. Chu, S. Liu, M. Zhao, S. Krusche, A. Kemper, M. Zaharia, and J. E. Gonzalez — for open-sourcing it.
 
 Sections 5.6 and 5.8's experiments likewise build directly on two other public datasets: Quora Question Pairs (Iyer, Dandekar, & Csernai, 2017) and the Kaggle "Customer Support on Twitter" dataset (Axelbrooke, 2017). Thanks to the creators of both.
 
@@ -668,7 +668,7 @@ Sections 5.6 and 5.8's experiments likewise build directly on two other public d
 ## References
 
 - Bang, F. (2023). GPTCache: An open-source semantic cache for LLM applications enabling faster answers and cost savings. *NLP-OSS 2023*.
-- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Stoica, I., Zaharia, M., & Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. *arXiv:2502.03771*.
+- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., & Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. *arXiv:2502.03771*.
 - Singh, A. K., Wang, H., Attaluri, S., Chiam, T., & Zhu, W. (2026). Asynchronous Verified Semantic Caching for Tiered LLM Architectures. *arXiv:2602.13165*.
 - Baral, A., Ralev, R., Zhechev, I. S., Rajamohan, S., & Agarwal, J. (2026). Closing the Operational Gap in Semantic Caching. *EMNLP 2026 Industry Track*; *arXiv:2606.19719* (v4; v1, 18 Jun 2026, was titled "Closing the Calibration Gap in Semantic Caching").
 - Gill, W., Cechmanek, J., Hutcherson, T., Rajamohan, S., Agarwal, J., Gulzar, M. A., Singh, M., & Dion, B. (2025). Advancing Semantic Caching for LLMs with Domain-Specific Embeddings and Synthetic Data. *arXiv:2504.02268*.

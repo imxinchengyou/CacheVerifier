@@ -378,7 +378,7 @@ S3b 在 Quora、SearchQueries 上与 S3a 完全相同，在 LmArena 上只在小
 **审阅状态**：定理与证明经过一次独立审稿。审稿人是一个不带上下文的模型代理，只拿到设定、算法、假设、引理和定理，看不到本文的结论。它判定引理与定理正确，并自行构造了 4 种对手做模拟，包括利用过去审计结果的自适应对手：在所有 t ≤ T 上都没有违反，最接近时余量为 17.9 个错误数。它指出推论 2 原稿的近似 V_T ≈ Tα(1−p)/p 是启发式的，本节已改为上面的自约束论证。这次审稿只算筛查，**尚未经人类审稿**。
 
 **局限性**：
-1. **保证是相对于标签源的。** 生产中拒绝和审计的标签通常由 LLM 判官比对新旧答案得到，所以界控制的是"判官认为的错误率"。论文 D §4.1 的人工复核显示，判官与 benchmark 标签在 LmArena 上的错误量级相近（36% 对 48%）。
+1. **保证是相对于标签源的。** 生产中拒绝和审计的标签通常由 LLM 判官比对新旧答案得到，所以界控制的是"判官认为的错误率"。论文 D §4.1 对 LmArena 上判官与 benchmark 标签意见不一致的 77 条做了全文复核：benchmark 标签错 36%，判官错 48%，两者可靠性相近。
 2. **只是单侧保证，而且是长期平均。** 定理不保证命中率。前面一段的错误可以被后面的低错误平均掉，所以它不保证每个时段都安全。每次部署都成立的保证需要另外的假设（见第 7 节未来工作）。
 3. **界的常数偏松**（合成流上 0.086 对 p95 的 0.057）。可以换成时间一致的经验 Bernstein 界来收紧，没有做。
 4. **标签即时到达。** 审计标签延迟到达的情形没有处理。
@@ -441,7 +441,7 @@ S3b 在 Quora、SearchQueries 上与 S3a 完全相同，在 LmArena 上只在小
 - Xin, C. (2026). 语义缓存中的同步在线验证门禁：一项实证研究 —— 第一部分：核心发现与 Go/No-Go 判定. Zenodo. https://doi.org/10.5281/zenodo.22660440（主论文）。
 - Xin, C. (2026). 语义缓存验证器的对抗鲁棒性：红队测试暴露的缺口与训练时的部分修复. Zenodo. https://doi.org/10.5281/zenodo.22661311（姊妹论文，论文 C）。
 - Angelopoulos, A. N., Bates, S., Fisch, A., Lei, L., & Schuster, T. (2024). Conformal risk control. *International Conference on Learning Representations (ICLR 2024)*. arXiv:2208.02814.
-- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Stoica, I., Zaharia, M., & Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. *arXiv:2502.03771*.
+- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., & Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. *arXiv:2502.03771*.
 - Gibbs, I., & Candès, E. (2021). Adaptive conformal inference under distribution shift. *Advances in Neural Information Processing Systems (NeurIPS 2021)*. arXiv:2106.00170.
 - Zhao, M., Simmons, R., Admoni, H., Ramdas, A., & Bajcsy, A. (2025). Conformalized interactive imitation learning: Handling expert shift and intermittent feedback. *International Conference on Learning Representations (ICLR 2025)*. arXiv:2410.08852.
 - Freedman, D. A. (1975). On tail probabilities for martingales. *The Annals of Probability*, 3(1), 100–118.

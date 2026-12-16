@@ -1220,7 +1220,7 @@ Krites 论文预判同步验证会"增加延迟、侵蚀缓存收益",但未实�
 
 ## 致谢
 
-本文的 Group A/B 直接建立在 vCache 公开的 benchmark 和参考实现之上:SemCacheLmArena、SemCacheSearchQueries 两个数据集,Group A/B 所用的 `STATIC_THRESHOLDS`/`DELTAS` 网格,以及 Group B 逐行复刻的 `VerifiedDecisionPolicy`,均来自 vCache 项目。没有这些公开的基础设施,本文的评测框架无法成立。感谢 vCache 的作者们——L. G. Schroeder、A. Desai、A. Cuadron、K. Chu、S. Liu、M. Zhao、S. Krusche、A. Kemper、I. Stoica、M. Zaharia、J. E. Gonzalez——把这些工作开源出来。
+本文的 Group A/B 直接建立在 vCache 公开的 benchmark 和参考实现之上:SemCacheLmArena、SemCacheSearchQueries 两个数据集,Group A/B 所用的 `STATIC_THRESHOLDS`/`DELTAS` 网格,以及 Group B 逐行复刻的 `VerifiedDecisionPolicy`,均来自 vCache 项目。没有这些公开的基础设施,本文的评测框架无法成立。感谢 vCache 的作者们——L. G. Schroeder、A. Desai、A. Cuadron、K. Chu、S. Liu、M. Zhao、S. Krusche、A. Kemper、M. Zaharia、J. E. Gonzalez——把这些工作开源出来。
 
 5.6 节和 5.8 节的实验也直接建立在另外两个公开数据集之上:Quora Question Pairs(Iyer, Dandekar, & Csernai, 2017)和 Kaggle "Customer Support on Twitter" 数据集(Axelbrooke, 2017)。感谢这两个数据集的发布者。
 
@@ -1229,7 +1229,7 @@ Krites 论文预判同步验证会"增加延迟、侵蚀缓存收益",但未实�
 ## 参考文献
 
 - Bang, F. (2023). GPTCache: An open-source semantic cache for LLM applications enabling faster answers and cost savings. *NLP-OSS 2023*.
-- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Stoica, I., Zaharia, M., & Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. *arXiv:2502.03771*.
+- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., & Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. *arXiv:2502.03771*.
 - Singh, A. K., Wang, H., Attaluri, S., Chiam, T., & Zhu, W. (2026). Asynchronous Verified Semantic Caching for Tiered LLM Architectures. *arXiv:2602.13165*.
 - Baral, A., Ralev, R., Zhechev, I. S., Rajamohan, S., & Agarwal, J. (2026). Closing the Operational Gap in Semantic Caching. *EMNLP 2026 Industry Track*; *arXiv:2606.19719* (v4; v1, 18 Jun 2026, was titled "Closing the Calibration Gap in Semantic Caching").
 - Gill, W., Cechmanek, J., Hutcherson, T., Rajamohan, S., Agarwal, J., Gulzar, M. A., Singh, M., & Dion, B. (2025). Advancing Semantic Caching for LLMs with Domain-Specific Embeddings and Synthetic Data. *arXiv:2504.02268*.
