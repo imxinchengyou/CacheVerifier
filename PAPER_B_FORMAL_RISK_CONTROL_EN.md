@@ -302,6 +302,8 @@ S3b is identical to S3a on Quora and SearchQueries and differs only in the third
 
 **A correction to Section 4.2.** Section 4.2's "online recalibration fully compensates for the self-selection harm on Quora and SearchQueries" holds only under S0's idealized labels. Under realistic labels, the most natural approach, recalibrating on the reject-side labels already at hand, not only fails to compensate but makes gate risk far higher than not recalibrating at all (Section 4.2's `self_select`, post-warm-up risk 2.62% / 4.00% / 4.42%, vs S1's 13.38% / 27.73% / 9.51%). Online recalibration only works together with a random sample of approved requests; among the schemes tested, randomly auditing approved requests at a low rate is the cheapest and the most reliable.
 
+**[Added 2026-12-17] Relation to prior work.** Inverse-weighted random audits are the standard remedy for selective observation: Bai et al. (2026) show that when outcomes are observed only after an alert, alert-side labels alone do not identify the risk, and they bound the inverse-weighted risk with a time-uniform martingale-mixture inequality. What this section adds is the closed-loop dynamics: in a cache the same identification failure appears as a ratchet that the rising hit rate disguises, and the audit's cost is measured inside that loop.
+
 **Limitations.** (1) Only alpha=0.02 was tested. (2) S2's test-point weight of 1/p is conservative and causes many fallbacks at low audit rates; the weight-1 control was not run. (3) S3b's verbatim deduplication is not a valid test of a semantically deduplicated holdout. (4) S0 and S3 were not matched on calibration sample size, and S3's "all holdout samples so far" is itself a design choice; a different window could change the holdout's performance. (5) The explanation for the holdout's failure on LmArena, that too few samples force the use of old ones while LmArena's gray-zone error rate falls sharply along the stream, is an inference that was not tested separately. (6) S1–S3 use the benchmark's equivalence-class labels; in production, audit and holdout labels come from comparing fresh and cached answers (usually with an LLM judge), whose own errors are not included here. (7) Like Section 4.2, this is still a trace-driven simulation.
 
 ### 4.5 Online Risk Control When Only Some Requests Get Labels: A High-Probability Bound for Audited ACI
@@ -363,6 +365,13 @@ So the rate of Corollary 2 cannot be improved beyond logarithmic factors and con
 2. handling free reject-side labels together with a known audit probability;
 3. giving a high-probability bound that holds uniformly in time.
 
+**[Added 2026-12-17] Related risk control with sparse or selective labels.**
+- Xu et al. (2024; A-RCPS) give anytime-valid risk-controlling prediction sets by betting, with an active labelling policy under a label budget and a predictor that reduces variance, and characterize the optimal labelling policy. This is the betting-based analogue of the control variate and Neyman allocation discussed below.
+- Khosravi & Huo (2026; CSA) certify an action threshold for an LLM with one e-process per candidate threshold and act at the most permissive certified one. Their verifier may run only on acted rounds or on a random fraction of rounds, and the policy is updated in a closed loop.
+- Bai et al. (2026) control risk under alert-plus-randomized-audit observation (see Section 4.4).
+- Einbinder et al. (2024) use prediction-powered inference on unlabelled data to make offline risk control less conservative.
+- Betting-based methods certify a threshold instead of tracking one, so a bad period cannot be offset by a good one, at the price of acting conservatively until enough evidence accrues. We analyse an ACI-type update and do not compare the two in the closed loop. A preregistered betting arm was stopped before any real-data run: on a synthetic stream with a known risk curve it was valid but far more conservative than S2 at 1–2% audits (mean risk 0.16–0.47% at α = 2%), because labels in the approved region come only from audits.
+
 **Correction to a published result.** The IQT and IACI algorithms of Zhao et al. (ICLR 2025, arXiv:2410.08852 v2) have the same structure as this section's plain-IPW version: both use updates weighted by obs_t/p_t. Their Prop 1 states "for all T ≥ 1" and their Prop 2 states "with probability one, for all T" that the realized miscoverage deviates from target by at most O(1/T). This deterministic form does not hold. The problem is in their appendix equations (9) and (43): when taking expectations conditional on all err_t (including future ones), obs_t is still treated as an independent Bernoulli(p_t) variable. But future err depends on the threshold, which depends on past obs, so conditional on future err, obs_t is no longer independent. What their argument actually bounds is the average of the weighted estimate (step 1 of the proof outline above), which differs from the true miscoverage by an O(1/√T) martingale term.
 
 Reproducing their update rules and claimed bounds term by term (α = 0.1, γ = 0.01, i.i.d. Uniform(0,1) scores, 1000 runs per cell; `scripts/iaci_bound_counterexample.py`, results in `results/iaci_bound_counterexample.json`) gives these violation rates:
@@ -392,6 +401,31 @@ Recomputed on real score caches with a chronological split (g fit on the first h
 - Under severe drift, don't center (f ≡ 0).
 - Always set p_min: it fixes the theorem's constants and keeps inverse-probability weights from blowing up when f is wrong.
 
+**[Added 2026-12-17] The theorem's algorithm in Section 4.4's closed loop.** The theorem covers this section's update, not the weighted CRC that Section 4.4 recommends (S2). We therefore ran the theorem's algorithm (S4) in Section 4.4's closed loop, with the same streams, warm-up, frozen threshold and audit coins:
+- the update above with f ≡ 0, γ = 0.01 and θ_lo = 0;
+- scores normalized by the empirical CDF of the warm-up gray-zone scores, fixed afterwards;
+- 3 seeds per audit rate for both S2 and S4; S2 seed 0 reproduces Section 4.4's table exactly.
+
+The verdict rule was preregistered: S4 holds α if every cell's 3-seed mean risk is at most 1.1α (2.2%).
+
+| Stream, arm | Audit 1% | Audit 2% | Audit 5% |
+|---|---|---|---|
+| Quora S2 | 1.96 / 4.1 | 1.07 / 2.3 | 1.40 / 3.1 |
+| Quora S4 | 1.70 (0.80–2.28) / 3.5 | 2.03 (1.97–2.05) / 4.1 | 2.04 (1.41–2.47) / 4.1 |
+| SearchQueries S2 | 1.24 / 3.9 | 0.87 / 2.7 | 1.25 / 4.3 |
+| SearchQueries S4 | 2.11 (1.39–2.98) / 5.6 | 1.93 (1.89–1.99) / 5.4 | 1.82 (1.80–1.84) / 5.3 |
+| LmArena S2 | 0.51 / 8.6 | 0.43 / 8.3 | 1.60 / 28.0 |
+| LmArena S4 | **3.02** (1.00–6.86) / 34.1 | **2.28** (1.74–3.33) / 36.6 | 2.09 (1.55–3.11) / 36.6 |
+
+*Cells: gate risk % (S4: range over seeds) / share of gray-zone requests approved %. 3-seed means. α = 2%.*
+
+- **S4 does not hold α at low audit rates.** On LmArena at 1% and 2% audits its mean risk exceeds 2.2%, and one run reaches 6.86% (3.4α).
+- **The theorem itself is never violated.** None of the 72 runs, including a sensitivity check with γ ∈ {0.003, 0.03}, exceeds its bound. But over 15,000–89,000 post-warm-up gray-zone requests per run the bound is 3.0–9.7%, or 1.5–4.9α, so it permits these overshoots.
+- **S2 is conservative.** On SearchQueries and LmArena it spends only 20–80% of α. S4 approves 1.2–4.4× as many gray-zone requests in 8 of 9 cells.
+- The two arms show the same limit from opposite sides. Labels in the approved region come only from audits, so at p ≤ 2% a method must either act conservatively or accept large deviations. S2 remains the recommendation.
+
+Script `scripts/crc_closed_loop_audited_aci.py`; results `results/crc_closed_loop_audited_aci_{quora,search_queries_corrected,lmarena}.json`.
+
 **Review status.** The theorem and proof went through one independent review by a model agent with no context, given only the setting, algorithm, assumptions, lemmas and theorem, without this paper's conclusions. It judged the lemmas and theorem correct, and built 4 adversaries of its own for simulation, including an adaptive one exploiting past audit outcomes: no violations over all t ≤ T, closest slack 17.9 error counts. It flagged that the original draft's approximation V_T ≈ Tα(1−p)/p in Corollary 2 was heuristic; this section uses the self-bounding argument above instead. This review counts only as a screen; **the proof has not yet been reviewed by a human.**
 
 **Limitations:**
@@ -400,7 +434,7 @@ Recomputed on real score caches with a chronological split (g fit on the first h
 3. **Loose constants** (0.086 vs a p95 of 0.057 on the synthetic stream). A time-uniform empirical Bernstein bound could tighten them; not done.
 4. **Labels arrive immediately.** Delayed audit labels are not handled.
 5. **V_T is unobservable** (w_t is unknown on unaudited approvals). In deployment only its unbiased estimate can serve as a diagnostic; plugging the estimate into the bound would need another concentration step, not done.
-6. **Relationship to Section 4.4 and the service implementation.** This section's theorem is for the online ACI update. Section 4.4 and cacheverifier-service use weighted CRC with periodic recalibration, which still holds α in the closed loop only empirically. Audited ACI run online end to end has been checked only on synthetic streams, not on real data streams.
+6. **Relationship to Section 4.4 and the service implementation.** This section's theorem is for the online ACI update. Section 4.4 and cacheverifier-service use weighted CRC with periodic recalibration, which still holds α in the closed loop only empirically. ~~Audited ACI run online end to end has been checked only on synthetic streams, not on real data streams.~~ [Updated 2026-12-17] Run in Section 4.4's closed loop on the three real streams (above), the covered algorithm stays within its bound but overshoots α on LmArena at audit rates ≤ 2%. So the recommended method has no guarantee, and the method with a guarantee is not safe enough at low audit rates. A method that is both valid and less conservative than S2 at low audit rates is open.
 
 
 ---
@@ -465,3 +499,7 @@ This paper's experimental setup builds directly on the main paper and on the dat
 - Tropp, J. A. (2011). Freedman's inequality for matrix martingales. *Electronic Communications in Probability*, 16, 262–270.
 - Cesa-Bianchi, N., Lugosi, G., & Stoltz, G. (2005). Minimizing regret with label efficient prediction. *IEEE Transactions on Information Theory*, 51(6), 2152–2162.
 - Helmbold, D. P., Littlestone, N., & Long, P. M. (2000). Apple tasting. *Information and Computation*, 161(2), 85–139.
+- Bai, S., Fang, Z., & Chen, J. (2026). Risk-controlling predictive sets for time-series events under selective observation with finite-sample guarantees. *Axioms*, 15(9), 706. doi:10.3390/axioms15090706.
+- Xu, Z., Karampatziakis, N., & Mineiro, P. (2024). Active, anytime-valid risk controlling prediction sets. *NeurIPS 2024*. arXiv:2406.10490.
+- Khosravi, H., & Huo, X. (2026). Conformal selective acting: Anytime-valid risk control for RLVR-trained LLMs. arXiv:2605.20270.
+- Einbinder, B.-S., Ringel, L., & Romano, Y. (2024). Semi-supervised risk control via prediction-powered inference. arXiv:2412.11174.
