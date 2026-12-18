@@ -26,3 +26,8 @@ venv/
 /results/enterprise_audit_human_labels.csv
 /results/enterprise_audit_labels_raw/
 /results/.cache/
+
+# LaTeX build by-products (arxiv/paper_b: python build_paper_b.py ... && pdflatex twice)
+/arxiv/**/*.aux
+/arxiv/**/*.log
+/arxiv/**/*.out
