@@ -420,7 +420,7 @@ The verdict rule was preregistered: S4 holds α if every cell's 3-seed mean risk
 *Cells: gate risk % (S4: range over seeds) / share of gray-zone requests approved %. 3-seed means. α = 2%.*
 
 - **S4 does not hold α at low audit rates.** On LmArena at 1% and 2% audits its mean risk exceeds 2.2%, and one run reaches 6.86% (3.4α).
-- **The theorem itself is never violated.** None of the 72 runs, including a sensitivity check with γ ∈ {0.003, 0.03}, exceeds its bound. But over 15,000–89,000 post-warm-up gray-zone requests per run the bound is 3.0–9.7%, or 1.5–4.9α, so it permits these overshoots.
+- **The theorem itself is never violated.** None of the 45 S4 runs (27 above and 18 with γ ∈ {0.003, 0.03}) exceeds its bound. But over 15,000–89,000 post-warm-up gray-zone requests per run the bound is 3.0–9.7%, or 1.5–4.9α, so it permits these overshoots.
 - **S2 is conservative.** On SearchQueries and LmArena it spends only 20–80% of α. S4 approves 1.2–4.4× as many gray-zone requests in 8 of 9 cells.
 - The two arms show the same limit from opposite sides. Labels in the approved region come only from audits, so at p ≤ 2% a method must either act conservatively or accept large deviations. S2 remains the recommendation.
 

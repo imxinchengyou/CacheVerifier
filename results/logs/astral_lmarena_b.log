@@ -1,0 +1,31 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2391.36it/s]
+  [S6@0.01#s1] 20000/60000 gray=9741 B=164.0 206s
+  [S6@0.01#s1] 40000/60000 gray=15113 B=272.0 358s
+  [S6@0.01#s1] 60000/60000 gray=19431 B=358.0 512s
+S6@0.01#s1: risk=0.0016 served=0.0016 reuse=0.0202 hit=0.6812 F=28 B=358.0 dT=358.6 fail=False blocked=0.94
+  [S6@0.02#s0] 20000/60000 gray=9744 B=164.0 37s
+  [S6@0.02#s0] 40000/60000 gray=15103 B=272.0 102s
+  [S6@0.02#s0] 60000/60000 gray=19432 B=358.0 156s
+S6@0.02#s0: risk=0.0013 served=0.0012 reuse=0.0202 hit=0.6811 F=22 B=358.0 dT=358.6 fail=False blocked=0.94
+  [S6@0.02#s2] 20000/60000 gray=9748 B=164.0 49s
+  [S6@0.02#s2] 40000/60000 gray=15116 B=272.0 122s
+  [S6@0.02#s2] 60000/60000 gray=19512 B=359.56740816674005 206s
+S6@0.02#s2: risk=0.0033 served=0.0033 reuse=0.0717 hit=0.6950 F=59 B=359.6 dT=360.2 fail=False blocked=0.80
+  [S6@0.05#s1] 20000/60000 gray=9734 B=164.0 60s
+  [S6@0.05#s1] 40000/60000 gray=15455 B=222.92803127253123 136s
+  [S6@0.05#s1] 60000/60000 gray=20536 B=355.57813332739596 233s
+S6@0.05#s1: risk=0.0106 served=0.0101 reuse=0.2464 hit=0.7308 F=192 B=355.6 dT=380.7 fail=False blocked=0.36
+  [S6@0.01|all_requests#s0] 20000/60000 gray=9786 B=362.0 67s
+  [S6@0.01|all_requests#s0] 40000/60000 gray=15268 B=762.0 127s
+  [S6@0.01|all_requests#s0] 60000/60000 gray=19783 B=871.0172164632188 190s
+S6@0.01|all_requests#s0: risk=0.0053 served=0.0052 reuse=0.1183 hit=0.7048 F=95 B=871.0 dT=1163.0 fail=False blocked=0.67
+  [S6@0.05|all_requests#s0] 20000/60000 gray=9983 B=275.9880720944771 56s
+  [S6@0.05|all_requests#s0] 40000/60000 gray=16531 B=514.7582557932336 139s
+  [S6@0.05|all_requests#s0] 60000/60000 gray=22324 B=753.5284394919902 248s
+S6@0.05|all_requests#s0: risk=0.0188 served=0.0176 reuse=0.3766 hit=0.7507 F=367 B=753.5 dT=1163.0 fail=False blocked=0.13
+  [S6@0.02|budget_only#s0] 20000/60000 gray=9740 B=164.0 64s
+  [S6@0.02|budget_only#s0] 40000/60000 gray=15111 B=272.0 121s
+  [S6@0.02|budget_only#s0] 60000/60000 gray=19450 B=358.56740816674005 182s
+S6@0.02|budget_only#s0: risk=0.0038 served=0.0037 reuse=0.0328 hit=0.6844 F=66 B=358.6 dT=359.0 fail=False blocked=0.97
+wrote results/crc_closed_loop_astral_lmarena_j1-3-5-7-9-11-13.json
