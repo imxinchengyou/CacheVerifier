@@ -259,8 +259,8 @@ Requests
 Labels
 \end{minipage} \\
 \midrule\noalign{}
-SemCacheLMArena (Schroeder et al., 2025) & 60,000 & Benchmark equivalence classes \\
-SemCacheSearchQueries (Schroeder et al., 2025; corrected) & 150,000 & Benchmark equivalence classes \\
+SemCacheLMArena (Schroeder et al., 2026) & 60,000 & Benchmark equivalence classes \\
+SemCacheSearchQueries (Schroeder et al., 2026; corrected) & 150,000 & Benchmark equivalence classes \\
 Quora Question Pairs (Iyer et al., 2017) & ≈60,000 & QQP duplicate labels \\
 AmazonHelp (Kaggle ``Customer Support on Twitter''; Axelbrooke, 2017) & 60,000 & DeepSeek judge \\
 comcastcares (same corpus) & 30,180 & DeepSeek judge \\
@@ -287,7 +287,7 @@ comcastcares (same corpus) & 30,180 & DeepSeek judge \\
 \begin{itemize}
 \tightlist
 \item
-  vCache (Schroeder et al., 2025) learns a threshold per cache entry to meet a user-specified error rate, using a parametric model of correctness given similarity. Verification is asynchronous: it informs future decisions, not the current one.
+  vCache (Schroeder et al., 2026) learns a threshold per cache entry to meet a user-specified error rate, using a parametric model of correctness given similarity. Verification is asynchronous: it informs future decisions, not the current one.
 \item
   Krites (Singh et al., 2026) promotes entries to a static tier with an asynchronous LLM judge.
 \item
@@ -312,7 +312,7 @@ comcastcares (same corpus) & 30,180 & DeepSeek judge \\
 \item
   Anytime-valid variants of CRC exist (Hultberg et al., 2026).
 \item
-  Conformal guarantees have also been applied to cache eviction for agentic inference (Luo et al., 2026).
+  Conformal guarantees have also been applied to cache eviction for agentic inference (Luo et al., 2027).
 \end{itemize}
 
 \Needspace{5\baselineskip}
@@ -323,7 +323,7 @@ comcastcares (same corpus) & 30,180 & DeepSeek judge \\
 \item
   Zhao et al.~(2025; I-ACI) and Wang et al.~(2025; IM-OCP) run online conformal updates with intermittent, inverse-propensity-weighted labels; IM-OCP's guarantee is in expectation.
 \item
-  Lee et al.~(2025; ExAUL) control a conditional FDR when feedback arrives only on answering.
+  Lee et al.~(2026; ExAUL) control a conditional FDR when feedback arrives only on answering.
 \item
   Qiao et al.~(2026, Thm 5.1, 5.4) prove a high-probability coverage bound for inverse-propensity online conformal prediction at a fixed horizon, of order \(\sqrt{\log(K/\delta)/(T\pi_{\mathrm{min}})}\), with a matching lower bound in expectation.
 \item
@@ -1069,15 +1069,15 @@ Chengyou Xin develops and operates CacheVerifier (\url{https://www.cacheverifier
 \item
   Khosravi, H., \& Huo, X. (2026). Conformal selective acting: Anytime-valid risk control for RLVR-trained LLMs. arXiv:2605.20270.
 \item
-  Lee, M., Jung, Y., \& Park, S. (2025). Online conformal abstention under adversarial bandit feedback. \emph{NeurIPS 2026} (accepted). arXiv:2506.14067.
+  Lee, M., Jung, Y., \& Park, S. (2026). Online conformal abstention under adversarial bandit feedback. \emph{NeurIPS 2026} (accepted). arXiv:2506.14067.
 \item
-  Luo, Q., Li, K., Wang, Z., Wang, D., \& Chen, Y. (2026). TRACE: Tool-relevance-aware cache eviction with conformal guarantees for agentic inference. \emph{AAAI-27} (accepted). arXiv:2611.34954.
+  Luo, Q., Li, K., Wang, Z., Wang, D., \& Chen, Y. (2027). TRACE: Tool-relevance-aware cache eviction with conformal guarantees for agentic inference. \emph{AAAI-27} (accepted). arXiv:2611.34954.
 \item
   Pan, S., Tian, Z., Chen, W., Chen, Z., \& Li, D. (2026). Beyond query similarity: Safety-conditioned cache routing for LLM response reuse. arXiv:2611.10418.
 \item
   Qiao, X., Lin, Y., Ji, K., Wang, X., \& Yao, T. (2026). Counterfactual online conformal prediction under adaptive logging. arXiv:2609.30811.
 \item
-  Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., \& Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. \emph{ICLR 2026}. arXiv:2502.03771.
+  Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., \& Gonzalez, J. E. (2026). vCache: Verified semantic prompt caching. \emph{ICLR 2026}. arXiv:2502.03771.
 \item
   Singh, A. K., Wang, H., Attaluri, L. N. S., Chiam, T., \& Zhu, W. (2026). Asynchronous verified semantic caching for tiered LLM architectures. arXiv:2602.13165.
 \item
@@ -1091,7 +1091,7 @@ Chengyou Xin develops and operates CacheVerifier (\url{https://www.cacheverifier
 \item
   Xin, C. (2026a). Stress-testing semantic cache reuse decisions: Uncertainty signals, a discarded similarity signal, and online adaptive thresholds (Version v2) {[}Preprint{]}. Zenodo. \url{doi:10.5281/zenodo.22665784}.
 \item
-  Xin, C. (2026b). Synchronous online verification gating in semantic caches: An empirical study (Version v1.16.0) {[}Software and data{]}. Zenodo. \url{doi:10.5281/zenodo.21703364}.
+  Xin, C. (2026b). Synchronous online verification gating in semantic caches: An empirical study (Version v1.17.0) {[}Software and data{]}. Zenodo. \url{doi:10.5281/zenodo.21703364}.
 \item
   Xin, C., \& Abouelseoud, M. A. M. A. (2026). Synchronous verified semantic caching: An empirical study. arXiv:2611.40702.
 \item
