@@ -68,8 +68,8 @@ This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one acti
 
 | Stream | Requests | Labels |
 |------------------------|---------|-----------------|
-| SemCacheLMArena (Schroeder et al., 2025) | 60,000 | Benchmark equivalence classes |
-| SemCacheSearchQueries (Schroeder et al., 2025; corrected) | 150,000 | Benchmark equivalence classes |
+| SemCacheLMArena (Schroeder et al., 2026) | 60,000 | Benchmark equivalence classes |
+| SemCacheSearchQueries (Schroeder et al., 2026; corrected) | 150,000 | Benchmark equivalence classes |
 | Quora Question Pairs (Iyer et al., 2017) | ≈60,000 | QQP duplicate labels |
 | AmazonHelp (Kaggle "Customer Support on Twitter"; Axelbrooke, 2017) | 60,000 | DeepSeek judge |
 | comcastcares (same corpus) | 30,180 | DeepSeek judge |
@@ -80,7 +80,7 @@ This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one acti
 ## 3. Related Work
 
 **Verified semantic caching.**
-- vCache (Schroeder et al., 2025) learns a threshold per cache entry to meet a user-specified error rate, using a parametric model of correctness given similarity. Verification is asynchronous: it informs future decisions, not the current one.
+- vCache (Schroeder et al., 2026) learns a threshold per cache entry to meet a user-specified error rate, using a parametric model of correctness given similarity. Verification is asynchronous: it informs future decisions, not the current one.
 - Krites (Singh et al., 2026) promotes entries to a static tier with an asynchronous LLM judge.
 - SafeCache (Pan et al., 2026) routes among reuse, verify and regenerate using condition sets. The authors describe its α as an empirical operating target on the calibration subset, not a distribution-free guarantee.
 - AstralCache (Wang et al., 2026), posted concurrently with this draft, selects among cached candidates and gates admission on an error budget. With all rejections verified and each admission audited with probability ε, it proves $\Pr(\forall t: F_t \le B_t \le \delta t) \ge 1-\alpha_{ctl}$, where $F_t$ counts served erroneous reuses, $t$ counts all processed requests, and $\delta$ is an error budget (in Theorem 1 below, δ is instead a failure probability). The proof needs only fresh audit coins. Its experiments use ε = 0.1 on vCache's benchmarks, among others; correctness is the benchmark's matching rule or equivalence annotation, with no judge or human labels and no model of label error. It is the closest prior work to Sections 6 and 8.
@@ -91,11 +91,11 @@ This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one acti
 - CRC (Angelopoulos et al., 2024) and Learn-then-Test (Angelopoulos et al., 2021) give offline guarantees.
 - Adaptive conformal inference (ACI; Gibbs & Candès, 2021) gives long-run guarantees for arbitrary sequences under full feedback.
 - Anytime-valid variants of CRC exist (Hultberg et al., 2026).
-- Conformal guarantees have also been applied to cache eviction for agentic inference (Luo et al., 2026).
+- Conformal guarantees have also been applied to cache eviction for agentic inference (Luo et al., 2027).
 
 **Partial feedback.**
 - Zhao et al. (2025; I-ACI) and Wang et al. (2025; IM-OCP) run online conformal updates with intermittent, inverse-propensity-weighted labels; IM-OCP's guarantee is in expectation.
-- Lee et al. (2025; ExAUL) control a conditional FDR when feedback arrives only on answering.
+- Lee et al. (2026; ExAUL) control a conditional FDR when feedback arrives only on answering.
 - Qiao et al. (2026, Thm 5.1, 5.4) prove a high-probability coverage bound for inverse-propensity online conformal prediction at a fixed horizon, of order $\sqrt{\log(K/\delta)/(T\pi_{min})}$, with a matching lower bound in expectation.
 - Bai et al. (2026) control the risk of predictive sets when outcomes are observed only after an alert or a randomized audit of silent periods. They show that alert-side labels alone do not identify the risk, and bound the inverse-weighted risk with a time-uniform martingale-mixture inequality. Section 6 is the closed-loop counterpart in a cache: the same identification failure appears as a ratchet that the hit rate disguises.
 - Xu et al. (2024; A-RCPS) give anytime-valid risk-controlling prediction sets by betting, with an active labelling policy under a label budget and a predictor that reduces variance; they characterize the optimal labelling policy.
@@ -440,18 +440,18 @@ Chengyou Xin develops and operates CacheVerifier (https://www.cacheverifier.com)
 - Hultberg, B., Zachariah, D., & Ribeiro, A. H. (2026). Anytime-valid conformal risk control. arXiv:2602.04364.
 - Iyer, S., Dandekar, N., & Csernai, K. (2017). First Quora dataset release: Question pairs. Quora data release.
 - Khosravi, H., & Huo, X. (2026). Conformal selective acting: Anytime-valid risk control for RLVR-trained LLMs. arXiv:2605.20270.
-- Lee, M., Jung, Y., & Park, S. (2025). Online conformal abstention under adversarial bandit feedback. *NeurIPS 2026* (accepted). arXiv:2506.14067.
-- Luo, Q., Li, K., Wang, Z., Wang, D., & Chen, Y. (2026). TRACE: Tool-relevance-aware cache eviction with conformal guarantees for agentic inference. *AAAI-27* (accepted). arXiv:2611.34954.
+- Lee, M., Jung, Y., & Park, S. (2026). Online conformal abstention under adversarial bandit feedback. *NeurIPS 2026* (accepted). arXiv:2506.14067.
+- Luo, Q., Li, K., Wang, Z., Wang, D., & Chen, Y. (2027). TRACE: Tool-relevance-aware cache eviction with conformal guarantees for agentic inference. *AAAI-27* (accepted). arXiv:2611.34954.
 - Pan, S., Tian, Z., Chen, W., Chen, Z., & Li, D. (2026). Beyond query similarity: Safety-conditioned cache routing for LLM response reuse. arXiv:2611.10418.
 - Qiao, X., Lin, Y., Ji, K., Wang, X., & Yao, T. (2026). Counterfactual online conformal prediction under adaptive logging. arXiv:2609.30811.
-- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., & Gonzalez, J. E. (2025). vCache: Verified semantic prompt caching. *ICLR 2026*. arXiv:2502.03771.
+- Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., & Gonzalez, J. E. (2026). vCache: Verified semantic prompt caching. *ICLR 2026*. arXiv:2502.03771.
 - Singh, A. K., Wang, H., Attaluri, L. N. S., Chiam, T., & Zhu, W. (2026). Asynchronous verified semantic caching for tiered LLM architectures. arXiv:2602.13165.
 - Tibshirani, R. J., Foygel Barber, R., Candès, E. J., & Ramdas, A. (2019). Conformal prediction under covariate shift. *NeurIPS 2019*. arXiv:1904.06019.
 - Tropp, J. A. (2011). Freedman's inequality for matrix martingales. *Electronic Communications in Probability*, 16, 262–270.
 - Wang, B., Zecchin, M., & Simeone, O. (2025). Mirror online conformal prediction with intermittent feedback. arXiv:2503.10345.
 - Wang, H., Yang, H., & Ma, Y. (2026). AstralCache: Semantic caching via answer selection and trusted reuse with adaptive learning. arXiv:2612.26411.
 - Xin, C. (2026a). Stress-testing semantic cache reuse decisions: Uncertainty signals, a discarded similarity signal, and online adaptive thresholds (Version v2) [Preprint]. Zenodo. doi:10.5281/zenodo.22665784.
-- Xin, C. (2026b). Synchronous online verification gating in semantic caches: An empirical study (Version v1.16.0) [Software and data]. Zenodo. doi:10.5281/zenodo.21703364.
+- Xin, C. (2026b). Synchronous online verification gating in semantic caches: An empirical study (Version v1.17.0) [Software and data]. Zenodo. doi:10.5281/zenodo.21703364.
 - Xin, C., & Abouelseoud, M. A. M. A. (2026). Synchronous verified semantic caching: An empirical study. arXiv:2611.40702.
 - Xu, Z., Karampatziakis, N., & Mineiro, P. (2024). Active, anytime-valid risk controlling prediction sets. *NeurIPS 2024*. arXiv:2406.10490.
 - Zhao, M., Simmons, R., Admoni, H., Ramdas, A., & Bajcsy, A. (2025). Conformalized interactive imitation learning: Handling expert shift and intermittent feedback. *ICLR 2025*. arXiv:2410.08852.
