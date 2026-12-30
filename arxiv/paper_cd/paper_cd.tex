@@ -135,7 +135,7 @@ Semantic caches verify borderline hits with a small cross-encoder and a threshol
 
 (2) Neither deferring to an LLM judge by the score's margin nor a per-request gate for conformal risk control beats a cost-tuned threshold with periodic recalibration.
 
-(3) Feeding the discarded retrieval similarity back into the decision helps only when the verifier is weak. In a two-candidate cascade, the second candidate's correct rate climbs from 0\% to 83\% as the cache fills, which defeats fit-then-freeze calibration. At a matched per-request target, where a frozen threshold overshoots, an online adaptive threshold with full, immediate feedback stays near target (4.8--6.4\% at 5\%) but gives no prospective guarantee, and neither method controls the error among accepted hits.
+(3) Feeding the discarded retrieval similarity back into the decision helps only when the verifier is weak. In a two-candidate cascade, the second candidate's correct rate climbs from 0\% to 83\% as the cache fills, which defeats fit-then-freeze calibration. At a matched per-request target, where a frozen threshold overshoots, an online adaptive threshold with full, immediate feedback stays near target (4.8--6.4\% at 5\%) but gives no prospective guarantee, and neither method brings the error among accepted hits near target.
 \end{abstract}
 
 \begin{center}
@@ -261,7 +261,7 @@ NLI + targeted data + diff & 0.620 & −0.064 {[}−0.117, −0.015{]} & no & 85
 \item
   \textbf{Targeted data alone does not beat similarity.} The ranker's drop to 53.6\% false accepts is mostly a threshold shift: its rejections of correct edits rise from 13.4\% to 24.5\%.
 \item
-  \textbf{Only the NLI-pretrained configuration passes}, on all three streams and also with paraphrase training (LmArena, Quora), with natural AUC matching the ranker's (0.880 vs 0.875 LmArena, 0.739 vs 0.738 Quora, 0.639 vs 0.653 SearchQueries). Across the eight NLI-versus-ranker comparisons (LmArena and Quora training × with or without the diff × original or paraphrase positives; SearchQueries has no paraphrase arm, and with the diff there NLI is 0.02 lower), NLI is higher in all eight: by 0.07--0.15 in six, and by +0.03 in the two original-training diff arms; the interval is above zero in all but the Quora diff arm. It also differs in architecture and size (about 81M vs 23M parameters), so objective and capacity are not separated.
+  \textbf{Only the NLI-pretrained configuration passes}, on all three streams and also with paraphrase training (LmArena, Quora), with natural AUC matching the ranker's (0.880 vs 0.875 LmArena, 0.739 vs 0.738 Quora, 0.639 vs 0.653 SearchQueries). Across the eight NLI-versus-ranker comparisons (LmArena and Quora training × with or without the diff × original or paraphrase positives; SearchQueries has no paraphrase arm, and with the diff there NLI is 0.02 lower), NLI is higher in all eight: by 0.07--0.15 in six, and by +0.03 in the two original-training diff arms; the 95\% triple-level paired bootstrap interval is above zero in all but the Quora diff arm (table below). It also differs in architecture and size (about 81M vs 23M parameters), so objective and capacity are not separated.
 \item
   \textbf{By axis} (LmArena NLI): quantity 0.95, negation 0.94, action 0.89, entity 0.71, direction \textbf{0.57} {[}0.50, 0.65{]}; no model exceeds 0.57 on direction.
 \item
@@ -271,6 +271,26 @@ NLI + targeted data + diff & 0.620 & −0.064 {[}−0.117, −0.015{]} & no & 85
 \item
   \textbf{Still not safe.} At 10\% false rejects the best models accept 41--51\% of adversarial pairs.
 \end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule\noalign{}
+Training stream, positives & NLI − ranker, no diff & NLI − ranker, diff \\
+\midrule\noalign{}
+LmArena, original & +0.150 {[}+0.117, +0.177{]} & +0.035 {[}+0.001, +0.067{]} \\
+Quora, original & +0.105 {[}+0.075, +0.136{]} & +0.031 {[}−0.003, +0.068{]} \\
+LmArena, paraphrase & +0.129 {[}+0.099, +0.157{]} & +0.103 {[}+0.074, +0.132{]} \\
+Quora, paraphrase & +0.104 {[}+0.073, +0.136{]} & +0.069 {[}+0.033, +0.105{]} \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+}
+
+\emph{Matched AUC of NLI minus ranker with the same data, 95\% triple-level paired bootstrap intervals (2,000 resamples); the pass rule uses 99\% intervals.}
 
 \needspace{8\baselineskip}
 \section{Uncertainty Signals}\label{uncertainty-signals}
@@ -305,7 +325,7 @@ Conformal risk control (CRC) holds α under random splits but overshoots under c
   \emph{SearchQueries: covariate shift.} Base error is flat (\textasciitilde0.51), but scores and similarity drift up (5.57 → 6.04; 0.882 → 0.907), so more pairs clear a fixed threshold.
 \end{itemize}
 
-On SearchQueries, calibrating on the first 30\% of the stream, we compared a fixed CRC threshold, a global margin, periodic recalibration, weighted conformal with a plug-in density ratio on (score, similarity), the odds of a logistic classifier on equal-size calibration and recent samples, refitted on rolling windows and normalized to mean one (an estimated ratio, so the exact guarantee of Tibshirani et al.~does not carry over), and a per-request gate that declines to certify when that ratio is high. The ratio has no tail (median 1.06--1.10, maximum 2.5--3.2) and its mean is \emph{lower} for certified errors than for correct reuses (1.20 vs 1.28). At α = 5\% the fixed threshold reaches 6.3\% risk at 16.9\% certified, the global margin 4.4\% / 12.3\%, periodic recalibration 4.6\% / 13.0\%, weighted conformal 5.9\% (above α; its weights keep an effective sample size of at least 86\% of the calibration set, so it barely moves the threshold); the gate's best setting reduces to the global margin (with a 50/50 split it is dominated: 4.3\% / 11.9\%), and all lie on one trade-off line. Periodic recalibration with a drift alarm handles diffuse score drift; a per-request gate adds nothing.
+On SearchQueries, calibrating on the first 30\% of the stream, we compared a fixed CRC threshold, a global margin, periodic recalibration, weighted conformal with a plug-in density ratio on (score, similarity), the odds of a logistic classifier on equal-size calibration and recent samples, refitted on rolling windows and normalized to mean one (an estimated ratio, so the exact guarantee of Tibshirani et al.~does not carry over), and a per-request gate that declines to certify when that ratio is high. The ratio has no tail (median 1.06--1.10, maximum 2.5--3.2) and its mean is \emph{lower} for certified errors than for correct reuses (1.20 vs 1.28): the estimated ratio does not single out errors. At α = 5\% the fixed threshold reaches 6.3\% risk at 16.9\% certified, the global margin 4.4\% / 12.3\%, periodic recalibration 4.6\% / 13.0\%, weighted conformal 5.9\% (above α; its weights keep an effective sample size of at least 86\% of the calibration set, so it barely moves the threshold); the gate's best setting reduces to the global margin (with a 50/50 split it is dominated: 4.3\% / 11.9\%), and all lie on one trade-off line. Periodic recalibration with a drift alarm handles diffuse score drift; a per-request gate adds nothing.
 
 \needspace{8\baselineskip}
 \section{The Signal the Gate Discards}\label{the-signal-the-gate-discards}
@@ -333,11 +353,11 @@ SearchQueries, fine-tuned & +0.17pp & {[}+0.10, +0.28{]} \\
 
 }
 
-\textbf{Dose-response.} On LmArena, with similarity, labels and splits fixed, Gaussian noise on the off-the-shelf score (σ from 0 to 3 calibration-score SDs, seven levels, 30 independent draws each) lowers its AUC on the test half from 0.739 (0.72 on the whole gray zone, §2) to 0.576, and the joint gain moves from −1.05pp to +1.98pp (SD over draws 0.62pp). It crosses zero between AUC 0.67 (positive in 17\% of draws) and 0.63 (90\%), where Quora (0.631) and SearchQueries (0.598) sit. Within this intervention the gain depends on verifier strength alone; weakness from capacity, shift or label noise may behave differently. No calibration-time test predicted the held-out sign: the Wald test on the similarity coefficient (p ≈ 0 everywhere), a single internal split (2 of 5 wrong, both harmful), forward-chained cross-validation (right in 3 of 5) and recency weighting all failed.
+\textbf{Dose-response.} On LmArena, with similarity, labels and splits fixed, Gaussian noise on the off-the-shelf score (σ from 0 to 3 calibration-score SDs, seven levels, 30 independent draws each) lowers its AUC on the test half from 0.739 (0.72 on the whole gray zone, §2) to 0.576, and the joint gain moves from −1.05pp to +1.98pp (SD over draws 0.62pp). It crosses zero between AUC 0.67 (positive in 17\% of draws) and 0.63 (90\%), where Quora (0.631) and SearchQueries (0.598) sit. Only the verifier changes in this intervention, so weakening it raises the value of the discarded similarity signal; weakness from capacity, shift or label noise may behave differently. No calibration-time test predicted the held-out sign: the Wald test on the similarity coefficient (p ≈ 0 everywhere), a single internal split (2 of 5 wrong, both harmful), forward-chained cross-validation (right in 3 of 5) and recency weighting all failed.
 
 \subsection{Cascades: a gain that cannot be measured statically}\label{cascades-a-gain-that-cannot-be-measured-statically}
 
-In a two-candidate cascade (Xin \& Abouelseoud, 2026) the second candidate is consulted when the first is rejected. The joint rule there first gave +21.13pp on LmArena, but the requests reaching the second candidate (8.6\% of traffic) have a correct rate that climbs from 0\% to 83\% across deciles of these requests (513--514 each; first 0/513, 95\% CI 0--0.7\%; last 427/514, 80--86\%) as the cache fills (trend test \(\chi^2_1\) = 2,444); meanwhile the share of first candidates rejected falls from 61\% in the first tenth of the stream to 20--24\%. Forward chaining cut the gain to +13.38pp, with folds (+1.6, +8.9, +20.5, +22.6pp) tracking the climb, and a stream-position covariate raised it to +17.42pp; no fit-then-freeze protocol pins it down. SearchQueries (+6.8 to +8.9pp) and Quora (+1 to +1.5pp) were stable. An intervention (labels only, first candidate rejected by an oracle) shows a cache-state-dependent selection shift, not an ordering effect: shuffling the stream leaves the climb unchanged, a fixed 20,000-entry cache removes it, and late requests given a 1,000-entry cache fall to early-stream rates. What changes is the population reaching the second candidate, P(correct \textbar{} second candidate consulted, cache state), not the verifier: which requests get there, and how often their candidate is right, depend on what the cache holds. As in §5.2, static calibration assumes the calibration window's ranking and base rate persist.
+In a two-candidate cascade (Xin \& Abouelseoud, 2026) the second candidate is consulted when the first is rejected. The joint rule there first gave +21.13pp on LmArena, but the requests reaching the second candidate (8.6\% of traffic) have a correct rate that climbs from 0\% to 83\% across deciles of these requests (513--514 each; first 0/513, 95\% CI 0--0.7\%; last 427/514, 80--86\%) as the cache fills (trend test \(\chi^2_1\) = 2,444); meanwhile the share of first candidates rejected falls from 61\% in the first tenth of the stream to 20--24\%. Forward chaining cut the gain to +13.38pp, with folds (+1.6, +8.9, +20.5, +22.6pp) tracking the climb, and a stream-position covariate raised it to +17.42pp; no fit-then-freeze protocol pins it down. SearchQueries (+6.8 to +8.9pp) and Quora (+1 to +1.5pp) were stable. An intervention (labels only, first candidate rejected by an oracle) shows a cache-state-dependent selection shift, not an ordering effect: shuffling the stream leaves the climb unchanged, a fixed 20,000-entry cache removes it, and late requests given a 1,000-entry cache fall to early-stream rates. The oracle fixes the first-stage rule, so drift in the verifier's rejections cannot explain the climb. What changes is the population reaching the second candidate, P(correct \textbar{} second candidate consulted, cache state), not the verifier: which requests get there, and how often their candidate is right, depend on what the cache holds. As in §5.2, static calibration assumes the calibration window's ranking and base rate persist.
 
 \subsection{Online thresholds}\label{online-thresholds}
 
@@ -415,22 +435,22 @@ With full feedback, summing (1) over any window of \(W\) requests telescopes:
 
 \[\theta_{t+W} - \theta_t = \gamma \sum_{u=t}^{t+W-1} (\mathrm{err}_u - \alpha) \quad\Longrightarrow\quad \Big|\frac{1}{W}\sum_{u=t}^{t+W-1} \mathrm{err}_u - \alpha\Big| \le \frac{\theta_{\max} - \theta_{\min}}{W\gamma}, \tag{2}\]
 
-the full-feedback case of Xin \& Abouelseoud (2026b, Theorem 1). This is a pathwise bound: \([\theta_{\min}, \theta_{\max}]\) must contain \(\theta_t\) throughout. Our runs are unprojected and use the observed range, so (2) holds after the fact, is two-sided, and says nothing about \(\Pr(\mathrm{err}_{t+1} = 1 \mid \text{past})\). It is loose here: 0.029 on SearchQueries (\(W\) = 4,314) and 0.18 on Quora (\(W\) = 852), against α = 0.05; a pre-specified guarantee needs \(\theta_t\) confined to a fixed interval, e.g.~by projection (not analysed here). Feedback in the replays is immediate and complete; in production it is delayed and partial, the one-sided setting Xin \& Abouelseoud (2026b) analyse. Since the left side of (2) never exceeds \(\max(\alpha, 1-\alpha)\), the bound is non-trivial only for \(W > W^* = (\theta_{\max} - \theta_{\min}) / (\gamma \max(\alpha, 1-\alpha))\), about 130--161 observations here; a ±0.01 bound needs \(W \ge 100\,(\theta_{\max} - \theta_{\min})/\gamma\). Observed deviations stay one to two orders of magnitude below the bound (Figure 1). For the accepted-hit update the same sum gives, over windows with \(N_{\mathrm{acc}} = \sum_u \mathrm{acc}_u \ge 1\),
+the full-feedback case of Xin \& Abouelseoud (2026b, Theorem 1). This is a pathwise bound: \([\theta_{\min}, \theta_{\max}]\) must contain \(\theta_t\) throughout. Our runs are unprojected and use the observed range, so (2) holds after the fact, is two-sided, and says nothing about \(\Pr(\mathrm{err}_{t+1} = 1 \mid \text{past})\). It is loose here: 0.029 on SearchQueries (\(W\) = 4,314) and 0.18 on Quora (\(W\) = 852), against α = 0.05; a pre-specified guarantee needs \(\theta_t\) confined to a fixed interval, e.g.~by projection (not analysed here). Feedback in the replays is immediate and complete; in production it is delayed and partial, the one-sided setting Xin \& Abouelseoud (2026b) analyse. Since the left side of (2) never exceeds \(\max(\alpha, 1-\alpha)\), the bound is non-trivial only for \(W > W^* = (\theta_{\max} - \theta_{\min}) / (\gamma \max(\alpha, 1-\alpha))\), about 130--161 observations here; a ±0.01 bound needs \(W \ge 100\,(\theta_{\max} - \theta_{\min})/\gamma\). Observed deviations stay one to two orders of magnitude below the bound (Figure~\ref{fig:aci-window-bound}). For the accepted-hit update the same sum gives, over windows with \(N_{\mathrm{acc}} = \sum_u \mathrm{acc}_u \ge 1\),
 
 \[\Big|\frac{\sum_u \mathrm{err}_u}{N_{\mathrm{acc}}} - \alpha\Big| \le \frac{\theta_{\max} - \theta_{\min}}{N_{\mathrm{acc}}\,\gamma}, \tag{3}\]
 
-with acceptances, not requests, in the denominator: when ACI drives acceptance toward zero, (3) is vacuous.
+with acceptances, not requests, in the denominator: when ACI drives acceptance toward zero, (3) is vacuous. Like (2), it bounds a realized ratio and gives no guarantee on future accepted hits.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{figs/aci_window_bound.pdf}
-\caption{Bound (2) on the window deviation, capped at max(α, 1 − α), against ACI's observed mean deviation over non-overlapping windows (α = 0.05; zero deviations omitted).}
+\caption{Bound (2) on the window deviation, capped at max(α, 1 − α), against ACI's observed mean deviation over non-overlapping windows (α = 0.05; zero deviations omitted).}\label{fig:aci-window-bound}
 \end{figure}
 
 \needspace{8\baselineskip}
 \section{Discussion}\label{discussion}
 
-Natural accuracy and minimal-pair robustness are different capabilities: fine-tuning raised LmArena AUC from 0.72 to 0.88 but minimal-pair AUC only to 0.60, and what helped was NLI with targeted data, not targeted data or a diff on the ranker (§8). Robustness tests must score false rejects, not only false accepts, with correct cases as small as the adversarial ones. Across §5 and §6, per-request uncertainty and conformal gates add little over a cost-tuned threshold, scheduled recalibration and a drift alarm; with full feedback an online threshold brings per-request risk near target at a hit-rate cost, with no prospective guarantee. The weak point is static calibration. Quora's labels mark question equivalence, not answer correctness, so its rates describe matching rather than served answers. Verification is a state-dependent decision under selection, not a fixed classification.
+Natural accuracy and minimal-pair robustness are different capabilities: fine-tuning raised LmArena AUC from 0.72 to 0.88 but minimal-pair AUC only to 0.60, and what helped was NLI pretraining with targeted data; targeted data alone did not beat similarity, and the diff hurt in every arm (confounds in §8). Robustness tests must score false rejects, not only false accepts, with correct cases as small as the adversarial ones. Across §5 and §6, per-request uncertainty and conformal gates add little over a cost-tuned threshold, scheduled recalibration and a drift alarm; with full feedback an online threshold brings per-request risk near target at a hit-rate cost, with no prospective guarantee. The weak point is static calibration. Quora's labels mark question equivalence, not answer correctness, so its rates describe matching rather than served answers. Verification is a state-dependent decision under selection, not a fixed classification.
 
 \needspace{8\baselineskip}
 \section{Limitations}\label{limitations}
