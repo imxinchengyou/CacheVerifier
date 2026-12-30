@@ -85,7 +85,7 @@ for k, (cap, path) in enumerate(figures):
     stem = path.rsplit('/', 1)[-1].rsplit('.', 1)[0].replace('_', '-')
     tex_body = tex_body.replace(f'Figure {k + 1}', f'Figure~\\ref{{fig:{stem}}}')
     tex_cap = pypandoc.convert_text(cap, 'latex', format=FMT, extra_args=['--wrap=none']).strip()
-    tex_body = tex_body.replace(f'FIGUREPLACE{k}ZZ', '\\begin{figure}[t]\n\\centering\n\\includegraphics[width=0.82\\linewidth]{'
+    tex_body = tex_body.replace(f'FIGUREPLACE{k}ZZ', '\\begin{figure}[t]\n\\centering\n\\includegraphics[width=0.7\\linewidth]{'
                                 + path + '}\n\\caption{' + tex_cap + '}\\label{fig:' + stem + '}\n\\end{figure}')
 assert 'FIGUREPLACE' not in tex_body
 for k, tbl in enumerate(narrow):

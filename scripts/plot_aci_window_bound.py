@@ -21,7 +21,7 @@ TEXT, MUTED, GRID = '#191919', '#666666', '#e5e5e5'
 
 plt.rcParams.update({'font.size': 8, 'axes.edgecolor': MUTED, 'axes.labelcolor': TEXT,
                      'xtick.color': MUTED, 'ytick.color': MUTED, 'font.family': 'serif'})
-fig, ax = plt.subplots(figsize=(5.0, 2.9))
+fig, ax = plt.subplots(figsize=(5.0, 2.5))
 W = np.logspace(np.log10(20), np.log10(45000), 200)
 for key, name, col in SERIES:
     v = d[key]
