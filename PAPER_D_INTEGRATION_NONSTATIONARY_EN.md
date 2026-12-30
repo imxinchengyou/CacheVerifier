@@ -30,7 +30,7 @@
 > - *Stands, in revised form:* the NLI pretraining objective (with the same targeted data, without the diff) is the change that helps, with the architecture and capacity confound noted in Section 4.3, Limitation (2).
 > - *Unaffected:* Section 4.1 apart from the label-audit paragraph, and Sections 4.2, 4.5 and 4.6.
 >
-> The body text below is left as originally released, so the record of what was claimed is preserved; read Sections 4.3 and 4.4 together with this note. A condensed, corrected account appears in Xin & Abouelseoud, "Stress-Testing Semantic Cache Verifiers" (in preparation).
+> The body text below is left as originally released, so the record of what was claimed is preserved; read Sections 4.3 and 4.4 together with this note. A condensed, corrected account appears in Xin & Abouelseoud, "Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift" (in preparation).
 
 ---
 

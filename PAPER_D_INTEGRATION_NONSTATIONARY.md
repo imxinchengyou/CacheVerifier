@@ -30,7 +30,7 @@
 > - *以修订后的形式成立：* 真正起作用的是 NLI 预训练目标（同样的对抗数据，不加 diff）。架构与容量的混杂仍然存在，见第 4.3 节局限 (2)。
 > - *不受影响：* 第 4.1 节（标签复核那一段除外），以及第 4.2、4.5、4.6 节。
 >
-> 正文保持原发布版本不变，以保留当时的说法；请结合本说明阅读第 4.3、4.4 节。更正后的精简版见 Xin & Abouelseoud,《Stress-Testing Semantic Cache Verifiers》（撰写中）。
+> 正文保持原发布版本不变，以保留当时的说法；请结合本说明阅读第 4.3、4.4 节。更正后的精简版见 Xin & Abouelseoud,《Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift》（撰写中）。
 
 ---
 
