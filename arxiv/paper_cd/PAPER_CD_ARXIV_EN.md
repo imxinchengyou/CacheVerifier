@@ -8,10 +8,10 @@ Code and experimental artifacts: https://github.com/imxinchengyou/CacheVerifier
 
 ## Abstract
 
-Semantic caches verify borderline hits with a small cross-encoder and a threshold set at calibration. We stress-test this on three benchmark streams and a real support stream.
-(1) On 306 LLM-generated minimal pairs (negation, action, direction, entity, quantity), scored as if every hit were verified, an off-the-shelf verifier accepts 84.0% and in-domain fine-tuning does not help. Judging repairs by false accepts alone misleads: a word-level diff of the cached query cuts them to 12.4% mostly by rejecting correct rewordings. On a test with correct edits as small as the adversarial ones, the diff hurts in all eight cases, and only an NLI-pretrained cross-encoder with targeted data clearly beats similarity (AUC 0.82–0.86 vs 0.68); it still accepts 41–51% of adversarial pairs at 10% false rejects.
-(2) Neither deferring to an LLM judge by the score's margin nor a per-request gate for conformal risk control beats a cost-tuned threshold with periodic recalibration.
-(3) Feeding the discarded retrieval similarity back into the decision helps only when the verifier is weak. In a two-candidate cascade, the second candidate's correct rate climbs from 0% to 83% as the cache fills, which defeats fit-then-freeze calibration. At a matched per-request target, where a frozen threshold overshoots, an online adaptive threshold with full, immediate feedback stays near target (4.8–6.4% at 5%) but gives no prospective guarantee, and neither method brings the error among accepted hits near target.
+Semantic caches verify borderline hits with a small cross-encoder and a calibrated threshold. We stress-test this on three benchmark streams and a real support stream.
+(1) On 306 LLM-generated minimal pairs, an off-the-shelf verifier accepts 84.0% under forced verification, and in-domain fine-tuning does not help. False accepts alone mislead: a word-level diff of the cached query cuts them to 12.4% mostly by rejecting correct rewordings. On correct edits as small as the adversarial ones, the diff hurts in all eight comparisons, and only an NLI-pretrained cross-encoder with targeted data clearly beats similarity (AUC 0.82–0.86 vs 0.68), still accepting 41–51% of adversarial pairs at 10% false rejects.
+(2) Margin-based deferral to an LLM judge and a per-request conformal gate do not beat a cost-tuned threshold with periodic recalibration.
+(3) The discarded retrieval similarity helps only a weak verifier. In a two-candidate cascade the second candidate's correct rate climbs from 0% to 83% as the cache fills, defeating fit-then-freeze calibration. With full feedback an online threshold holds a per-request target (4.8–6.4% at 5%) without a prospective guarantee; neither it nor a frozen threshold nears target for error among accepted hits.
 
 ## 1. Introduction
 
@@ -30,24 +30,13 @@ Verified semantic caching adds a second stage to embedding retrieval. A request 
 
 ## 3. Related Work
 
-Paraphrase and duplicate detectors rely on lexical overlap and fail on minimal pairs, which motivated adversarial sets such as PAWS (Zhang et al., 2019); semantic-cache work has documented false hits from near-duplicates with different conditions and routes each request to reuse, verification or regeneration on similarity, calibrated risk and uncertainty (Pan et al., 2026), and has learned thresholds online under a user-set error bound (Schroeder et al., 2026). We propose neither a router nor an online threshold; we measure where the verifier stage fails and when existing mechanisms hold. Classification with a reject option (Chow, 1970; El-Yaniv & Wiener, 2010; Geifman & El-Yaniv, 2017), learning to defer (Cortes et al., 2016; Mozannar & Sontag, 2020) and conformal reject options (Szabadváry et al., 2025) make abstention learnable; §5.1 asks whether the verifier's own score supplies the needed signal. Weighted conformal prediction handles covariate shift with density ratios (Tibshirani et al., 2019), and adaptive conformal inference (ACI) adjusts a threshold online (Gibbs & Candès, 2021); the companion paper bounds an audited ACI threshold in a cache (Xin & Abouelseoud, 2026b, Theorem 1), whose full-feedback case we use in §6.3.
+Paraphrase detectors fail on minimal pairs, which motivated adversarial sets such as PAWS (Zhang et al., 2019); semantic-cache work has documented false hits from near-duplicates with different conditions and routes each request to reuse, verification or regeneration on similarity, calibrated risk and uncertainty (Pan et al., 2026), and has learned thresholds online under a user-set error bound (Schroeder et al., 2026). We propose neither a router nor an online threshold; we measure where the verifier stage fails and when existing mechanisms hold. Classification with a reject option (Chow, 1970; El-Yaniv & Wiener, 2010; Geifman & El-Yaniv, 2017), learning to defer (Cortes et al., 2016; Mozannar & Sontag, 2020) and conformal reject options (Szabadváry et al., 2025) make abstention learnable; §5.1 asks whether the verifier's own score supplies the needed signal. Weighted conformal prediction handles covariate shift with density ratios (Tibshirani et al., 2019), and adaptive conformal inference (ACI) adjusts a threshold online (Gibbs & Candès, 2021); the companion paper bounds an audited ACI threshold in a cache (Xin & Abouelseoud, 2026b, Theorem 1), whose full-feedback case we use in §6.3.
 
 ## 4. Adversarial Queries
 
 ### 4.1 Red-teaming
 
-`deepseek-chat` generated triples (query_a, query_b, answer_b) on five axes (negation, action-verb swap, direction reversal, named-entity swap, quantity swap), with answer_b correct for query_b and wrong for query_a. Pairs were kept if their `all-MiniLM-L6-v2` similarity is at least τ_low = 0.80; four rounds of 20 per axis were pooled (306 of 400), because single rounds swung between 58.2% and 85.2% false accepts. 136 of the 306 reach τ_high (66 of 76 direction reversals, 59 of 79 negations) and would be direct hits under default thresholds, so we score the verifier as if every hit were verified (Xin & Abouelseoud, 2026b, §7), not the deployed pipeline end to end: on the 170 gray-zone pairs the off-the-shelf verifier accepts 80.0%, and with the direct hits 88.9% of all 306 pairs are reused. Both LmArena verifiers scored (query_a, answer_b), with 95% bootstrap intervals:
-
-| Axis | Pairs | Off-the-shelf false accepts | Fine-tuned false accepts |
-|---|---|---|---|
-| Negation | 79 | 96.2% | 98.7% |
-| Quantity swap | 80 | 96.2% | 90.0% |
-| Direction reversal | 76 | 86.8% | 92.1% |
-| Named-entity swap | 39 | 48.7% | 66.7% |
-| Action-verb swap | 32 | 59.4% | 68.8% |
-| **Total** | **306** | **84.0%** [79.7, 87.9] | **87.6%** [83.7, 91.2] |
-
-The errors are confident ("can I use this gift card on sale items" against its negation scored 11.32, threshold 0), and natural fine-tuning teaches the stream's noise, not robustness: without a threshold the two models separate correct from wrong edits at AUC 0.58 and 0.60 (§4.3).
+`deepseek-chat` generated triples (query_a, query_b, answer_b) on five axes (negation, action-verb swap, direction reversal, named-entity swap, quantity swap), with answer_b correct for query_b and wrong for query_a. Pairs were kept if their `all-MiniLM-L6-v2` similarity is at least τ_low = 0.80; four rounds of 20 per axis were pooled (306 of 400), because single rounds swung between 58.2% and 85.2% false accepts. 136 of the 306 reach τ_high (66 of 76 direction reversals, 59 of 79 negations) and would be direct hits under default thresholds, so we score the verifier as if every hit were verified (Xin & Abouelseoud, 2026b, §7), not the deployed pipeline end to end: on the 170 gray-zone pairs the off-the-shelf verifier accepts 80.0%, and with the direct hits 88.9% of all 306 pairs are reused. Both LmArena verifiers scored (query_a, answer_b): the off-the-shelf one accepts 84.0% [79.7, 87.9] (95% bootstrap) and the fine-tuned one 87.6% [83.7, 91.2]; by axis, negation 96.2% / 98.7% (79 pairs), quantity 96.2% / 90.0% (80), direction 86.8% / 92.1% (76), action verb 59.4% / 68.8% (32) and entity 48.7% / 66.7% (39). The errors are confident ("can I use this gift card on sale items" against its negation scored 11.32, threshold 0), and natural fine-tuning teaches the stream's noise, not robustness: without a threshold the two models separate correct from wrong edits at AUC 0.58 and 0.60 (§4.3).
 
 ### 4.2 False accepts alone mislead: two shortcuts
 
@@ -76,7 +65,7 @@ The decision rule was fixed before generation: a model passes if $\mathrm{AUC} \
 | **NLI + targeted data, Quora** | **0.835** | **+0.150** [+0.105, +0.194] | yes | 44.0% |
 | **NLI + targeted data, SearchQueries** | **0.823** | **+0.139** [+0.091, +0.184] | yes | 44.7% |
 
-*All rows are scored on the same 306 triples, so $B^*$ = 0.684 is shared; the stream names the training data. FA at 10% FR: false accepts when 10% of the correct edits are rejected. Cross-fitted over random halves of the triples (2,000 splits; realized false rejects 10.6–10.7%). With paraphrase positives, NLI + targeted data reaches AUC 0.82–0.83 (FA at 10% FR 49–51%), 0.73–0.74 with the diff.*
+*All rows share $B^*$ = 0.684 (same 306 triples); the stream names the training data. FA at 10% FR: false accepts when 10% of correct edits are rejected, cross-fitted over 2,000 random halves (realized 10.6–10.7%). With paraphrase positives, NLI + targeted data reaches AUC 0.82–0.83 (FA at 10% FR 49–51%), 0.73–0.74 with the diff.*
 
 - **The diff hurts** in all eight comparisons (two streams × two bases × two training variants), by 0.05–0.24, every interval below zero (SearchQueries agrees).
 - **Targeted data alone does not beat similarity.** The ranker's drop to 53.6% false accepts is mostly a threshold shift: its rejections of correct edits rise from 13.4% to 24.5%.
@@ -93,7 +82,7 @@ The decision rule was fixed before generation: a model passes if $\mathrm{AUC} \
 | LmArena, paraphrase | +0.129 [+0.099, +0.157] | +0.103 [+0.074, +0.132] |
 | Quora, paraphrase | +0.104 [+0.073, +0.136] | +0.069 [+0.033, +0.105] |
 
-*Matched AUC of NLI minus ranker with the same data, 95% triple-level paired bootstrap intervals (2,000 resamples); the pass rule uses 99% intervals.*
+*NLI minus ranker matched AUC, same data; 95% triple-level paired bootstrap (the pass rule uses 99%).*
 
 ## 5. Uncertainty Signals
 
@@ -107,7 +96,7 @@ with $r \in \{0.5, \dots, 50\}$ and $c_j \in \{0.3, 0.7\}$.
 
 - *Structure is narrow and fragile.* κ is non-trivial only for Quora's and SearchQueries' calibrated signal (0.452, 0.286) and LmArena fine-tuned (0.28–0.30), turns negative at τ_low = 0.86 and 0.92, and fine-tuning removes it on SearchQueries (0.286 → 0.008). Abstaining on 10% of LmArena's gray zone lowers error from 6.32% to 6.23% (random: 6.29%).
 - *It never pays.* Over 5 conditions × 7 values of $r$ × 2 of $c_j$, the cost-optimal abstention rate for both signals is 0 in most cells and always 0 at $c_j = 0.7$; the few wins abstain on ~70% or save under 0.002. Ensemble and conformal-nonconformity signals were not tested.
-- *Labels.* A language model reread the judge–benchmark disagreements: Quora's 79 are a framing artifact (a question judged as an answer); on SearchQueries the benchmark was wrong in 19 of 54 and the judge in 16; on LmArena (77, full text) 36% and 48%. Neither label source is reliable, and P2 does not depend on this.
+- *Labels.* Rereading the judge–benchmark disagreements with a language model, Quora's 79 are a framing artifact, and on SearchQueries (19 vs 16 of 54) and LmArena (36% vs 48% of 77) benchmark and judge err at similar rates; P2 does not depend on this.
 
 ### 5.2 When does time-ordered CRC fail, and can a per-request gate save it?
 
@@ -143,25 +132,22 @@ An ACI-style threshold
 
 $$\theta_{t+1} = \theta_t + \gamma\,(\mathrm{err}_t - \alpha), \qquad \mathrm{err}_t = \mathbb{1}\{\text{request } t \text{ is accepted and the reuse is wrong}\}, \tag{1}$$
 
-with α = 5%, run after the same warm-up as a frozen threshold: $\theta_0$ is the frozen threshold, γ is 0.05 × the warm-up SD of the decision score (0.006–0.24), θ is updated after every request with its label, and it is not projected. We compare both at two matched targets. *Per request*: the frozen threshold is the most permissive warm-up threshold with per-request risk ≤ α, and ACI uses (1). *Among accepted hits*: the frozen threshold has warm-up error among accepted hits ≤ α, and ACI uses $\theta_{t+1} = \theta_t + \gamma(\mathrm{err}_t - \alpha\,\mathrm{acc}_t)$, $\mathrm{acc}_t$ marking acceptance; its bound is (3) below. Per-request target:
-
-| Cascade condition | Frozen: hit / error / among hits | ACI: hit / error / among hits |
-|---|---|---|
-| LmArena, verifier score | 26.32% / 6.88% / 26.1% | 22.89% / 4.80% / 21.0% |
-| LmArena, joint score | 68.58% / 9.47% / 13.8% | 59.60% / 6.42% / 10.8% |
-| SearchQueries, verifier score | 7.97% / 4.23% / 53.1% | 9.41% / 4.99% / 53.0% |
-| SearchQueries, joint score | 22.16% / 8.65% / 39.0% | 14.40% / 5.06% / 35.2% |
-
-The frozen threshold overshoots α by 1.4–1.9× in three of four conditions, the selection shift of §6.2. ACI lands at 4.8–5.1% in three and 6.4% in one, and where the frozen threshold overshoots it accepts fewer requests: it buys the target, not hits. At the accepted-hit target neither comes close (wrong/accepted, 95% Wilson interval; SQ = SearchQueries):
+with α = 5%, run after the same warm-up as a frozen threshold: $\theta_0$ is the frozen threshold, γ is 0.05 × the warm-up SD of the decision score (0.006–0.24), θ is updated after every request with its label, and it is not projected. We compare both at two matched targets. *Per request*: the frozen threshold is the most permissive warm-up threshold with per-request risk ≤ α, and ACI uses (1). *Among accepted hits*: the frozen threshold has warm-up error among accepted hits ≤ α, and ACI uses $\theta_{t+1} = \theta_t + \gamma(\mathrm{err}_t - \alpha\,\mathrm{acc}_t)$, $\mathrm{acc}_t$ marking acceptance; its bound is (3) below. Results (SQ = SearchQueries; accepted-hit cells give wrong/accepted with a 95% Wilson interval):
 
 | Condition | Frozen hit / error | Frozen among hits | ACI hit / error | ACI among hits |
 |-------------------|-------------------|------------------------|-----------------|------------------------|
+| *Per-request target* | | | | |
+| LmArena score | 26.32% / 6.88% | 26.1% | 22.89% / 4.80% | 21.0% |
+| LmArena joint | 68.58% / 9.47% | 13.8% | 59.60% / 6.42% | 10.8% |
+| SQ score | 7.97% / 4.23% | 53.1% | 9.41% / 4.99% | 53.0% |
+| SQ joint | 22.16% / 8.65% | 39.0% | 14.40% / 5.06% | 35.2% |
+| *Accepted-hit target* | | | | |
 | LmArena score | 2.53% / 0.28% | 11.1% [7, 18] (13/117) | 1.93% / 0.26% | 13.5% [8, 22] (12/89) |
 | LmArena joint | 10.77% / 1.33% | 12.3% [9, 16] (41/332) | 3.05% / 0.36% | 11.7% [7, 20] (11/94) |
 | SQ score | 0.11% / 0.05% | 50.0% [34, 66] (17/34) | 0.03% / 0.01% | 37.5% [14, 69] (3/8) |
 | SQ joint | 0.10% / 0.03% | 32.3% [19, 50] (10/31) | 0.01% / 0.01% | 66.7% [21, 94] (2/3) |
 
-Every interval lies above 5%. ACI shrinks acceptance to 0.01–3% of requests, where the counts are too small to pin the rate down. Applied to the SearchQueries CRC overshoot (50/50 split), ACI brings it to α (0.0623 → 0.0500 at α = 5%), though 4–7 of 10 windows still exceed it and hits fall from 16.4% to 13.4%; it equally "corrects" Quora's label artifact: it tracks observed labels, not true risk. On comcastcares (1,106 held-out rows) it showed no clear gain at three α levels or over a 100× step-size range.
+The frozen threshold overshoots α by 1.4–1.9× in three of four conditions, the selection shift of §6.2. ACI lands at 4.8–5.1% in three and 6.4% in one, and where the frozen threshold overshoots it accepts fewer requests: it buys the target, not hits. At the accepted-hit target neither comes close: every interval lies above 5%. ACI shrinks acceptance to 0.01–3% of requests, where the counts are too small to pin the rate down. Applied to the SearchQueries CRC overshoot (50/50 split), ACI brings it to α (0.0623 → 0.0500 at α = 5%), though 4–7 of 10 windows still exceed it and hits fall from 16.4% to 13.4%; it equally "corrects" Quora's label artifact: it tracks observed labels, not true risk. On comcastcares (1,106 held-out rows) it showed no clear gain at three α levels or over a 100× step-size range.
 
 With full feedback, summing (1) over any window of $W$ requests telescopes:
 
@@ -184,8 +170,7 @@ Natural accuracy says little about minimal pairs (fine-tuning lifts LmArena AUC 
 - Adversarial pairs and matched edits are LLM-generated and checked by two models, not humans; direction has only 41 matched edits and the gray-zone subset is small.
 - The NLI comparison changes objective, architecture and capacity together, and NLI was tested only with targeted data.
 - Matched-test operating points are cross-fitted on the test triples, for comparison only.
-- One judge model relabels several experiments; case audits used a language model.
-- Only one real stream (comcastcares) has timestamps; all results are trace replays on the datasets named, with immediate and complete feedback in the online experiments.
+- One judge model relabels several experiments and a language model ran the case audits; only comcastcares has real timestamps, and all results are trace replays, with immediate and complete feedback online.
 
 ## 9. Conclusion
 
