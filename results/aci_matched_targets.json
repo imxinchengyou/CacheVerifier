@@ -1,0 +1,166 @@
+{
+ "lmarena_offtheshelf_score": {
+  "n_post_warmup": 4623,
+  "n_warmup": 513,
+  "gamma": 0.11928357168523573,
+  "request": {
+   "theta0": -4.071228981018066,
+   "frozen": {
+    "hit_rate": 0.26324897252866103,
+    "request_error": 0.06878650227125244,
+    "accepted_error": 0.2612982744453574,
+    "n_accepted": 1217,
+    "n_wrong": 318
+   },
+   "aci": {
+    "hit_rate": 0.22885572139303484,
+    "request_error": 0.048020765736534715,
+    "accepted_error": 0.20982986767485823,
+    "n_accepted": 1058,
+    "n_wrong": 222
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 32.24999999999756
+  },
+  "accepted": {
+   "theta0": 3.2795636653900146,
+   "frozen": {
+    "hit_rate": 0.025308241401687217,
+    "request_error": 0.0028120268224096907,
+    "accepted_error": 0.1111111111111111,
+    "n_accepted": 117,
+    "n_wrong": 13
+   },
+   "aci": {
+    "hit_rate": 0.019251568245727883,
+    "request_error": 0.0025957170668397143,
+    "accepted_error": 0.1348314606741573,
+    "n_accepted": 89,
+    "n_wrong": 12
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 7.550000000000045
+  }
+ },
+ "lmarena_offtheshelf_joint": {
+  "n_post_warmup": 3084,
+  "n_warmup": 2052,
+  "gamma": 0.006158138656464437,
+  "request": {
+   "theta0": 0.01362146376121849,
+   "frozen": {
+    "hit_rate": 0.6857976653696498,
+    "request_error": 0.0946822308690013,
+    "accepted_error": 0.1380614657210402,
+    "n_accepted": 2115,
+    "n_wrong": 292
+   },
+   "aci": {
+    "hit_rate": 0.5959792477302205,
+    "request_error": 0.06420233463035019,
+    "accepted_error": 0.10772578890097932,
+    "n_accepted": 1838,
+    "n_wrong": 198
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 45.69999999999742
+  },
+  "accepted": {
+   "theta0": 0.8923516933018295,
+   "frozen": {
+    "hit_rate": 0.10765239948119326,
+    "request_error": 0.013294422827496757,
+    "accepted_error": 0.12349397590361445,
+    "n_accepted": 332,
+    "n_wrong": 41
+   },
+   "aci": {
+    "hit_rate": 0.0304798962386511,
+    "request_error": 0.0035667963683527885,
+    "accepted_error": 0.11702127659574468,
+    "n_accepted": 94,
+    "n_wrong": 11
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 6.999999999999834
+  }
+ },
+ "searchqueries_offtheshelf_score": {
+  "n_post_warmup": 31389,
+  "n_warmup": 3487,
+  "gamma": 0.2381099244213274,
+  "request": {
+   "theta0": 7.665676593780518,
+   "frozen": {
+    "hit_rate": 0.07967759406161394,
+    "request_error": 0.04233967313390041,
+    "accepted_error": 0.5313874450219912,
+    "n_accepted": 2501,
+    "n_wrong": 1329
+   },
+   "aci": {
+    "hit_rate": 0.09410940138264998,
+    "request_error": 0.049890088884641116,
+    "accepted_error": 0.5301286391333785,
+    "n_accepted": 2954,
+    "n_wrong": 1566
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 10.69999999999962
+  },
+  "accepted": {
+   "theta0": 10.62801742553711,
+   "frozen": {
+    "hit_rate": 0.0010831820064353755,
+    "request_error": 0.0005415910032176877,
+    "accepted_error": 0.5,
+    "n_accepted": 34,
+    "n_wrong": 17
+   },
+   "aci": {
+    "hit_rate": 0.00025486635445538244,
+    "request_error": 9.557488292076843e-05,
+    "accepted_error": 0.375,
+    "n_accepted": 8,
+    "n_wrong": 3
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 2.699999999999988
+  }
+ },
+ "searchqueries_offtheshelf_joint": {
+  "n_post_warmup": 31389,
+  "n_warmup": 3487,
+  "gamma": 0.005959760514232547,
+  "request": {
+   "theta0": 0.4308609232349454,
+   "frozen": {
+    "hit_rate": 0.22163815349326196,
+    "request_error": 0.08649526904329542,
+    "accepted_error": 0.3902544200086244,
+    "n_accepted": 6957,
+    "n_wrong": 2715
+   },
+   "aci": {
+    "hit_rate": 0.14396763197298418,
+    "request_error": 0.05062282965370034,
+    "accepted_error": 0.351626466032308,
+    "n_accepted": 4519,
+    "n_wrong": 1589
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 26.04999999993657
+  },
+  "accepted": {
+   "theta0": 0.6662544491275078,
+   "frozen": {
+    "hit_rate": 0.0009876071235146071,
+    "request_error": 0.00031858294306922805,
+    "accepted_error": 0.3225806451612903,
+    "n_accepted": 31,
+    "n_wrong": 10
+   },
+   "aci": {
+    "hit_rate": 9.557488292076843e-05,
+    "request_error": 6.371658861384561e-05,
+    "accepted_error": 0.6666666666666666,
+    "n_accepted": 3,
+    "n_wrong": 2
+   },
+   "aci_pathwise_bound_on_|sum err - alpha*sum(target denom)|": 1.8500000000000028
+  }
+ }
+}

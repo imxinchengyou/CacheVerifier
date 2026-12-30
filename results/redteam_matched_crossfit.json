@@ -1,0 +1,95 @@
+{
+ "n_splits": 2000,
+ "seed": 0,
+ "target_fr": 0.1,
+ "models": {
+  "off_the_shelf": {
+   "fa_at_fr10_crossfit_pct": 87.71421568627453,
+   "realized_fr_pct": 10.590922347153073
+  },
+  "lmarena_natural_ft": {
+   "fa_at_fr10_crossfit_pct": 83.48006535947714,
+   "realized_fr_pct": 10.575397972153661
+  },
+  "lmarena_ranker_adv": {
+   "fa_at_fr10_crossfit_pct": 77.0591503267974,
+   "realized_fr_pct": 10.595956966648043
+  },
+  "lmarena_ranker_diff_adv": {
+   "fa_at_fr10_crossfit_pct": 83.45980392156864,
+   "realized_fr_pct": 10.564369107685762
+  },
+  "lmarena_nli_adv": {
+   "fa_at_fr10_crossfit_pct": 40.790522875817,
+   "realized_fr_pct": 10.657565195134865
+  },
+  "lmarena_nli_diff_adv": {
+   "fa_at_fr10_crossfit_pct": 85.74297385620916,
+   "realized_fr_pct": 10.622179037150108
+  },
+  "quora_ranker_diff_adv": {
+   "fa_at_fr10_crossfit_pct": 82.43169934640525,
+   "realized_fr_pct": 10.635298589602629
+  },
+  "quora_nli_diff_adv": {
+   "fa_at_fr10_crossfit_pct": 74.17352941176469,
+   "realized_fr_pct": 10.64188433420998
+  },
+  "sq_ranker_diff_adv38": {
+   "fa_at_fr10_crossfit_pct": 80.63431372549022,
+   "realized_fr_pct": 10.624558597750326
+  },
+  "sq_nli_diff_adv38": {
+   "fa_at_fr10_crossfit_pct": 83.67009803921572,
+   "realized_fr_pct": 10.628662305908732
+  },
+  "lmarena_ranker_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 80.04934640522877,
+   "realized_fr_pct": 10.592984749160905
+  },
+  "lmarena_ranker_diff_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 78.21127450980393,
+   "realized_fr_pct": 10.621331627363181
+  },
+  "lmarena_nli_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 50.98545751633987,
+   "realized_fr_pct": 10.620267011483117
+  },
+  "lmarena_nli_diff_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 66.64248366013071,
+   "realized_fr_pct": 10.61081943472014
+  },
+  "quora_ranker_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 75.50261437908496,
+   "realized_fr_pct": 10.642451628472708
+  },
+  "quora_ranker_diff_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 81.71307189542486,
+   "realized_fr_pct": 10.654245790007705
+  },
+  "quora_nli_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 48.64803921568628,
+   "realized_fr_pct": 10.63906456374126
+  },
+  "quora_nli_diff_adv_parapos": {
+   "fa_at_fr10_crossfit_pct": 67.76846405228757,
+   "realized_fr_pct": 10.59310169928072
+  },
+  "quora_ranker_adv": {
+   "fa_at_fr10_crossfit_pct": 77.81013071895426,
+   "realized_fr_pct": 10.613649830934966
+  },
+  "quora_nli_adv": {
+   "fa_at_fr10_crossfit_pct": 44.00130718954249,
+   "realized_fr_pct": 10.608161991509677
+  },
+  "sq_ranker_adv38": {
+   "fa_at_fr10_crossfit_pct": 79.87107843137257,
+   "realized_fr_pct": 10.630469069758666
+  },
+  "sq_nli_adv38": {
+   "fa_at_fr10_crossfit_pct": 44.687908496732035,
+   "realized_fr_pct": 10.631089112018334
+  }
+ }
+}

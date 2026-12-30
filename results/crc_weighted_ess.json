@@ -1,0 +1,34 @@
+{
+ "search_queries_corrected_cf30": {
+  "n_cal": 25884,
+  "n_refits": 16,
+  "ess_min": 22191.462028285005,
+  "ess_median": 23377.819810171786,
+  "ess_frac_min": 0.8573428383667518,
+  "ess_frac_median": 0.9031764723447607
+ },
+ "search_queries_corrected_cf50": {
+  "n_cal": 43140,
+  "n_refits": 11,
+  "ess_min": 40016.58583161821,
+  "ess_median": 41127.319114997554,
+  "ess_frac_min": 0.927598188030093,
+  "ess_frac_median": 0.9533453665970689
+ },
+ "lmarena_cf30": {
+  "n_cal": 4831,
+  "n_refits": 3,
+  "ess_min": 2334.5895043181577,
+  "ess_median": 2581.2695782929795,
+  "ess_frac_min": 0.48325181211305274,
+  "ess_frac_median": 0.5343137193734174
+ },
+ "lmarena_cf50": {
+  "n_cal": 8051,
+  "n_refits": 3,
+  "ess_min": 4827.973234967517,
+  "ess_median": 4971.876052524048,
+  "ess_frac_min": 0.5996737343146835,
+  "ess_frac_median": 0.6175476403582223
+ }
+}
