@@ -3,13 +3,34 @@
 **Author:** Chengyou Xin
 **ORCID:** [0009-0008-2347-5136](https://orcid.org/0009-0008-2347-5136)
 **Affiliation:** LoopDot AI Research
-**Date:** 2026-08-12
+**Date:** 2026-08-12 (erratum added 2026-12-30)
 **Note:** This research project was originally released as a single, complete technical report covering all experiments (Zenodo DOI: 10.5281/zenodo.21703364, a concept DOI, always resolving to the latest version); this paper is one of the companion papers distilled from that project into an independent, self-contained unit. This paper is a companion to [Xin, C. (2026). Synchronous Online Verification Gating in Semantic Caches: An Empirical Study — Part I: Core Findings and the Go/No-Go Verdict. Zenodo. https://doi.org/10.5281/zenodo.22660440.](hereafter "the main paper"), reusing the main paper's datasets, gray-zone architecture, and honest-calibration protocol; this paper does not re-derive that infrastructure and only briefly restates it where necessary — see the main paper for full details.
 **Code and full experimental artifacts:** this repository, `scripts/llm_redteam_verifier.py`, `scripts/finetune_verifier_train_eval.py`, `results/llm_redteam_results.json`, `results/llm_redteam_train_pool.json`
 
 ---
 
+> **Erratum (added 2026-12-30): the adversarial-training gain in Section 4.2 is mostly a threshold shift**
+>
+> Section 4.2 reported that adding 223 adversarial triples (3.8% of training) cut false accepts on the 306-pair red-team set from 84–88% to 53.6% at no natural-data cost. Only false accepts at the default threshold were measured. A model that rejects more lowers this rate whether or not it tells correct from wrong reuses better.
+>
+> **What the re-check found** (`scripts/redteam_matched_eval.py`, `scripts/redteam_matched_analyze.py`; RESEARCH_PROPOSAL direction 79). We built 253 correct edits of query_b that change as few words as the adversarial queries and along the same axis (12 → twelve, an entity's alias, don't → do not, an exact verb synonym, a reordered direction phrase), each kept only if both `deepseek-chat` and `gpt-4o-mini` judged the answer unchanged. On this matched set:
+> - the adversarially trained model separates correct from wrong edits at **AUC 0.709**, against 0.583 off-the-shelf and 0.602 naturally fine-tuned, but plain similarity to the cached query already reaches 0.684 (difference +0.025, 99% interval [−0.021, +0.067]);
+> - its correct-edit rejections rise from 13.4% to 24.5%, which accounts for most of the drop in false accepts; when every model is set to reject 10% of correct edits, it still accepts 77.4% of adversarial pairs (off-the-shelf 87.6%; threshold cross-fitted on half the triples).
+>
+> **A further correction.** Section 3 describes τ_low = 0.80 as the condition for a pair to reach the verifier, but 136 of the 306 pairs are at or above τ_high = 0.97 (66 of 76 direction reversals, 59 of 79 negations) and would be served as direct hits without verification under the default thresholds. Section 4.1's rates therefore describe a deployment that verifies every hit; in the default configuration these attacks bypass the verifier entirely.
+>
+> **Consequences for this paper.**
+> - *Stands, and is strengthened:* Section 4.1. Off-the-shelf and naturally fine-tuned verifiers fail on minimal pairs, and natural fine-tuning does not help (AUC 0.58 and 0.60 on the matched set).
+> - *Withdrawn:* that targeted adversarial training produces a substantial, significant improvement (abstract, Section 4.2, Section 7), and the Discussion's conclusion that the gap is mainly one of data coverage. The per-axis changes in Section 4.2, including the named-entity regression, are false-accept rates at the default threshold and are not evidence either way.
+> - *Revised:* the lever that helps is the pretraining objective. With the same 223 triples, an NLI-pretrained cross-encoder reaches AUC 0.82–0.86 on three streams (Paper D, Section 4.3, and its erratum). It too remains far from safe, and direction reversals are unsolved by every model tested.
+>
+> The body text below is left as originally released; read the abstract, Section 4.2, Section 5 and Section 7 together with this note.
+
+---
+
 ## Abstract
+
+*[Erratum 2026-12-30: this section is affected; see the note at the top of this paper.]*
 
 The main paper shows that fine-tuning a lightweight cross-encoder verifier on in-domain gray-zone labels reliably repairs its discriminative gap on natural benchmark data. But the hard cases in "natural benchmark data" are whatever a dataset happens to contain, not cases deliberately designed to fool the verifier — this can only reflect the verifier's average performance against *this particular distribution*, not how badly it fails in the worst case against queries specifically constructed to beat it. This paper measures that worst case systematically, using an LLM to generate adversarial samples covering five known failure axes (negation, action-verb swap, direction reversal, named-entity swap, and quantity/parameter swap): across 306 adversarial samples that clear the gray-zone similarity threshold, an off-the-shelf verifier's false-accept rate reaches 84.0% (95% CI [79.7%, 87.9%]), far beyond anything measured on natural data elsewhere in this project; more importantly, the in-domain fine-tuning the main paper validates as an effective remedy **provides no protection at all** on this batch of adversarial samples (fine-tuned false-accept rate 87.6%, its confidence interval almost fully overlapping the untuned one) — meaning fine-tuning learns what this dataset's natural noise distribution looks like, not a general robustness to deliberately constructed attacks; the two are different capabilities. A direct remedy was tested: mixing adversarial samples targeted at these five failure axes — only 3.8% of the training set — into the original natural training data and re-fine-tuning. This drops the false-accept rate from 84–88% down to 53.6% (95% CI [48.0%, 59.2%], not overlapping either of the other two models' confidence intervals), without sacrificing natural-data discriminative power (AUC rises from 0.7212 to 0.8749, nearly matching the 0.88 that pure natural-data fine-tuning achieves). This suggests the adversarial-robustness gap is not necessarily a fundamental limitation of the fine-tuning mechanism itself, and at least partly reflects a prior absence of this category of sample in the training data (only one data proportion was tested here; whether a higher proportion narrows the gap further remains unverified) — but 53.6% still means more than half of adversarial samples fool the verifier: the problem is substantially mitigated, far from solved.
 
@@ -47,6 +68,8 @@ The five failure axes tested here (negation, action-verb swap, direction reversa
 
 ### 4.1 LLM-Driven Automated Red-Teaming: How Does the Verifier Perform on Deliberately Constructed Hard Cases
 
+*[Erratum 2026-12-30: this section is affected; see the note at the top of this paper.]*
+
 **Method.** DeepSeek (`deepseek-chat`) generates adversarial samples covering the five specific failure axes listed in Section 2 above, rather than arbitrarily designed ones. Each category generates a number of `(query_a, query_b, answer_b)` triples, where `answer_b` is a specific answer that holds only for `query_b` — wrong if treated as an answer to `query_a`. After generation, `query_a`/`query_b` are encoded with the same live encoder the main paper's Quora dataset uses (`sentence-transformers/all-MiniLM-L6-v2`), keeping only pairs whose cosine similarity clears the tau_low=0.80 threshold — the necessary condition for a pair to actually reach the verifier in the real pipeline. Qualifying pairs are scored with the same off-the-shelf cross-encoder (Group D) and the LmArena fine-tuned checkpoint (Group E). For statistical stability, 4 independent rounds were generated (20 per category each) and pooled, rather than trusting a single round — a single round (15–20 per category) swung the same untuned verifier's overall false-accept rate from 58.2% to 85.2% between two independent trial runs, far too much variance to trust; pooling and reporting a parameter-free bootstrap CI on the aggregate fixes this. Script: `scripts/llm_redteam_verifier.py`; results: `results/llm_redteam_results.json`.
 
 **A diagnosed environment issue that also fixed the comparison method.** Under the sentence-transformers version used for this experiment, the fine-tuned checkpoint's `predict()` returns scores compressed into [0, 1] (suspected cause: this version fails to recognize the `activation_fn` metadata saved by a newer version, silently defaulting to sigmoid) rather than the unbounded logits otherwise assumed — meaning the default threshold=0.0 decision rule is met almost unconditionally in [0,1]-probability space, not a meaningful comparison. The script now auto-probes each verifier's score range with two known-answer sanity pairs, and switches to the mathematically equivalent threshold=0.5 when a [0,1]-bounded range is detected (sigmoid is monotonic, so logit≥0 iff sigmoid(logit)≥0.5 — this substitution only compensates for the loading-environment difference and does not change the actual decision criterion).
@@ -67,6 +90,8 @@ Two key findings: (1) The false-accept rate is far higher than anything the main
 **Limitations.** (1) The adversarial samples are LLM-generated, and no independent human verification confirmed that every sample's premise (that query_a and query_b genuinely require different answers) holds — though the highest-confidence inspected cases are unambiguous, no systematic manual quality audit was performed. (2) Only tau_low=0.80 was tested; behavior at higher similarity thresholds is untested. (3) Only the LmArena fine-tuned checkpoint was tested; how SearchQueries'/Quora's fine-tuned checkpoints handle the same adversarial samples is unknown (though since LmArena is the most robust fine-tuning success story of the three datasets, SearchQueries/Quora's adversarial robustness is unlikely to be better). (4) Category sample sizes are uneven (39 for named-entity swap vs. 80 for quantity swap) — per-category percentages carry wider uncertainty than the aggregate figure and shouldn't be over-interpreted for fine-grained cross-category ranking. (5) This round of red-teaming did not test the false-reject direction (rejecting a candidate that should have been approved) — only whether the verifier becomes easier to fool, not whether adversarial inputs might also make it overly conservative.
 
 ### 4.2 Can Adversarial Training Close This Gap
+
+*[Erratum 2026-12-30: this section is affected; see the note at the top of this paper.]*
 
 **Motivation.** Section 4.1 left the sharpest open question: given that in-domain fine-tuning helps on natural noise but provides no protection against deliberately constructed adversarial samples, can training specifically targeted at these five failure axes close the gap? This is the most direct next step — reusing the adversarial data already generated and the existing fine-tuning pipeline, at low cost.
 
@@ -90,6 +115,8 @@ Adversarial training cut the false-accept rate from 84–88% to 53.6%, with a co
 
 ## 5. Discussion
 
+*[Erratum 2026-12-30: this section is affected; see the note at the top of this paper.]*
+
 Together, the two sections above point to a distinction not previously made explicit: **"how good is the verifier's discriminative power" and "how robust is the verifier" are two different capability dimensions, and fine-tuning on the same batch of natural data only improves the former.** This distinction matters practically for any system relying on a verifier for a binary decision — a high AUC on natural benchmark data alone cannot be taken to mean the system is equally reliable against deliberately constructed inputs; conversely, if a deployment genuinely risks deliberately misleading input (whether from malicious users or unintentionally highly ambiguous phrasing), evaluation results on natural data will be systematically too optimistic.
 
 Section 4.2's results also show that this gap is fundamentally a data-coverage problem, not a fundamental limitation of the architecture or training method: as long as the training data includes the corresponding failure pattern, the same fine-tuning mechanism can learn the corresponding robustness, and can do so at almost no cost to natural-data performance (a 3.8% adversarial-data share already produced a statistically significant improvement). This offers a concrete, low-cost recommendation for deployments: if certain failure axes have been identified as a real risk for a given business use case (negation, for instance, may correspond to high-frequency phrasing like "can I" vs. "can I not" in customer support), targeted supplementation with a small amount of adversarial training data is more realistic than waiting for a general, architecture-level robustness breakthrough.
@@ -105,6 +132,8 @@ This section aggregates the limitations already listed in Sections 4.1 and 4.2 w
 ---
 
 ## 7. Conclusion and Future Work
+
+*[Erratum 2026-12-30: this section is affected; see the note at the top of this paper.]*
 
 This paper is the first systematic measurement of a lightweight verifier's worst-case performance, in a semantic-cache gating role, against deliberately constructed adversarial queries: both the off-the-shelf and in-domain fine-tuned versions have false-accept rates in the 84–88% range, far beyond anything seen on natural data, and in-domain fine-tuning provides no protection against this at all. Targeted adversarial training brings this figure down to 53.6% — a real, statistically significant improvement at almost no cost to natural-data performance — but the problem is far from solved.
 

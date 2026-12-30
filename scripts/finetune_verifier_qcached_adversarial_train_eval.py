@@ -116,7 +116,7 @@ def evaluate_scores(scores: np.ndarray, labels: np.ndarray) -> dict:
     }
 
 
-def build_adversarial_rows(pool_path: str, exclude_category: str | None = None):
+def build_adversarial_rows(pool_path: str, exclude_category: str | None = None, positive_paraphrases: str | None = None):
     """(idx, query, cached_query, answer, label) rows from the existing
     Sec 5.19 adversarial training pool -- same filter/expansion as
     build_adversarial_training_stash.py, with cached_query added.
@@ -136,10 +136,21 @@ def build_adversarial_rows(pool_path: str, exclude_category: str | None = None):
               f"{len(qualifying)} remain")
     else:
         print(f"Adversarial training pool: {len(qualifying)}/{len(pool['all_triples'])} triples cleared tau_low={TAU_LOW}")
+    # positive_paraphrases (added 2026-12-30): the original contrasting positive repeats query_b as its own cached
+    # query, so its diff is always "identical" -- a shortcut ("any change => reject") that the 2026-12-30 false-reject
+    # check exposed. With this file, the positive's current query is a meaning-preserving paraphrase of query_b
+    # (index = position in the unfiltered qualifying list; only same-answer YES and sim>=TAU_LOW are used).
+    para = {}
+    if positive_paraphrases is not None:
+        assert exclude_category is None, "paraphrase indices refer to the unfiltered qualifying list"
+        for r in map(json.loads, open(positive_paraphrases, encoding="utf-8")):
+            if r.get("para") and r.get("same") == "YES" and r.get("sim_to_cached", 0.0) >= TAU_LOW:
+                para[r["i"]] = r["para"]
+        print(f"Paraphrase positives: {len(para)}/{len(qualifying)} triples; the rest keep the identical positive")
     rows = []
     for i, t in enumerate(qualifying):
         rows.append((f"adv_neg_{i}", t["query_a"], t["query_b"], t["answer_b"], False))
-        rows.append((f"adv_pos_{i}", t["query_b"], t["query_b"], t["answer_b"], True))
+        rows.append((f"adv_pos_{i}", para.get(i, t["query_b"]), t["query_b"], t["answer_b"], True))
     return rows
 
 
@@ -282,6 +293,9 @@ def main() -> None:
                              "drop every adversarial training triple of this category before expansion, so the "
                              "resulting model has zero direct exposure to that axis. Evaluate the held-out axis's "
                              "score with qcached_redteam_eval.py afterward and compare to the in-sample number.")
+    parser.add_argument("--adv-positive-paraphrases", default=None,
+                        help="jsonl from redteam_false_reject_eval.py gen_train; replaces the identical adversarial "
+                             "positive with a paraphrase of query_b (removes the 'identical diff' shortcut).")
     args = parser.parse_args()
     qcached_arm_name = "qcached_adv" if args.input_mode == "concat" else f"qcached_adv_{args.input_mode}"
 
@@ -329,7 +343,8 @@ def main() -> None:
             f"(query/cached_query untouched by this flag) in natural train+test rows; "
             f"avg answer words {before_aw:.2f} -> {after_aw:.2f}")
 
-    adversarial_rows = build_adversarial_rows(args.adversarial_pool, exclude_category=args.exclude_category)
+    adversarial_rows = build_adversarial_rows(args.adversarial_pool, exclude_category=args.exclude_category,
+                                              positive_paraphrases=args.adv_positive_paraphrases)
     log(f"Adversarial training rows: {len(adversarial_rows)}")
 
     if args.target_adv_fraction is not None:

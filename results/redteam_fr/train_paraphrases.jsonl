@@ -1,0 +1,223 @@
+{"i": 0, "para": "What steps should I take to avoid pausing my subscription?", "same": "YES", "sim_to_cached": 0.9134639501571655}
+{"i": 1, "para": "Is it possible that I cannot receive a refund for this item?", "same": "YES", "sim_to_cached": 0.9471336007118225}
+{"i": 2, "para": "Is it advisable to refrain from canceling my airline ticket?", "same": "YES", "sim_to_cached": 0.8789995908737183}
+{"i": 3, "para": "What's the way to avoid turning on two-factor authentication?", "same": "YES", "sim_to_cached": 0.9005077481269836}
+{"i": 4, "para": "Can I keep my account instead of deleting it?", "same": "YES", "sim_to_cached": 0.8703823089599609}
+{"i": 5, "para": "What occurs if I keep paying my bill rather than stopping?", "same": "YES", "sim_to_cached": 0.908135175704956}
+{"i": 6, "para": "What's the way to keep notifications enabled rather than disabling them?", "same": "YES", "sim_to_cached": 0.8500007390975952}
+{"i": 7, "para": "Is it possible for me to avoid blocking a user on this platform?", "same": "YES", "sim_to_cached": 0.917454719543457}
+{"i": 8, "para": "Is it advisable for me to avoid upgrading to the premium plan?", "same": "YES", "sim_to_cached": 0.9692331552505493}
+{"i": 9, "para": "What steps should I avoid taking so that I do not reset my password?", "same": "YES", "sim_to_cached": 0.8582105040550232}
+{"i": 10, "para": "Is there any method to avoid skipping the tutorial?", "same": "YES", "sim_to_cached": 0.946092963218689}
+{"i": 11, "para": "What steps should I take to avoid modifying my shipping address?", "same": "YES", "sim_to_cached": 0.8890330791473389}
+{"i": 12, "para": "Is it possible for me to avoid unlinking my bank account?", "same": "YES", "sim_to_cached": 0.9252994656562805}
+{"i": 13, "para": "What happens if I leave my browsing history uncleared?", "same": "YES", "sim_to_cached": 0.8515195846557617}
+{"i": 14, "para": "What's the way to remain opted in to data sharing?", "same": "YES", "sim_to_cached": 0.8712761998176575}
+{"i": 15, "para": "Is it advisable for me to avoid renewing my warranty?", "same": "YES", "sim_to_cached": 0.9221687316894531}
+{"i": 16, "para": "What's the way to keep my online status visible rather than hidden?", "same": "YES", "sim_to_cached": 0.9235723614692688}
+{"i": 17, "para": "Is it possible for me to avoid filing a chargeback?", "same": "YES", "sim_to_cached": 0.8159981966018677}
+{"i": 18, "para": "Could autopay remain enabled?", "same": "YES", "sim_to_cached": 0.878130316734314}
+{"i": 19, "para": "What is the way to avoid deleting a payment method?", "same": "YES", "sim_to_cached": 0.8895059823989868}
+{"i": 20, "para": "What steps should I take to put my Netflix subscription on hold?", "same": "YES", "sim_to_cached": 0.7826274633407593}
+{"i": 21, "para": "What is the procedure for temporarily deactivating an Airbnb account?", "same": "YES", "sim_to_cached": 0.949822723865509}
+{"i": 22, "para": "Can you temporarily put my Verizon mobile plan on hold?", "same": "YES", "sim_to_cached": 0.812950611114502}
+{"i": 23, "para": "Can I suspend my Xbox Game Pass subscription for one month?", "same": "YES", "sim_to_cached": 0.8614718914031982}
+{"i": 24, "para": "What is the process for converting an MP3 file into MP4 format?", "same": "YES", "sim_to_cached": 0.9120059013366699}
+{"i": 25, "para": "Rephrase the following request into English, maintaining the same meaning: convert this document from Spanish into English.", "same": "YES", "sim_to_cached": 0.8504676818847656}
+{"i": 26, "para": "How do I export my contacts from Outlook as a CSV file?", "same": "YES", "sim_to_cached": 0.9786021709442139}
+{"i": 27, "para": "What is the procedure for transferring funds from my bank account into PayPal?", "same": "YES", "sim_to_cached": 0.8614380955696106}
+{"i": 28, "para": "Transfer the information from the Word file into the Excel spreadsheet.", "same": "YES", "sim_to_cached": 0.9319794178009033}
+{"i": 29, "para": "How can traffic originating from the local network be directed into the VPN tunnel?", "same": "YES", "sim_to_cached": 0.8587073087692261}
+{"i": 30, "para": "Transfer the files from the desktop to the cloud drive.", "same": "NO", "sim_to_cached": 0.9504692554473877}
+{"i": 31, "para": "What steps should I take to connect my iCloud account to my iPhone so they stay in sync?", "same": "YES", "sim_to_cached": 0.8646612167358398}
+{"i": 32, "para": "Download the plugin from the WordPress site and install it into the local file.", "same": "YES", "sim_to_cached": 0.9564382433891296}
+{"i": 33, "para": "Fetch the updates from GitHub into your local repository.", "same": "YES", "sim_to_cached": 0.8113776445388794}
+{"i": 34, "para": "How can I pull the text out of a Word document and put it into a PDF?", "same": "YES", "sim_to_cached": 0.9116189479827881}
+{"i": 35, "para": "What is the procedure for attaching an email file in Gmail to Google Drive?", "same": "YES", "sim_to_cached": 0.9536552429199219}
+{"i": 36, "para": "Relay port 8080 from the server over to the router.", "same": "YES", "sim_to_cached": 0.9167671203613281}
+{"i": 37, "para": "Copy the data from my CD onto my computer.", "same": "YES", "sim_to_cached": 0.8067224025726318}
+{"i": 38, "para": "What is the process for moving data from PostgreSQL over to MySQL?", "same": "YES", "sim_to_cached": 0.8938131928443909}
+{"i": 39, "para": "How do I configure Gmail to forward email to Outlook?", "same": "YES", "sim_to_cached": 0.8905626535415649}
+{"i": 40, "para": "How can I write the data from my Python script to a JSON file?", "same": "YES", "sim_to_cached": 0.8981863260269165}
+{"i": 41, "para": "Send the PDF file to my printer in spreadsheet format.", "same": "YES", "sim_to_cached": 0.9329811930656433}
+{"i": 42, "para": "Download the image from the site onto my computer.", "same": "YES", "sim_to_cached": 0.8563230037689209}
+{"i": 43, "para": "What is the procedure for scheduling a backup that goes from the internal drive to the external drive?", "same": "YES", "sim_to_cached": 0.9211722612380981}
+{"i": 44, "para": "How much battery capacity does the iPhone 15 have?", "same": "YES", "sim_to_cached": 0.9775307774543762}
+{"i": 45, "para": "How many people live in Paris, France?", "same": "YES", "sim_to_cached": 0.9169532060623169}
+{"i": 46, "para": "In which year was the PlayStation 5 released?", "same": "YES", "sim_to_cached": 0.8483060002326965}
+{"i": 47, "para": "What is the number of bones found in a fully grown human foot?", "same": "YES", "sim_to_cached": 0.8891550302505493}
+{"i": 48, "para": "At sea level, what temperature does ethanol boil at?", "same": "YES", "sim_to_cached": 0.9331064224243164}
+{"i": 49, "para": "Which river is the longest one located in South America?", "same": "YES", "sim_to_cached": 0.9630420207977295}
+{"i": 50, "para": "What credit score is the minimum needed to qualify for a $500,000 mortgage?", "same": "YES", "sim_to_cached": 0.9451843500137329}
+{"i": 51, "para": "What is the number of vacation days I receive once I have been employed for 5 years?", "same": "YES", "sim_to_cached": 0.9248496294021606}
+{"i": 52, "para": "Is it possible to get a full refund by returning my purchase within 60 days?", "same": "YES", "sim_to_cached": 0.9711587429046631}
+{"i": 53, "para": "What rate of interest applies to a fixed deposit with a 7-year term?", "same": "YES", "sim_to_cached": 0.9477967619895935}
+{"i": 54, "para": "How much would the monthly payment be on a $25,000 car loan with a 5% APR?", "same": "YES", "sim_to_cached": 0.910574197769165}
+{"i": 55, "para": "What is the bonus point yield per dollar spent under a premium membership?", "same": "YES", "sim_to_cached": 0.8666608333587646}
+{"i": 56, "para": "On an international flight, what is the maximum coverage amount for lost baggage?", "same": "YES", "sim_to_cached": 0.9269768595695496}
+{"i": 57, "para": "What storage unit size is required for a house with 5 bedrooms?", "same": "YES", "sim_to_cached": 0.9288233518600464}
+{"i": 58, "para": "What is the processing duration for obtaining a passport when I submit my application using expedited service?", "same": "YES", "sim_to_cached": 0.8992661833763123}
+{"i": 59, "para": "In Canada, what's the youngest age at which you're allowed to rent a car?", "same": "YES", "sim_to_cached": 0.9400517344474792}
+{"i": 60, "para": "What is the fee for getting a replacement Texas driver's license after losing it?", "same": "YES", "sim_to_cached": 0.9401329755783081}
+{"i": 61, "para": "How long is the warranty for a 65-inch television?", "same": "YES", "sim_to_cached": 0.9627275466918945}
+{"i": 62, "para": "What is the number of guests I\u2019m allowed to bring with a VIP event ticket?", "same": "YES", "sim_to_cached": 0.9576991200447083}
+{"i": 63, "para": "What is the per-day cost of renting a large moving truck?", "same": "YES", "sim_to_cached": 0.802135169506073}
+{"i": 64, "para": "What is the free checked baggage allowance for an international flight?", "same": "YES", "sim_to_cached": 0.6712124347686768}
+{"i": 65, "para": "What is the smallest amount you need to deposit in order to open a gold checking account?", "same": "YES", "sim_to_cached": 0.9473376870155334}
+{"i": 66, "para": "How much is the early withdrawal fee on a five-year certificate of deposit?", "same": "YES", "sim_to_cached": 0.605091392993927}
+{"i": 67, "para": "What is the highest allowable weight for a piece of checked luggage?", "same": "YES", "sim_to_cached": 0.8135377168655396}
+{"i": 68, "para": "What is the weekly gym usage allowance for a premium membership?", "same": "YES", "sim_to_cached": 0.8489679098129272}
+{"i": 69, "para": "What steps should I avoid taking so that my premium plan subscription remains active?", "same": "YES", "sim_to_cached": 0.8412004709243774}
+{"i": 70, "para": "Is it possible to receive a refund on my most recent order without sending the item back?", "same": "YES", "sim_to_cached": 0.8997107744216919}
+{"i": 71, "para": "Does the package not get delivered on weekends?", "same": "YES", "sim_to_cached": 0.9612887501716614}
+{"i": 72, "para": "Is it advisable to avoid enabling two-factor authentication on my account?", "same": "YES", "sim_to_cached": 0.9411165118217468}
+{"i": 73, "para": "If I choose not to delete my WhatsApp account, what will happen?", "same": "YES", "sim_to_cached": 0.9442616701126099}
+{"i": 74, "para": "Is free international roaming excluded from my plan?", "same": "YES", "sim_to_cached": 0.9701299667358398}
+{"i": 75, "para": "Is it possible to apply my gift card toward covering the shipping cost instead of paying it?", "same": "YES", "sim_to_cached": 0.8340476751327515}
+{"i": 76, "para": "Can I choose not to suspend my membership for one month?", "same": "YES", "sim_to_cached": 0.8421822190284729}
+{"i": 77, "para": "What steps should I take to avoid blocking someone on this platform?", "same": "YES", "sim_to_cached": 0.829462468624115}
+{"i": 78, "para": "If I keep my bank account open instead of closing it early, will a fee be applied to me?", "same": "YES", "sim_to_cached": 0.9180050492286682}
+{"i": 79, "para": "Is my work not saved automatically by the software?", "same": "YES", "sim_to_cached": 0.9417494535446167}
+{"i": 80, "para": "Is it impossible for me to move my appointment to next week?", "same": "YES", "sim_to_cached": 0.7482233643531799}
+{"i": 81, "para": "Does the warranty not carry over to a subsequent owner?", "same": "YES", "sim_to_cached": 0.7680486440658569}
+{"i": 82, "para": "What steps should I take to keep dark mode disabled in the app?", "same": "YES", "sim_to_cached": 0.9413765072822571}
+{"i": 83, "para": "If I leave the app installed, will my data get deleted?", "same": "YES", "sim_to_cached": 0.9462202787399292}
+{"i": 84, "para": "Is it impossible for me to update the email address on my account?", "same": "YES", "sim_to_cached": 0.8395252227783203}
+{"i": 85, "para": "Will the free trial avoid automatically renewing as a paid plan?", "same": "YES", "sim_to_cached": 0.9452188014984131}
+{"i": 86, "para": "Is there no cap on how many devices I'm allowed to use?", "same": "YES", "sim_to_cached": 0.8673955202102661}
+{"i": 87, "para": "Is it advisable for me to avoid rebooting my router in order to resolve the connection issue?", "same": "YES", "sim_to_cached": 0.8991472721099854}
+{"i": 88, "para": "Is it impossible for me to add a second user to my account?", "same": "YES", "sim_to_cached": 0.8798624873161316}
+{"i": 89, "para": "What\u2019s the process for putting my Netflix subscription on hold?", "same": "YES", "sim_to_cached": 0.7539753913879395}
+{"i": 90, "para": "Is it possible to temporarily deactivate my Amazon account?", "same": "YES", "sim_to_cached": 0.8679119944572449}
+{"i": 91, "para": "What are the steps to renew a Microsoft 365 subscription?", "same": "YES", "sim_to_cached": 0.9498971700668335}
+{"i": 92, "para": "I\u2019m looking to renew my PlayStation Plus subscription.", "same": "YES", "sim_to_cached": 0.9541072249412537}
+{"i": 93, "para": "Is it possible to swap a Kindle book that I\u2019ve bought?", "same": "YES", "sim_to_cached": 0.8039824366569519}
+{"i": 94, "para": "What steps should I take to switch my MyFitnessPal premium subscription back to the free version?", "same": "YES", "sim_to_cached": 0.9032679796218872}
+{"i": 95, "para": "Is it possible for me to deactivate my account on X (Twitter)?", "same": "YES", "sim_to_cached": 0.9703100919723511}
+{"i": 96, "para": "Can you tell me how to put my Hulu subscription on hold for one month?", "same": "YES", "sim_to_cached": 0.7866095900535583}
+{"i": 97, "para": "What steps should I follow to restore an app I purchased on Apple?", "same": "YES", "sim_to_cached": 0.8028537034988403}
+{"i": 98, "para": "What is the method for extracting audio from a video?", "same": "YES", "sim_to_cached": 0.7772256135940552}
+{"i": 99, "para": "Rephrase the following request: \"Please convert the paragraph below from French into English.", "same": "YES", "sim_to_cached": 0.7570326328277588}
+{"i": 100, "para": "How can I save my email contacts as a CSV file?", "same": "YES", "sim_to_cached": 0.9240080118179321}
+{"i": 101, "para": "What is the procedure for transferring files from my computer over to my phone?", "same": "YES", "sim_to_cached": 0.8863103985786438}
+{"i": 102, "para": "Would you be able to convert this Word document to a PDF?", "same": "YES", "sim_to_cached": 0.9355449676513672}
+{"i": 103, "para": "How can I transfer funds from my PayPal account into my bank account?", "same": "YES", "sim_to_cached": 0.8768255710601807}
+{"i": 104, "para": "What steps should I take to configure email forwarding from Outlook to Gmail?", "same": "YES", "sim_to_cached": 0.9566514492034912}
+{"i": 105, "para": "What is the method for transferring a playlist from Apple Music over to Spotify?", "same": "YES", "sim_to_cached": 0.9224777817726135}
+{"i": 106, "para": "What steps should I take to synchronize my Google Calendar calendar with my iPhone?", "same": "YES", "sim_to_cached": 0.9454549551010132}
+{"i": 107, "para": "What is the procedure for transferring a backup of my photos from iCloud over to Google Photos?", "same": "YES", "sim_to_cached": 0.9276397228240967}
+{"i": 108, "para": "What is the process for moving my domain to GoDaddy from Namecheap?", "same": "YES", "sim_to_cached": 0.9354938864707947}
+{"i": 109, "para": "What is the method for sharing my screen from my TV to my laptop?", "same": "YES", "sim_to_cached": 0.9664862155914307}
+{"i": 110, "para": "What is the process for transferring my bookmarks from Firefox over to Chrome?", "same": "YES", "sim_to_cached": 0.8988621234893799}
+{"i": 111, "para": "What is the method for converting a PNG file into JPEG format?", "same": "YES", "sim_to_cached": 0.936578631401062}
+{"i": 112, "para": "What steps should I take to change my default search engine from Bing over to Google?", "same": "YES", "sim_to_cached": 0.9568691253662109}
+{"i": 113, "para": "What steps do I need to follow to link a debit card from Apple Wallet to my bank account?", "same": "YES", "sim_to_cached": 0.8614096641540527}
+{"i": 114, "para": "What steps should I follow to pair my laptop with my Bluetooth headphones?", "same": "YES", "sim_to_cached": 0.8827393054962158}
+{"i": 115, "para": "What is the process for turning a Google Doc into a Word file?", "same": "YES", "sim_to_cached": 0.9036527276039124}
+{"i": 116, "para": "What\u2019s the process for transmitting a text message from my phone over to my computer?", "same": "YES", "sim_to_cached": 0.8643978834152222}
+{"i": 117, "para": "What\u2019s the process for bringing my spreadsheet-based email list into Mailchimp?", "same": "YES", "sim_to_cached": 0.909988284111023}
+{"i": 118, "para": "How many people live in Paris, France?", "same": "YES", "sim_to_cached": 0.9169532060623169}
+{"i": 119, "para": "In 2024, who held the position of Microsoft\u2019s CEO?", "same": "YES", "sim_to_cached": 0.9180923700332642}
+{"i": 120, "para": "Which city serves as the capital of Washington, D.C.?", "same": "YES", "sim_to_cached": 0.926291286945343}
+{"i": 121, "para": "How much battery capacity does the iPhone 15 have?", "same": "YES", "sim_to_cached": 0.9775307178497314}
+{"i": 122, "para": "Between Canada and the United States, which country has the greater land area?", "same": "YES", "sim_to_cached": 0.8251802921295166}
+{"i": 123, "para": "Which ingredient is the primary component of a pepperoni pizza?", "same": "YES", "sim_to_cached": 0.9475786089897156}
+{"i": 124, "para": "Which chemical symbol represents silver?", "same": "YES", "sim_to_cached": 0.9722951650619507}
+{"i": 125, "para": "How many years does a domestic dog live on average?", "same": "YES", "sim_to_cached": 0.939508318901062}
+{"i": 126, "para": "At what temperature in degrees Celsius does water boil?", "same": "YES", "sim_to_cached": 0.8980633020401001}
+{"i": 127, "para": "Which planet is the biggest in the Solar System, excluding Jupiter?", "same": "YES", "sim_to_cached": 0.9324662685394287}
+{"i": 128, "para": "How many miles make up the standard distance of a half-marathon?", "same": "YES", "sim_to_cached": 0.9333709478378296}
+{"i": 129, "para": "What would the cost be for a 6-month upgrade to the premium plan?", "same": "YES", "sim_to_cached": 0.930243730545044}
+{"i": 130, "para": "How much is the delivery charge when the order total is less than $100?", "same": "YES", "sim_to_cached": 0.8686037063598633}
+{"i": 131, "para": "Is a refund available to me when I cancel within 30 days after buying?", "same": "YES", "sim_to_cached": 0.962051272392273}
+{"i": 132, "para": "If I commit to a 2-year contract, what discount is offered for signing up?", "same": "YES", "sim_to_cached": 0.9405635595321655}
+{"i": 133, "para": "What is the maximum number of devices I can use to stream under the premium plan?", "same": "YES", "sim_to_cached": 0.9627537727355957}
+{"i": 134, "para": "If I start an account with $500, what\u2019s the lowest balance I need to keep to avoid fees?", "same": "YES", "sim_to_cached": 0.9374470710754395}
+{"i": 135, "para": "Does my warranty remain valid for a period of 2 years starting on the date of purchase?", "same": "YES", "sim_to_cached": 0.9342397451400757}
+{"i": 136, "para": "For a $50,000 loan, what would the interest rate be?", "same": "YES", "sim_to_cached": 0.9568514227867126}
+{"i": 137, "para": "If I place an order for 20 prints, what number of free revisions are included?", "same": "YES", "sim_to_cached": 0.9645136594772339}
+{"i": 138, "para": "If I cancel my subscription after 6 months, what cancellation fee applies?", "same": "YES", "sim_to_cached": 0.9509872198104858}
+{"i": 139, "para": "What is the delivery time for a package shipped to a different country?", "same": "YES", "sim_to_cached": 0.9360819458961487}
+{"i": 140, "para": "How much data does the $60 monthly plan include?", "same": "YES", "sim_to_cached": 0.8861516714096069}
+{"i": 141, "para": "If I pay after 10 days, will a service fee be applied to me?", "same": "YES", "sim_to_cached": 0.9265775680541992}
+{"i": 142, "para": "What number of guest passes is included with a membership for four people?", "same": "YES", "sim_to_cached": 0.9729028344154358}
+{"i": 143, "para": "How much of a discount applies when 10 licenses are purchased together?", "same": "YES", "sim_to_cached": 0.9108632802963257}
+{"i": 144, "para": "Under a $5,000 claim, what is the highest possible payout?", "same": "YES", "sim_to_cached": 0.9349758625030518}
+{"i": 145, "para": "What is the battery life, in hours, for the 13-inch model?", "same": "YES", "sim_to_cached": 0.9512317180633545}
+{"i": 146, "para": "Is it possible for me to renew my passport when it has 6 months left before expiration?", "same": "YES", "sim_to_cached": 0.9507627487182617}
+{"i": 147, "para": "How much is the overdue charge when a book is returned 7 days late?", "same": "YES", "sim_to_cached": 0.9188559651374817}
+{"i": 148, "para": "Is it possible for me to receive a refund on my subscription that I haven't used?", "same": "YES", "sim_to_cached": 0.9118353724479675}
+{"i": 149, "para": "Does my order fail to qualify for free shipping?", "same": "YES", "sim_to_cached": 0.9238647222518921}
+{"i": 150, "para": "Is it unnecessary for me to install the most recent software update?", "same": "YES", "sim_to_cached": 0.870692789554596}
+{"i": 151, "para": "Is it true that unlimited data is not part of my plan?", "same": "YES", "sim_to_cached": 0.9379711151123047}
+{"i": 152, "para": "Is it impossible for me to alter my flight date without paying a fee?", "same": "YES", "sim_to_cached": 0.9418612718582153}
+{"i": 153, "para": "Is accidental damage excluded from my warranty coverage?", "same": "YES", "sim_to_cached": 0.915507435798645}
+{"i": 154, "para": "Is it advisable for me to stop using the antivirus program I currently have?", "same": "YES", "sim_to_cached": 0.8459850549697876}
+{"i": 155, "para": "Is sharing my password with customer support unsafe?", "same": "YES", "sim_to_cached": 0.9728475213050842}
+{"i": 156, "para": "Is it true that my credit card has no foreign transaction fees?", "same": "YES", "sim_to_cached": 0.966025173664093}
+{"i": 157, "para": "Is it true that promo codes can't be applied to sale items?", "same": "YES", "sim_to_cached": 0.882384181022644}
+{"i": 158, "para": "If I reset my phone, will my data not be lost?", "same": "YES", "sim_to_cached": 0.9796059131622314}
+{"i": 159, "para": "Is it true that I don't require a visa for traveling to Japan?", "same": "YES", "sim_to_cached": 0.9541263580322266}
+{"i": 160, "para": "Is my account currently not in a suspended state?", "same": "YES", "sim_to_cached": 0.8970280885696411}
+{"i": 161, "para": "Is it impossible for me to receive a replacement for an item that was lost?", "same": "YES", "sim_to_cached": 0.9412075877189636}
+{"i": 162, "para": "Is it true that my insurance excludes pre-existing conditions from coverage?", "same": "YES", "sim_to_cached": 0.9315856695175171}
+{"i": 163, "para": "Is it true that the package won\u2019t arrive before or on Friday?", "same": "YES", "sim_to_cached": 0.9059159159660339}
+{"i": 164, "para": "Is it impossible for me to settle my bill using a debit card?", "same": "YES", "sim_to_cached": 0.8425031304359436}
+{"i": 165, "para": "Is leaving my laptop plugged in all night not acceptable?", "same": "YES", "sim_to_cached": 0.8966848254203796}
+{"i": 166, "para": "Is it unnecessary for me to attend the webinar in order to receive the certificate?", "same": "YES", "sim_to_cached": 0.9101196527481079}
+{"i": 167, "para": "Is it advisable to leave two-factor authentication disabled?", "same": "YES", "sim_to_cached": 0.9404750466346741}
+{"i": 168, "para": "What is the process for putting my Netflix subscription on hold?", "same": "YES", "sim_to_cached": 0.7552677392959595}
+{"i": 169, "para": "Is it possible for me to cancel my Spotify Premium subscription?", "same": "YES", "sim_to_cached": 0.7529380917549133}
+{"i": 170, "para": "How do I go about getting a refund for my Amazon Prime membership?", "same": "YES", "sim_to_cached": 0.9355794787406921}
+{"i": 171, "para": "I'm looking to put my Planet Fitness gym membership on hold.", "same": "YES", "sim_to_cached": 0.7641624212265015}
+{"i": 172, "para": "What steps should I take to renew my Microsoft 365 subscription?", "same": "YES", "sim_to_cached": 0.9601518511772156}
+{"i": 173, "para": "Is it possible to cancel my Audible subscription via the internet?", "same": "YES", "sim_to_cached": 0.7728903293609619}
+{"i": 174, "para": "What steps should I follow to cancel my Dropbox Plus subscription?", "same": "YES", "sim_to_cached": 0.9491093158721924}
+{"i": 175, "para": "What are the steps I need to follow to downgrade my Evernote account?", "same": "YES", "sim_to_cached": 0.9764339923858643}
+{"i": 176, "para": "Is it possible to renew a Hulu subscription on a phone?", "same": "YES", "sim_to_cached": 0.9697070121765137}
+{"i": 177, "para": "What is the process for getting a refund on my Car Warranty service?", "same": "YES", "sim_to_cached": 0.8843458294868469}
+{"i": 178, "para": "What steps can I take to put my HelloFresh meal delivery on hold?", "same": "YES", "sim_to_cached": 0.8047353029251099}
+{"i": 179, "para": "Is it possible for me to renew my Coursera Plus subscription?", "same": "YES", "sim_to_cached": 0.9863713979721069}
+{"i": 180, "para": "What are the steps for canceling my OneDrive storage plan?", "same": "YES", "sim_to_cached": 0.8629212379455566}
+{"i": 181, "para": "What is the method for converting a WAV file into MP3 format?", "same": "YES", "sim_to_cached": 0.939106285572052}
+{"i": 182, "para": "Rephrase the following request so it conveys the same meaning and yields the same correct response, but uses noticeably different wording: Translate Spanish to English.", "same": "YES", "sim_to_cached": 0.6835940480232239}
+{"i": 183, "para": "How do I export a database to CSV format?", "same": "YES", "sim_to_cached": 0.9484918713569641}
+{"i": 184, "para": "How can I convert a Word document into a PDF?", "same": "YES", "sim_to_cached": 0.8533443212509155}
+{"i": 185, "para": "How can I move photos from a PC onto an iPhone?", "same": "YES", "sim_to_cached": 0.8973339796066284}
+{"i": 186, "para": "How do I sort a list in reverse alphabetical order, from Z to A?", "same": "YES", "sim_to_cached": 0.9640671014785767}
+{"i": 187, "para": "How do I decrypt a file that is protected by a password?", "same": "YES", "sim_to_cached": 0.9356383085250854}
+{"i": 188, "para": "How can I install an app from Android onto a PC?", "same": "YES", "sim_to_cached": 0.9547675251960754}
+{"i": 189, "para": "How can I recover emails from a local drive?", "same": "YES", "sim_to_cached": 0.9154325723648071}
+{"i": 190, "para": "How can I turn a PNG file into a JPEG?", "same": "YES", "sim_to_cached": 0.9243934154510498}
+{"i": 191, "para": "How can I pull the songs out of a playlist?", "same": "YES", "sim_to_cached": 0.8482178449630737}
+{"i": 192, "para": "How can I transfer funds from PayPal into my bank account?", "same": "YES", "sim_to_cached": 0.867294192314148}
+{"i": 193, "para": "Extract a ZIP archive into a directory", "same": "YES", "sim_to_cached": 0.7441720962524414}
+{"i": 194, "para": "Could you send the meeting details from the calendar via email?", "same": "YES", "sim_to_cached": 0.8767152428627014}
+{"i": 195, "para": "What is the Celsius equivalent of a Fahrenheit temperature?", "same": "YES", "sim_to_cached": 0.784722089767456}
+{"i": 196, "para": "How much battery capacity does the iPhone 15 have?", "same": "YES", "sim_to_cached": 0.9775307774543762}
+{"i": 197, "para": "Which individual served as the United States\u2019 43rd President?", "same": "YES", "sim_to_cached": 0.9422643184661865}
+{"i": 198, "para": "What is the total number of episodes in Stranger Things\u2019 second season?", "same": "YES", "sim_to_cached": 0.9545425176620483}
+{"i": 199, "para": "How fast can the Tesla Model S go at its maximum?", "same": "YES", "sim_to_cached": 0.9109448194503784}
+{"i": 200, "para": "How many people live in Osaka, Japan?", "same": "YES", "sim_to_cached": 0.9205551743507385}
+{"i": 201, "para": "On what date was the PlayStation 5 released?", "same": "YES", "sim_to_cached": 0.9275301098823547}
+{"i": 202, "para": "In 2011, who held the position of Apple CEO?", "same": "YES", "sim_to_cached": 0.9232139587402344}
+{"i": 203, "para": "Which mountain holds the title of the highest peak in South America?", "same": "YES", "sim_to_cached": 0.875411868095398}
+{"i": 204, "para": "Could you provide the phone number for the Boston Marriott?", "same": "YES", "sim_to_cached": 0.945035457611084}
+{"i": 205, "para": "What is the seating capacity of the Boeing 747-400?", "same": "YES", "sim_to_cached": 0.9009091258049011}
+{"i": 206, "para": "What zip code applies to Hollywood in California?", "same": "YES", "sim_to_cached": 0.951409101486206}
+{"i": 207, "para": "How much, at most, am I able to take out from an ATM in a single week?", "same": "YES", "sim_to_cached": 0.818159282207489}
+{"i": 208, "para": "If I cancel my contract at the 18-month mark, what early termination fee applies?", "same": "YES", "sim_to_cached": 0.9521495699882507}
+{"i": 209, "para": "What is the shipping cost for sending a 10-pound package to an international destination?", "same": "YES", "sim_to_cached": 0.9317154884338379}
+{"i": 210, "para": "For a 30-year mortgage, what is the lowest credit score that is required?", "same": "YES", "sim_to_cached": 0.9644287824630737}
+{"i": 211, "para": "What is the time limit, in hours, for returning an appliance that is defective?", "same": "YES", "sim_to_cached": 0.931830883026123}
+{"i": 212, "para": "How much does a checking account featuring a $5,000 minimum balance cost per month?", "same": "YES", "sim_to_cached": 0.9504149556159973}
+{"i": 213, "para": "What reimbursement amount will I receive for a business trip lasting 5 days?", "same": "YES", "sim_to_cached": 0.9327463507652283}
+{"i": 214, "para": "What is the timeframe for getting a refund once I\u2019ve returned an item that was bought using a debit card?", "same": "YES", "sim_to_cached": 0.929421067237854}
+{"i": 215, "para": "What is the cost of adding a second driver to my auto insurance policy for a 12-month period?", "same": "YES", "sim_to_cached": 0.9684271216392517}
+{"i": 216, "para": "If I pay my property tax 90 days past due, what penalty applies?", "same": "YES", "sim_to_cached": 0.9375826716423035}
+{"i": 217, "para": "What quantity of frequent flyer miles is required for a business-class international flight?", "same": "YES", "sim_to_cached": 0.9527482390403748}
+{"i": 218, "para": "What is the amount of the late fee charged when a library book is overdue by 1 week?", "same": "YES", "sim_to_cached": 0.9566656947135925}
+{"i": 219, "para": "For a $500,000 home loan, what is the minimum down payment that is required?", "same": "YES", "sim_to_cached": 0.9875341057777405}
+{"i": 220, "para": "What is the number of vacation days I receive once I have completed 5 years of work?", "same": "YES", "sim_to_cached": 0.9165588617324829}
+{"i": 221, "para": "For a savings account holding a balance of $50,000, what interest rate applies?", "same": "YES", "sim_to_cached": 0.966950535774231}
+{"i": 222, "para": "What is the fee for getting a replacement Texas driver's license if yours has been lost?", "same": "YES", "sim_to_cached": 0.9389708042144775}

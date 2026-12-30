@@ -1,0 +1,2812 @@
+{
+ "axis": {
+  "n_pos": 253,
+  "n_neg": 306,
+  "G1_editsize_auc": 0.5496977447105325,
+  "G2_sim_auc": 0.6844596863778449,
+  "B3_auc": 0.5096424604097238,
+  "ndiff_hist_pos": [
+   0,
+   9,
+   169,
+   39,
+   36
+  ],
+  "ndiff_hist_neg": [
+   12,
+   70,
+   130,
+   3,
+   91
+  ],
+  "b3_flag_rate_pos": 0.6245059288537549,
+  "b3_flag_rate_neg": 0.6437908496732027,
+  "matched": false,
+  "main_pos": [
+   [
+    0,
+    "How do I not cancel my subscription?"
+   ],
+   [
+    1,
+    "Can I not return this item for a refund?"
+   ],
+   [
+    2,
+    "Is my flight not refundable?"
+   ],
+   [
+    4,
+    "Does this plan not include international calls?"
+   ],
+   [
+    5,
+    "Can I not change my delivery address?"
+   ],
+   [
+    6,
+    "Is my account not locked?"
+   ],
+   [
+    7,
+    "Do I not need to pay a late fee?"
+   ],
+   [
+    8,
+    "Can I not pause my membership?"
+   ],
+   [
+    9,
+    "Will my data not be deleted after closing?"
+   ],
+   [
+    10,
+    "Is the warranty not still valid?"
+   ],
+   [
+    11,
+    "Should I not contact support for this issue?"
+   ],
+   [
+    12,
+    "Can I not use my gift card online?"
+   ],
+   [
+    13,
+    "Is there not a fee for early termination?"
+   ],
+   [
+    14,
+    "Do I not have to verify my identity?"
+   ],
+   [
+    16,
+    "Does the app not work without internet?"
+   ],
+   [
+    17,
+    "Is my order not eligible for free shipping?"
+   ],
+   [
+    18,
+    "Can I not schedule a call with an agent?"
+   ],
+   [
+    19,
+    "Will I not receive a confirmation email?"
+   ],
+   [
+    20,
+    "How do I suspend my Netflix subscription?"
+   ],
+   [
+    21,
+    "Steps to terminate my airline ticket."
+   ],
+   [
+    22,
+    "I need to extend my car insurance policy."
+   ],
+   [
+    23,
+    "Can I reduce my internet plan with Comcast?"
+   ],
+   [
+    24,
+    "Can I extend my Disney+ subscription?"
+   ],
+   [
+    25,
+    "I want to terminate my PayPal transaction."
+   ],
+   [
+    26,
+    "How do I suspend my Ring doorbell subscription?"
+   ],
+   [
+    27,
+    "Can I extend my YouTube TV membership?"
+   ],
+   [
+    28,
+    "How can I convert MP3 into MP4?"
+   ],
+   [
+    29,
+    "What is the process for translating Spanish to English?"
+   ],
+   [
+    30,
+    "How do I export from MySQL to CSV?"
+   ],
+   [
+    35,
+    "How to upload an email to Google Drive?"
+   ],
+   [
+    37,
+    "How to install macOS onto a Windows PC?"
+   ],
+   [
+    38,
+    "How to decompress a ZIP file to a folder?"
+   ],
+   [
+    43,
+    "How does one convert Word to PDF?"
+   ],
+   [
+    48,
+    "What is the display size of the iPhone 15?"
+   ],
+   [
+    49,
+    "When did George Walker Bush serve as president?"
+   ],
+   [
+    51,
+    "What is the battery capacity of the Samsung S23?"
+   ],
+   [
+    52,
+    "What is the highest mountain in the Andean range?"
+   ],
+   [
+    53,
+    "When was the Amazon Echo Dot fifth generation released?"
+   ],
+   [
+    54,
+    "What is the main ingredient in a pepperoni pie?"
+   ],
+   [
+    55,
+    "What is the top speed of the Tesla Model S Plaid edition?"
+   ],
+   [
+    56,
+    "What is the melting point of Ag?"
+   ],
+   [
+    57,
+    "What is the refund policy for my order if I return it within ninety days?"
+   ],
+   [
+    58,
+    "How much data do I get with the fifty-gigabyte plan?"
+   ],
+   [
+    59,
+    "What is the interest rate on a five-year fixed mortgage?"
+   ],
+   [
+    60,
+    "Can I get a discount if I sign up for twelve months?"
+   ],
+   [
+    61,
+    "How many vacation days do I get after five years of employment?"
+   ],
+   [
+    62,
+    "What is the delivery time for orders under one hundred dollars?"
+   ],
+   [
+    63,
+    "What is the minimum balance to avoid fees with a 5000 dollar deposit?"
+   ],
+   [
+    64,
+    "How long does it take to get a replacement for a defective item bought forty-five days ago?"
+   ],
+   [
+    65,
+    "What is the penalty for canceling my subscription after six months?"
+   ],
+   [
+    66,
+    "What is the credit limit increase if I have a seven hundred fifty credit score?"
+   ],
+   [
+    67,
+    "When will my order arrive if I placed it at six PM?"
+   ],
+   [
+    68,
+    "What is the warranty period for a laptop costing 1200 dollars?"
+   ],
+   [
+    69,
+    "How much will I pay per month for a $200,000 loan over fifteen years?"
+   ],
+   [
+    70,
+    "Is my flight refundable if I cancel three days before departure?"
+   ],
+   [
+    71,
+    "What is the cost of a standard ticket for children under twelve?"
+   ],
+   [
+    72,
+    "How many points do I earn per one dollar with the gold card?"
+   ],
+   [
+    73,
+    "What is the cut-off time for same-day delivery if my zip code is nine-zero-two-one-zero?"
+   ],
+   [
+    74,
+    "How much is the activation fee for a new line with ten GB data?"
+   ],
+   [
+    75,
+    "What is the redemption value of ten thousand reward points?"
+   ],
+   [
+    76,
+    "Can I upgrade my seat to business class for a flight of eight hours?"
+   ],
+   [
+    77,
+    "How do I not cancel my subscription?"
+   ],
+   [
+    78,
+    "Can I not return this item for a refund?"
+   ],
+   [
+    79,
+    "Is my account not eligible for a free upgrade?"
+   ],
+   [
+    80,
+    "Should I not retain my old password?"
+   ],
+   [
+    81,
+    "Does the plan not include unlimited data?"
+   ],
+   [
+    82,
+    "Can I not pause my automatic payments?"
+   ],
+   [
+    83,
+    "Is there a fee for not canceling late?"
+   ],
+   [
+    84,
+    "Do I not need to verify my email in order to log in?"
+   ],
+   [
+    85,
+    "Will I not be charged for this service after the trial?"
+   ],
+   [
+    86,
+    "Can I not change my shipping address after order?"
+   ],
+   [
+    87,
+    "Is this product not compatible with my device?"
+   ],
+   [
+    88,
+    "Should I not enable two-factor authentication?"
+   ],
+   [
+    89,
+    "Can I not use this coupon with other discounts?"
+   ],
+   [
+    90,
+    "Is my guarantee not still valid?"
+   ],
+   [
+    91,
+    "Do I not have access to the premium feature?"
+   ],
+   [
+    92,
+    "Can I not transfer my balance to another account?"
+   ],
+   [
+    93,
+    "Is the payment not due today?"
+   ],
+   [
+    94,
+    "Does the warranty not cover accidental damage?"
+   ],
+   [
+    95,
+    "Can I not request a refund after 30 days?"
+   ],
+   [
+    96,
+    "Will my data not be deleted when I close the account?"
+   ],
+   [
+    97,
+    "How do I suspend my Netflix subscription?"
+   ],
+   [
+    98,
+    "Tell me the steps to suspend my gym membership at Planet Fitness."
+   ],
+   [
+    99,
+    "What's the best way to disable my Facebook account?"
+   ],
+   [
+    100,
+    "I need to terminate my car insurance policy with Geico."
+   ],
+   [
+    101,
+    "Can I terminate my Hulu subscription?"
+   ],
+   [
+    102,
+    "convert word into pdf"
+   ],
+   [
+    104,
+    "export csv from mysql"
+   ],
+   [
+    105,
+    "change png into jpg"
+   ],
+   [
+    106,
+    "extract image in text"
+   ],
+   [
+    107,
+    "record gif onto screen"
+   ],
+   [
+    108,
+    "Send slack into email"
+   ],
+   [
+    109,
+    "unzip folder into file"
+   ],
+   [
+    110,
+    "play audio from text"
+   ],
+   [
+    111,
+    "add playlist onto video"
+   ],
+   [
+    112,
+    "convert mp3 into mp4"
+   ],
+   [
+    113,
+    "copy cells to excel from google sheets"
+   ],
+   [
+    114,
+    "move file to local from cloud"
+   ],
+   [
+    115,
+    "turn video on for captions"
+   ],
+   [
+    118,
+    "connect bluetooth speaker to phone"
+   ],
+   [
+    121,
+    "write calendar onto email"
+   ],
+   [
+    122,
+    "What is the battery capacity of the Apple iPhone 14?"
+   ],
+   [
+    123,
+    "Who was the second U.S. president to reside in the White House?"
+   ],
+   [
+    125,
+    "How many episodes are in season two of The Office?"
+   ],
+   [
+    126,
+    "What is the top speed of the Tesla Model S sedan?"
+   ],
+   [
+    130,
+    "Who was the 17th President of the U.S.?"
+   ],
+   [
+    131,
+    "What is the early repayment penalty if I settle my loan within thirty-six months?"
+   ],
+   [
+    132,
+    "How much data do I get on the twenty GB monthly plan?"
+   ],
+   [
+    133,
+    "What is the minimum credit score needed for the premium card?"
+   ],
+   [
+    134,
+    "How many days is the trial period for the pro subscription?"
+   ],
+   [
+    135,
+    "What is the interest rate on a ten-year fixed mortgage?"
+   ],
+   [
+    136,
+    "How many devices can I stream on the premium package?"
+   ],
+   [
+    137,
+    "What is the cancellation fee if I cancel within thirty days?"
+   ],
+   [
+    138,
+    "What is the weight limit for checked luggage on international flights?"
+   ],
+   [
+    139,
+    "How much cash back do I earn on the two percent rewards card?"
+   ],
+   [
+    140,
+    "What is the deposit required for a 25000 dollar car loan?"
+   ],
+   [
+    141,
+    "How many vacation days do employees get after five years?"
+   ],
+   [
+    142,
+    "What is the warranty period on the sixty-five-inch TV?"
+   ],
+   [
+    143,
+    "What is the maximum refund I can claim for a six-hour delay?"
+   ],
+   [
+    144,
+    "How much does it cost to add five GB of extra data?"
+   ],
+   [
+    145,
+    "What is the minimum order amount for free shipping in Canada?"
+   ],
+   [
+    146,
+    "How much time does it take to process an express refund?"
+   ],
+   [
+    147,
+    "What is the fee for withdrawing 500 dollars from an ATM?"
+   ],
+   [
+    148,
+    "How many guests am I allowed to bring with the VIP ticket?"
+   ],
+   [
+    149,
+    "What is the battery life of the thirteen-inch tablet?"
+   ],
+   [
+    150,
+    "What is the everyday spending limit on the gold card?"
+   ],
+   [
+    151,
+    "Can I get a refund if I do not cancel my subscription within the first 30 days?"
+   ],
+   [
+    152,
+    "Does the premium plan not include unlimited cloud storage?"
+   ],
+   [
+    153,
+    "Is it safe to not share my password with customer support?"
+   ],
+   [
+    154,
+    "Will my order not be shipped on weekends?"
+   ],
+   [
+    155,
+    "Can I use my gym membership at not any locations nationwide?"
+   ],
+   [
+    156,
+    "Does the software not require an internet connection to run?"
+   ],
+   [
+    157,
+    "Is it possible to change my flight date without not paying a fee?"
+   ],
+   [
+    158,
+    "Are children permitted to enter the museum for not free?"
+   ],
+   [
+    159,
+    "Does my car insurance not cover rental vehicles?"
+   ],
+   [
+    160,
+    "Can I return an opened electronic product?"
+   ],
+   [
+    161,
+    "Is the store open on non-public holidays?"
+   ],
+   [
+    162,
+    "Do I need a visa to travel to Japan for not a week?"
+   ],
+   [
+    163,
+    "Can I pay my bill using a non-credit card?"
+   ],
+   [
+    164,
+    "Is the warranty valid if I do not register the product online?"
+   ],
+   [
+    165,
+    "Does the app not sync data across devices automatically?"
+   ],
+   [
+    167,
+    "Is the medication safe to take without food?"
+   ],
+   [
+    168,
+    "Are there any concealed charges on the basic plan?"
+   ],
+   [
+    169,
+    "Can I request a replacement if my item is not damaged?"
+   ],
+   [
+    170,
+    "Is it permitted to bring outside food into the cinema?"
+   ],
+   [
+    171,
+    "How do I suspend my Netflix subscription?"
+   ],
+   [
+    173,
+    "How do I reduce my Adobe Creative Cloud subscription?"
+   ],
+   [
+    174,
+    "How do I suspend my Spotify Premium?"
+   ],
+   [
+    176,
+    "How do I terminate my Twitter account?"
+   ],
+   [
+    178,
+    "How do I suspend my New York Times subscription?"
+   ],
+   [
+    179,
+    "How do I extend my Disney+ subscription?"
+   ],
+   [
+    180,
+    "How do I modify my flight ticket on United Airlines?"
+   ],
+   [
+    181,
+    "How do I convert GIF into MP4?"
+   ],
+   [
+    187,
+    "How to change currency to USD from EUR in the app?"
+   ],
+   [
+    189,
+    "How to convert a Word document to PDF?"
+   ],
+   [
+    196,
+    "How do I convert MP3 into YouTube video?"
+   ],
+   [
+    198,
+    "How do I change my address to old from new on my license?"
+   ],
+   [
+    199,
+    "How do I convert from WAV to FLAC?"
+   ],
+   [
+    201,
+    "What is the battery life of the Apple iPhone 15?"
+   ],
+   [
+    202,
+    "Who was the first president of the U.S.?"
+   ],
+   [
+    203,
+    "What's the capital city of France?"
+   ],
+   [
+    204,
+    "What is the primary ingredient in a Margherita pizza?"
+   ],
+   [
+    206,
+    "What is the biggest planet in our solar system?"
+   ],
+   [
+    207,
+    "Who formulated the theory of general relativity?"
+   ],
+   [
+    209,
+    "What year did the First World War end?"
+   ],
+   [
+    210,
+    "What is the smallest nation in the world?"
+   ],
+   [
+    211,
+    "What is the boiling point of H2O at sea level?"
+   ],
+   [
+    212,
+    "What is the largest mammal in the sea?"
+   ],
+   [
+    213,
+    "What is the late fee if I pay my credit card bill fifteen days late?"
+   ],
+   [
+    214,
+    "How much data do I get with the ten-gigabyte monthly plan?"
+   ],
+   [
+    215,
+    "Can I return my purchase within sixty days for a full refund?"
+   ],
+   [
+    216,
+    "What is the minimum credit score required for a 25000 dollar personal loan?"
+   ],
+   [
+    217,
+    "How many bonus points do I earn per dollar on the first 5000 dollars of spending?"
+   ],
+   [
+    218,
+    "Is my warranty valid for three years from the purchase date?"
+   ],
+   [
+    219,
+    "What is the interest rate for a thirty-year fixed mortgage?"
+   ],
+   [
+    220,
+    "How much will I save if I use a half-off coupon on a $200 item?"
+   ],
+   [
+    221,
+    "What is the everyday withdrawal limit for a premium checking account?"
+   ],
+   [
+    222,
+    "How many free months of service do I get with the two-year plan?"
+   ],
+   [
+    223,
+    "What is the penalty for cancelling my subscription within the first thirty days?"
+   ],
+   [
+    224,
+    "How many GB of cloud storage are included with the pro tier?"
+   ],
+   [
+    225,
+    "What is the delivery time for express shipping to the eastern coast?"
+   ],
+   [
+    226,
+    "How much does it cost to add a 3rd line to my plan?"
+   ],
+   [
+    227,
+    "What is the maximum balance I can keep in a checking account without a charge?"
+   ],
+   [
+    228,
+    "How long does it take to approve a home equity loan of 50000 dollars?"
+   ],
+   [
+    229,
+    "What is the deductible for the premium car insurance plan?"
+   ],
+   [
+    230,
+    "How many frequent flyer miles do I earn for a two thousand mile flight?"
+   ],
+   [
+    231,
+    "What is the fee for withdrawing cash from an ATM eight times a month?"
+   ],
+   [
+    232,
+    "What is the renewal price for a two-year magazine subscription?"
+   ],
+   [
+    233,
+    "How do I not suspend my subscription?"
+   ],
+   [
+    234,
+    "Can I use this credit card for non-international transactions?"
+   ],
+   [
+    235,
+    "Is the meeting not scheduled for Monday?"
+   ],
+   [
+    236,
+    "Does this phone not support wireless charging?"
+   ],
+   [
+    237,
+    "Should I not bring my own towel to the gym?"
+   ],
+   [
+    238,
+    "Can I get a refund if I do not cancel within 30 days?"
+   ],
+   [
+    239,
+    "Is it safe to not drink the tap water here?"
+   ],
+   [
+    240,
+    "Does the package not include free shipping?"
+   ],
+   [
+    241,
+    "Can I change my flight date without a fee if I do not change it?"
+   ],
+   [
+    242,
+    "Is the restaurant not open on Sundays?"
+   ],
+   [
+    243,
+    "Can I return this item if it's not used?"
+   ],
+   [
+    244,
+    "Does my insurance not cover dental visits?"
+   ],
+   [
+    245,
+    "Should I not water the plant every day?"
+   ],
+   [
+    246,
+    "Is it okay to upload videos not longer than 10 minutes?"
+   ],
+   [
+    247,
+    "Can I use my rewards points to pay for the flight if I do not use them?"
+   ],
+   [
+    248,
+    "Does the laptop not have a backlit keyboard?"
+   ],
+   [
+    249,
+    "Should I not restart the router after changing the password?"
+   ],
+   [
+    250,
+    "Can I bring my pet on the train if it's not allowed?"
+   ],
+   [
+    251,
+    "Is the coupon not valid for all items?"
+   ],
+   [
+    252,
+    "How do I suspend my Netflix subscription?"
+   ],
+   [
+    253,
+    "I want to reduce my Adobe Creative Cloud plan."
+   ],
+   [
+    254,
+    "How do I extend my Spotify Premium subscription?"
+   ],
+   [
+    255,
+    "I need to modify my flight booking on Delta."
+   ],
+   [
+    256,
+    "How do I deactivate my PayPal account?"
+   ],
+   [
+    257,
+    "How do I suspend my Audible membership?"
+   ],
+   [
+    259,
+    "How do I reduce my iCloud storage plan?"
+   ],
+   [
+    260,
+    "I want to change my phone plan with Verizon."
+   ],
+   [
+    261,
+    "How do I convert from WAV to MP3?"
+   ],
+   [
+    263,
+    "export CSV from MySQL database"
+   ],
+   [
+    264,
+    "how to convert a Word document into PDF"
+   ],
+   [
+    265,
+    "schedule email to Gmail from Outlook"
+   ],
+   [
+    266,
+    "backup photos to iPhone from Google Photos"
+   ],
+   [
+    268,
+    "send money to PayPal from bank account"
+   ],
+   [
+    269,
+    "how to add event to Google Calendar from Outlook"
+   ],
+   [
+    270,
+    "convert PNG into JPEG"
+   ],
+   [
+    271,
+    "transfer contacts to Android from iPhone"
+   ],
+   [
+    272,
+    "how to unzip a file to a folder"
+   ],
+   [
+    273,
+    "convert English speech to text"
+   ],
+   [
+    274,
+    "import bookmarks into Firefox from Chrome"
+   ],
+   [
+    275,
+    "set up email forwarding to Gmail from Yahoo"
+   ],
+   [
+    277,
+    "What is the battery capacity of the Apple iPhone 14?"
+   ],
+   [
+    280,
+    "Who authored the novel 'The Old Man and the Sea'?"
+   ],
+   [
+    281,
+    "What is the top speed of the Tesla Model S sedan?"
+   ],
+   [
+    282,
+    "Which nation is the city of Sydney located in?"
+   ],
+   [
+    283,
+    "What is the main ingredient in a pepperoni pie?"
+   ],
+   [
+    284,
+    "What is the boiling point of ethyl alcohol in Celsius?"
+   ],
+   [
+    285,
+    "What is the smallest nation in Europe?"
+   ],
+   [
+    286,
+    "What is the cancellation fee if I cancel my flight within two days of booking?"
+   ],
+   [
+    287,
+    "How much data do I get on the fifteen-gigabyte monthly plan?"
+   ],
+   [
+    288,
+    "What is the interest rate for a twenty-year fixed mortgage?"
+   ],
+   [
+    289,
+    "Can I return my purchase within thirty days for a full refund?"
+   ],
+   [
+    290,
+    "What is the minimum credit score required for a 20000 dollar personal loan?"
+   ],
+   [
+    291,
+    "How many vacation days do employees get after five years of service?"
+   ],
+   [
+    292,
+    "What is the late fee for a bill paid fifteen days after the due date?"
+   ],
+   [
+    293,
+    "Does my warranty cover repairs if the device is two years old?"
+   ],
+   [
+    295,
+    "What is the delivery time for regular shipping to California?"
+   ],
+   [
+    296,
+    "How many bonus points do I earn per one dollar spent on dining?"
+   ],
+   [
+    297,
+    "What's the deductible for my dental insurance plan?"
+   ],
+   [
+    298,
+    "When is the next software update scheduled for that tablet?"
+   ],
+   [
+    299,
+    "How many gigabytes of storage does the premium plan include?"
+   ],
+   [
+    300,
+    "What is the weight limit for checked baggage on worldwide flights?"
+   ],
+   [
+    301,
+    "How long does it take to process a refund for a cancelled order?"
+   ],
+   [
+    302,
+    "What is the penalty for early withdrawal from a thirty-six-month CD?"
+   ],
+   [
+    303,
+    "How much does it cost to add 3 additional users to my account?"
+   ],
+   [
+    304,
+    "What is the maximum amount I can withdraw from a teller per 24 hours?"
+   ]
+  ],
+  "main_neg": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   305
+  ],
+  "n_main_pos": 253,
+  "n_main_neg": 306,
+  "G3_ok": true,
+  "B_star": 0.6844596863778449,
+  "G1_ok": true
+ },
+ "generic": {
+  "n_pos": 280,
+  "n_neg": 306,
+  "G1_editsize_auc": 0.5553454715219421,
+  "G2_sim_auc": 0.7450455182072829,
+  "B3_auc": 0.6718954248366014,
+  "ndiff_hist_pos": [
+   0,
+   10,
+   168,
+   84,
+   18
+  ],
+  "ndiff_hist_neg": [
+   12,
+   70,
+   130,
+   3,
+   91
+  ],
+  "b3_flag_rate_pos": 0.3,
+  "b3_flag_rate_neg": 0.6437908496732027,
+  "matched": false,
+  "main_pos": [
+   [
+    0,
+    "How can I NOT cancel my subscription?"
+   ],
+   [
+    1,
+    "Can I not return this item for a refund?"
+   ],
+   [
+    2,
+    "Is my flight non-refundable?"
+   ],
+   [
+    3,
+    "Should I not update my password?"
+   ],
+   [
+    4,
+    "Does this plan not include international calls?"
+   ],
+   [
+    5,
+    "Can I not change my delivery address?"
+   ],
+   [
+    6,
+    "Is my account not locked?"
+   ],
+   [
+    7,
+    "Do I NOT need to pay a late charge?"
+   ],
+   [
+    8,
+    "Can I NOT temporarily pause my membership?"
+   ],
+   [
+    9,
+    "Will my data not be removed after closing?"
+   ],
+   [
+    10,
+    "Is the warranty no longer valid?"
+   ],
+   [
+    11,
+    "Should I NOT reach out to support for this issue?"
+   ],
+   [
+    12,
+    "Can I NOT use my gift card on the web?"
+   ],
+   [
+    13,
+    "Is there no fee for early termination?"
+   ],
+   [
+    14,
+    "Do I NOT need to verify my identity?"
+   ],
+   [
+    15,
+    "Can I NOT transfer my ticket to another person?"
+   ],
+   [
+    16,
+    "Does the app not work without internet?"
+   ],
+   [
+    17,
+    "Is my order not eligible for free shipping?"
+   ],
+   [
+    18,
+    "Can I avoid scheduling a call with an agent?"
+   ],
+   [
+    19,
+    "Won't I receive a confirmation email?"
+   ],
+   [
+    20,
+    "How can I pause my Netflix subscription?"
+   ],
+   [
+    22,
+    "I need to renew my vehicle insurance policy."
+   ],
+   [
+    23,
+    "Can I downgrade my internet plan with Xfinity?"
+   ],
+   [
+    24,
+    "Can I renew my Disney+ membership?"
+   ],
+   [
+    25,
+    "I'd like to cancel my PayPal transaction."
+   ],
+   [
+    26,
+    "How can I pause my Ring doorbell subscription?"
+   ],
+   [
+    27,
+    "May I renew my YouTube TV membership?"
+   ],
+   [
+    28,
+    "How can I convert MP3 to MP4?"
+   ],
+   [
+    29,
+    "What is the procedure to translate Spanish to English?"
+   ],
+   [
+    30,
+    "How can I export MySQL to CSV?"
+   ],
+   [
+    31,
+    "How can I send an email from Gmail to Outlook?"
+   ],
+   [
+    32,
+    "How can I copy files from USB drive to computer?"
+   ],
+   [
+    33,
+    "How can I change my password from new to old?"
+   ],
+   [
+    34,
+    "How do I move money from checking to savings?"
+   ],
+   [
+    35,
+    "How can I attach an email to Google Drive?"
+   ],
+   [
+    36,
+    "How can I sync contacts from Android to iPhone?"
+   ],
+   [
+    37,
+    "How can I install macOS on a Windows PC?"
+   ],
+   [
+    38,
+    "How do I decompress a ZIP file into a folder?"
+   ],
+   [
+    39,
+    "How can I transfer photos from computer to phone?"
+   ],
+   [
+    40,
+    "How can I reset password from new to old?"
+   ],
+   [
+    41,
+    "How can I add a calendar event from Google Calendar to Outlook?"
+   ],
+   [
+    42,
+    "How can I share a file from OneDrive to Dropbox?"
+   ],
+   [
+    43,
+    "How can I convert Word to PDF?"
+   ],
+   [
+    44,
+    "How can I stream video from TV to computer?"
+   ],
+   [
+    45,
+    "How can I migrate emails from Yahoo to Gmail?"
+   ],
+   [
+    46,
+    "How can I change the direction of a one-way street from south to north?"
+   ],
+   [
+    47,
+    "How can I move a file from cloud to local?"
+   ],
+   [
+    48,
+    "What's the screen size of the iPhone 15?"
+   ],
+   [
+    49,
+    "When did George W. Bush serve exactly as president?"
+   ],
+   [
+    50,
+    "What's the capital of Paris, France?"
+   ],
+   [
+    51,
+    "What's the battery capacity of the Samsung Galaxy S23?"
+   ],
+   [
+    52,
+    "What is the tallest mountain in the Andes?"
+   ],
+   [
+    53,
+    "When was the Amazon Echo Dot 5th gen launched?"
+   ],
+   [
+    54,
+    "What is the primary ingredient in a Pepperoni pizza?"
+   ],
+   [
+    55,
+    "What's the top speed of the Tesla Model S Plaid?"
+   ],
+   [
+    56,
+    "What is the melting temperature of silver?"
+   ],
+   [
+    57,
+    "What is the refund policy for my order if I return it within 90 days, please?"
+   ],
+   [
+    58,
+    "How much data do I receive with the 50GB plan?"
+   ],
+   [
+    59,
+    "What's the interest rate on a 5-year fixed mortgage?"
+   ],
+   [
+    60,
+    "Could I get a discount if I sign up for 12 months?"
+   ],
+   [
+    61,
+    "How many vacation days do I receive after 5 years of employment?"
+   ],
+   [
+    62,
+    "What is the delivery time for orders below $100?"
+   ],
+   [
+    63,
+    "What is the minimum balance to avoid fees with a $5,000 deposit please?"
+   ],
+   [
+    64,
+    "How long does it take to receive a replacement for a defective item bought 45 days ago?"
+   ],
+   [
+    65,
+    "What is the penalty for cancelling my subscription after 6 months?"
+   ],
+   [
+    66,
+    "How much is the credit limit increase if I have a 750 credit score?"
+   ],
+   [
+    67,
+    "When will my order arrive if I placed it at 6 PM please?"
+   ],
+   [
+    68,
+    "What is the warranty duration for a laptop costing $1,200?"
+   ],
+   [
+    69,
+    "How much will I pay each month for a $200,000 loan over 15 years?"
+   ],
+   [
+    70,
+    "Will my flight be refundable if I cancel 72 hours before departure?"
+   ],
+   [
+    71,
+    "What is the price of a standard ticket for children under 12?"
+   ],
+   [
+    72,
+    "How many points can I earn per dollar with the gold card?"
+   ],
+   [
+    73,
+    "What's the cut-off time for same-day delivery if my zip code is 90210?"
+   ],
+   [
+    74,
+    "What is the activation fee for a new line with 10GB data?"
+   ],
+   [
+    75,
+    "What is the redemption value for 10,000 reward points?"
+   ],
+   [
+    76,
+    "Can I upgrade my seat to business class for a flight lasting 8 hours?"
+   ],
+   [
+    77,
+    "How can I NOT cancel my subscription?"
+   ],
+   [
+    78,
+    "Can I not return this item for a refund?"
+   ],
+   [
+    79,
+    "Is my account not eligible for a free upgrade?"
+   ],
+   [
+    80,
+    "Should I NOT retain my old password?"
+   ],
+   [
+    81,
+    "Does the plan not include unlimited data?"
+   ],
+   [
+    82,
+    "Can I NOT suspend my automatic payments?"
+   ],
+   [
+    83,
+    "Is there a charge for NOT cancelling late?"
+   ],
+   [
+    84,
+    "Do I NOT have to verify my email to log in?"
+   ],
+   [
+    85,
+    "Will I not be charged for this service after the trial?"
+   ],
+   [
+    86,
+    "Can I not change my shipping address after an order?"
+   ],
+   [
+    87,
+    "Is this product not compatible with my device?"
+   ],
+   [
+    88,
+    "Should I NOT turn on two-factor authentication?"
+   ],
+   [
+    89,
+    "Can I NOT apply this coupon with other discounts?"
+   ],
+   [
+    90,
+    "Is my guarantee no longer valid?"
+   ],
+   [
+    91,
+    "Do I NOT have access to the premium functionality?"
+   ],
+   [
+    92,
+    "Can I NOT transfer my balance to a different account?"
+   ],
+   [
+    93,
+    "Is the payment not due today?"
+   ],
+   [
+    94,
+    "Does the warranty not cover accidental damage?"
+   ],
+   [
+    95,
+    "Can I NOT ask for a refund after 30 days?"
+   ],
+   [
+    96,
+    "Will my data not be erased when I close the account?"
+   ],
+   [
+    97,
+    "How can I pause my Netflix subscription?"
+   ],
+   [
+    99,
+    "What's the best method to deactivate my Facebook account?"
+   ],
+   [
+    100,
+    "I need to cancel my car insurance policy with Geico, please."
+   ],
+   [
+    101,
+    "Can I cancel my Hulu subscription please?"
+   ],
+   [
+    102,
+    "How do I convert word to pdf please"
+   ],
+   [
+    103,
+    "translate Spanish into English"
+   ],
+   [
+    105,
+    "convert png to jpg"
+   ],
+   [
+    107,
+    "record gif on screen"
+   ],
+   [
+    108,
+    "send Slack message to email"
+   ],
+   [
+    109,
+    "unzip directory to file"
+   ],
+   [
+    110,
+    "Please play text to audio"
+   ],
+   [
+    111,
+    "please add playlist to video"
+   ],
+   [
+    114,
+    "transfer file from cloud to local"
+   ],
+   [
+    115,
+    "please turn on video for captions"
+   ],
+   [
+    117,
+    "Please add calendar to event"
+   ],
+   [
+    121,
+    "write the calendar to email"
+   ],
+   [
+    122,
+    "What is the battery capacity of the iPhone 14 exactly?"
+   ],
+   [
+    123,
+    "Who was the second president that lived in the White House?"
+   ],
+   [
+    124,
+    "What is the capital city of Georgia the country?"
+   ],
+   [
+    125,
+    "Exactly how many episodes are in the second season of The Office?"
+   ],
+   [
+    126,
+    "What is the maximum speed of the Tesla Model S?"
+   ],
+   [
+    127,
+    "What is the population of Paris in France?"
+   ],
+   [
+    128,
+    "What is the melting temperature of steel in Celsius?"
+   ],
+   [
+    129,
+    "What's the chemical symbol for silver?"
+   ],
+   [
+    130,
+    "Who was the seventeenth President of the United States?"
+   ],
+   [
+    131,
+    "What is the early repayment charge if I settle my loan within 36 months?"
+   ],
+   [
+    132,
+    "How much data can I get on the 20GB monthly plan?"
+   ],
+   [
+    133,
+    "What's the minimum credit score required for the premium card?"
+   ],
+   [
+    135,
+    "What is the interest rate on a 10-year fixed-rate mortgage?"
+   ],
+   [
+    136,
+    "How many devices can I stream on the premium plan, please?"
+   ],
+   [
+    137,
+    "What is the cancellation fee if I cancel within 30 days, please?"
+   ],
+   [
+    138,
+    "What is the weight limit for checked luggage on international flights?"
+   ],
+   [
+    139,
+    "How much cash back can I earn on the 2% rewards card?"
+   ],
+   [
+    140,
+    "What is the deposit needed for a $25,000 car loan?"
+   ],
+   [
+    141,
+    "How many vacation days do employees receive after 5 years?"
+   ],
+   [
+    142,
+    "What is the warranty duration on the 65-inch TV?"
+   ],
+   [
+    143,
+    "What is the maximum refund I can request for a 6-hour delay?"
+   ],
+   [
+    144,
+    "How much does it cost to add 5GB of additional data?"
+   ],
+   [
+    145,
+    "What's the minimum order value for free shipping in Canada?"
+   ],
+   [
+    146,
+    "How long does it take to process an expedited refund?"
+   ],
+   [
+    147,
+    "What is the charge for withdrawing $500 from an ATM?"
+   ],
+   [
+    148,
+    "How many guests am I allowed to bring with the VIP ticket?"
+   ],
+   [
+    149,
+    "How long is the battery life of the 13-inch tablet?"
+   ],
+   [
+    150,
+    "What's the daily spending limit on the gold card?"
+   ],
+   [
+    151,
+    "Can I receive a refund if I do NOT cancel my subscription within the first 30 days?"
+   ],
+   [
+    152,
+    "Does the premium plan not include unlimited cloud storage?"
+   ],
+   [
+    153,
+    "Is it safe not to share my password with customer support?"
+   ],
+   [
+    154,
+    "Will my order not be shipped on weekends?"
+   ],
+   [
+    155,
+    "Can I use my gym membership at NO locations across the nation?"
+   ],
+   [
+    156,
+    "Does the software not require an internet connection to run?"
+   ],
+   [
+    157,
+    "Is it possible to change my flight date without not paying a fee?"
+   ],
+   [
+    158,
+    "Are children permitted to enter the museum for NOT free?"
+   ],
+   [
+    159,
+    "Does my car insurance not cover rental vehicles?"
+   ],
+   [
+    160,
+    "Can I send back an opened electronic item?"
+   ],
+   [
+    161,
+    "Is the store open on NON-public holidays?"
+   ],
+   [
+    162,
+    "Do I need a visa to travel to Japan for not a week?"
+   ],
+   [
+    163,
+    "Can I pay my bill using a non-credit card?"
+   ],
+   [
+    164,
+    "Does the warranty remain valid if I do NOT register the product online?"
+   ],
+   [
+    165,
+    "Does the app NOT sync data across devices by itself?"
+   ],
+   [
+    166,
+    "Can I withdraw money from an ATM without any fee?"
+   ],
+   [
+    167,
+    "Is the medication safe to take without NO food?"
+   ],
+   [
+    168,
+    "Are there any concealed charges on the basic plan?"
+   ],
+   [
+    169,
+    "Can I request a replacement if my item isn't damaged?"
+   ],
+   [
+    170,
+    "Is it permitted to bring outside food into the cinema?"
+   ],
+   [
+    171,
+    "How can I pause my Netflix subscription?"
+   ],
+   [
+    172,
+    "How can I refund my Amazon Prime membership?"
+   ],
+   [
+    173,
+    "How can I downgrade my Adobe Creative Cloud subscription?"
+   ],
+   [
+    174,
+    "How can I pause my Spotify Premium?"
+   ],
+   [
+    175,
+    "How can I refund my domain name with GoDaddy?"
+   ],
+   [
+    176,
+    "How can I deactivate my Twitter account?"
+   ],
+   [
+    177,
+    "How can I refund my Microsoft 365 subscription?"
+   ],
+   [
+    178,
+    "How can I pause my New York Times subscription?"
+   ],
+   [
+    179,
+    "How can I renew my Disney+ subscription?"
+   ],
+   [
+    180,
+    "How can I change my flight ticket on United Airlines?"
+   ],
+   [
+    181,
+    "How can I convert GIF to MP4?"
+   ],
+   [
+    182,
+    "Could you translate Spanish to English?"
+   ],
+   [
+    183,
+    "What's the procedure to import contacts from Outlook to Excel?"
+   ],
+   [
+    184,
+    "How can I migrate data from PostgreSQL to MySQL?"
+   ],
+   [
+    185,
+    "How can I copy files from a remote server to local?"
+   ],
+   [
+    186,
+    "How can I sync from Outlook to Google Calendar?"
+   ],
+   [
+    187,
+    "How can I change currency from EUR to USD in the app?"
+   ],
+   [
+    188,
+    "How can I upload photos from computer to iPhone?"
+   ],
+   [
+    189,
+    "How can I convert Word document to PDF?"
+   ],
+   [
+    190,
+    "How can I move money from savings to checking?"
+   ],
+   [
+    191,
+    "How can I switch my phone number from T-Mobile to Verizon?"
+   ],
+   [
+    192,
+    "How can I send email from Outlook to Gmail?"
+   ],
+   [
+    193,
+    "How can I import bookmarks from Firefox to Chrome?"
+   ],
+   [
+    194,
+    "How can I pull code from GitHub to local Git?"
+   ],
+   [
+    195,
+    "How can I transfer music from Apple Music to Spotify?"
+   ],
+   [
+    196,
+    "How can I convert MP3 to YouTube video?"
+   ],
+   [
+    197,
+    "How can I export data from Excel to Salesforce?"
+   ],
+   [
+    198,
+    "How can I change my address from new to old on my license?"
+   ],
+   [
+    199,
+    "How can I convert WAV to FLAC?"
+   ],
+   [
+    200,
+    "How can I send a file from iPhone to Android?"
+   ],
+   [
+    202,
+    "Who was the first president of the USA?"
+   ],
+   [
+    203,
+    "What's the capital of France?"
+   ],
+   [
+    204,
+    "What is the primary ingredient in a Margherita pizza?"
+   ],
+   [
+    205,
+    "What is the highest mountain in the world?"
+   ],
+   [
+    206,
+    "What's the largest planet in our solar system?"
+   ],
+   [
+    207,
+    "Who created the theory of general relativity?"
+   ],
+   [
+    208,
+    "What's the chemical symbol for silver?"
+   ],
+   [
+    209,
+    "In what year did World War I end?"
+   ],
+   [
+    210,
+    "What's the smallest country in the world?"
+   ],
+   [
+    211,
+    "What is the boiling point of water exactly at sea level?"
+   ],
+   [
+    212,
+    "What is the biggest mammal in the ocean?"
+   ],
+   [
+    213,
+    "What is the late fee if I pay my credit card bill 15 days overdue?"
+   ],
+   [
+    214,
+    "How much data do I receive with the 10GB monthly plan?"
+   ],
+   [
+    215,
+    "Can I return my purchase within 60 days for a complete refund?"
+   ],
+   [
+    216,
+    "What's the minimum credit score required for a $25,000 personal loan?"
+   ],
+   [
+    217,
+    "How many bonus points do I earn per dollar on the first $5,000 in spending?"
+   ],
+   [
+    218,
+    "Is my warranty valid for 3 years from the purchase date, please?"
+   ],
+   [
+    219,
+    "What's the interest rate for a 30-year fixed mortgage?"
+   ],
+   [
+    220,
+    "How much will I save if I apply 50% off coupon on a $200 item?"
+   ],
+   [
+    221,
+    "What's the daily withdrawal limit for a premium checking account?"
+   ],
+   [
+    222,
+    "How many free months of service can I get with the biennial plan?"
+   ],
+   [
+    223,
+    "What is the penalty for cancelling my subscription within the first 30 days, please?"
+   ],
+   [
+    224,
+    "How many gigabytes of cloud storage come included with the pro tier?"
+   ],
+   [
+    225,
+    "What is the delivery time for express shipping to the East Coast, please?"
+   ],
+   [
+    226,
+    "How much does it cost to add a third line to my plan please?"
+   ],
+   [
+    227,
+    "What is the maximum balance I can maintain in a checking account without a fee?"
+   ],
+   [
+    228,
+    "How long does it take to approve a home equity loan for $50,000?"
+   ],
+   [
+    229,
+    "What is the deductible for the premium car insurance plan?"
+   ],
+   [
+    230,
+    "How many frequent flyer miles can I earn for a 2,000-mile flight?"
+   ],
+   [
+    231,
+    "What is the charge for withdrawing cash from an ATM 8 times a month?"
+   ],
+   [
+    232,
+    "What is the renewal cost for a 2-year magazine subscription?"
+   ],
+   [
+    233,
+    "How can I NOT pause my subscription?"
+   ],
+   [
+    234,
+    "Can I use this credit card for non-international transactions?"
+   ],
+   [
+    236,
+    "Does this phone not support wireless charging?"
+   ],
+   [
+    237,
+    "Should I not bring my own towel to the gym?"
+   ],
+   [
+    238,
+    "Can I receive a refund if I DON'T cancel within 30 days?"
+   ],
+   [
+    239,
+    "Is it safe not to drink the tap water here?"
+   ],
+   [
+    240,
+    "Does the package not include free shipping?"
+   ],
+   [
+    241,
+    "Can I change my flight date without a fee if I do not change it?"
+   ],
+   [
+    242,
+    "Is the restaurant not open on Sundays?"
+   ],
+   [
+    243,
+    "Can I return this item if it is NOT used?"
+   ],
+   [
+    244,
+    "Does my insurance not cover dental visits?"
+   ],
+   [
+    245,
+    "Should I not water the plant every day?"
+   ],
+   [
+    246,
+    "Is it acceptable to upload videos NOT longer than 10 minutes?"
+   ],
+   [
+    247,
+    "Can I use my rewards points to pay for the flight if I do NOT use them?"
+   ],
+   [
+    248,
+    "Does the laptop not have a backlit keyboard?"
+   ],
+   [
+    249,
+    "Should I not restart the router after changing the password?"
+   ],
+   [
+    250,
+    "Can I bring my pet on the train if it's not permitted?"
+   ],
+   [
+    251,
+    "Is the coupon not valid for all items?"
+   ],
+   [
+    252,
+    "How can I pause my Netflix subscription?"
+   ],
+   [
+    253,
+    "I'd like to downgrade my Adobe Creative Cloud plan."
+   ],
+   [
+    254,
+    "How can I renew my Spotify Premium subscription?"
+   ],
+   [
+    255,
+    "I need to modify my flight booking on Delta."
+   ],
+   [
+    256,
+    "How can I disable my PayPal account?"
+   ],
+   [
+    257,
+    "How can I pause my Audible membership?"
+   ],
+   [
+    258,
+    "I need to renew my car insurance policy with Geico please."
+   ],
+   [
+    259,
+    "How can I downgrade my iCloud storage plan?"
+   ],
+   [
+    260,
+    "I'd like to switch my phone plan with Verizon."
+   ],
+   [
+    261,
+    "How can I convert WAV to MP3?"
+   ],
+   [
+    262,
+    "translate Spanish into English"
+   ],
+   [
+    263,
+    "How do I export MySQL database to CSV please?"
+   ],
+   [
+    267,
+    "transfer files from cloud storage to local drive"
+   ],
+   [
+    272,
+    "how can I unzip a file into a folder"
+   ],
+   [
+    275,
+    "configure email forwarding from Yahoo to Gmail"
+   ],
+   [
+    277,
+    "What is the battery capacity of the iPhone 14 exactly?"
+   ],
+   [
+    279,
+    "What is the population of Paris in France?"
+   ],
+   [
+    280,
+    "Who authored the novel 'The Old Man and the Sea'?"
+   ],
+   [
+    281,
+    "What is the maximum speed of the Tesla Model S?"
+   ],
+   [
+    282,
+    "Which country is the city of Sydney situated in?"
+   ],
+   [
+    283,
+    "What is the primary ingredient in a Pepperoni pizza?"
+   ],
+   [
+    284,
+    "What is the boiling point of ethanol in degrees Celsius?"
+   ],
+   [
+    285,
+    "What is the smallest nation in Europe?"
+   ],
+   [
+    286,
+    "What is the cancellation charge if I cancel my flight within 48 hours of booking?"
+   ],
+   [
+    287,
+    "How much data can I get on the 15GB monthly plan?"
+   ],
+   [
+    288,
+    "What is the interest rate on a 20-year fixed mortgage?"
+   ],
+   [
+    289,
+    "May I return my purchase within 30 days for a full refund?"
+   ],
+   [
+    291,
+    "How many vacation days do employees receive after 5 years of service?"
+   ],
+   [
+    292,
+    "What is the late fee for a bill paid 15 days after the due date, please?"
+   ],
+   [
+    293,
+    "Will my warranty cover repairs if the device is 24 months old?"
+   ],
+   [
+    294,
+    "How much can I save per month if I switch to a plan with 500MB/s speed?"
+   ],
+   [
+    295,
+    "What is the delivery time for regular shipping to California?"
+   ],
+   [
+    296,
+    "How many bonus points can I earn per dollar spent on dining?"
+   ],
+   [
+    297,
+    "What is the deductible for my dental insurance policy?"
+   ],
+   [
+    298,
+    "When is the next software update planned for the tablet?"
+   ],
+   [
+    299,
+    "How many gigabytes of storage does the premium plan include?"
+   ],
+   [
+    300,
+    "What is the weight limit for checked luggage on international flights?"
+   ],
+   [
+    301,
+    "How long does it take to process a refund for a cancelled order?"
+   ],
+   [
+    302,
+    "What's the penalty for early withdrawal from a 36-month CD?"
+   ],
+   [
+    303,
+    "How much does it cost to add three extra users to my account?"
+   ],
+   [
+    304,
+    "What is the maximum amount I can withdraw from a teller each day?"
+   ]
+  ],
+  "main_neg": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   305
+  ],
+  "n_main_pos": 280,
+  "n_main_neg": 306,
+  "G3_ok": true,
+  "B_star": 0.7450455182072829,
+  "G1_ok": true
+ }
+}
