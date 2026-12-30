@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amstext}
+\usepackage{bm}
+\usepackage{newpxtext}
+\usepackage[vvarbb]{newpxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[normalem]{ulem}
+\usepackage{longtable}
+\usepackage{fvextra}
+\usepackage{calc}
+\usepackage{newunicodechar}
+\usepackage{needspace}
+\usepackage{hyperref}
+
+\definecolor{headingcolor}{HTML}{1F3864}
+\definecolor{linkcolor}{HTML}{2A5DB0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkcolor,
+  citecolor=linkcolor,
+  urlcolor=linkcolor,
+  pdftitle={Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift},
+  pdfauthor={Chengyou Xin, Maryam Aly Mohamed Aly Abouelseoud}
+}
+
+% Section headings: sans, bold, small-caps-ish color accent to set them
+% apart from the serif body text without introducing a second display face.
+\titleformat{\section}
+  {\normalfont\sffamily\bfseries\large\color{headingcolor}}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\sffamily\bfseries\color{headingcolor}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\captionsetup{font=small,labelfont={bf,sf},labelsep=colon,margin=8pt,skip=8pt}
+
+\renewcommand{\arraystretch}{1.2}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{itemsep=3pt,topsep=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textsc{Where Semantic Cache Verifiers Break}}
+\fancyhead[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\sffamily\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+
+\newunicodechar{—}{\textemdash}
+\newunicodechar{–}{\textendash}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{§}{\S}
+\newunicodechar{…}{\ldots}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{□}{\ensuremath{\square}}
+\newunicodechar{⌈}{\ensuremath{\lceil}}
+\newunicodechar{⌉}{\ensuremath{\rceil}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∝}{\ensuremath{\propto}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{ê}{\ensuremath{\hat{e}}}
+\newunicodechar{Ĉ}{\ensuremath{\hat{C}}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{κ}{\ensuremath{\kappa}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\newcounter{none}
+\def\LTcaptype{none}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip plus 2pt minus 1pt}
+\raggedbottom
+\title{\textbf{Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift}}
+\author{Chengyou Xin\\
+  {\normalsize LoopDot AI Research}
+  \and
+  Maryam Aly Mohamed Aly Abouelseoud\\
+  {\normalsize Alexandria University}}
+\date{2026-12-30}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent
+Semantic caches verify borderline hits with a small cross-encoder and a calibrated threshold. We stress-test this on three benchmark streams and a real support stream.
+
+(1) On 306 LLM-generated minimal pairs, an off-the-shelf verifier accepts 84.0\% under forced verification, and in-domain fine-tuning does not help. False accepts alone mislead: a word-level diff of the cached query cuts them to 12.4\% mostly by rejecting correct rewordings. On correct edits as small as the adversarial ones, the diff hurts in all eight comparisons, and only an NLI-pretrained cross-encoder with targeted data clearly beats similarity (AUC 0.82--0.86 vs 0.68), still accepting 41--51\% of adversarial pairs at 10\% false rejects.
+
+(2) Margin-based deferral to an LLM judge and a per-request conformal gate do not beat a cost-tuned threshold with periodic recalibration.
+
+(3) The discarded retrieval similarity helps only a weak verifier. In a two-candidate cascade the second candidate's correct rate climbs from 0\% to 83\% as the cache fills, defeating fit-then-freeze calibration. With full feedback an online threshold holds a per-request target (4.8--6.4\% at 5\%) without a prospective guarantee; neither it nor a frozen threshold nears target for error among accepted hits.
+\end{abstract}
+
+\begin{center}
+\small\textbf{Code and experimental artifacts:} \url{https://github.com/imxinchengyou/CacheVerifier}
+\end{center}
+\needspace{8\baselineskip}
+\section{Introduction}\label{introduction}
+
+Verified semantic caching adds a second stage to embedding retrieval. A request whose nearest cached entry is very similar is served directly; one in a similarity gray zone goes to a verifier, usually a small cross-encoder scoring (new request, cached answer), and a threshold set on calibration data decides reuse. Companion work measured what this gains on natural traffic (Xin \& Abouelseoud, 2026) and when the threshold carries a finite-sample risk guarantee (Xin \& Abouelseoud, 2026b). Both rest on three assumptions this paper tests:
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Natural pairs suffice to judge the verifier} (§4). They do not: fine-tuning does not protect against minimal pairs, false accepts alone reward edit-size shortcuts, and on a size-matched test only NLI with targeted data partly helps.
+\item
+  \textbf{Per-request uncertainty signals add value} (§5). They do not beat a cost-tuned threshold with periodic recalibration.
+\item
+  \textbf{One score and a calibrated threshold suffice} (§6). Not always: the discarded similarity helps a weak verifier, and in cascades the verified population shifts with cache state.
+\end{enumerate}
+
+\needspace{8\baselineskip}
+\section{Setup}\label{setup}
+
+\textbf{Pipeline.} Requests arrive in stream order; the nearest cached entry is found by embedding cosine similarity. Similarity ≥ \(τ_{\mathrm{high}}\) = 0.97 is served directly; {[}\(τ_{\mathrm{low}}\), \(τ_{\mathrm{high}}\)) with \(τ_{\mathrm{low}}\) = 0.80 is the gray zone. ``Honest calibration'' splits the gray-zone stream chronologically 50/50, picks the threshold on the first half (Youden's J unless stated) and evaluates on the second. Unless stated otherwise, \emph{error} and \emph{risk} mean the wrong-reuse rate per request, P(accepted and wrong), not the error among accepted hits, P(wrong \textbar{} accepted); hit rate counts every accepted request.
+
+\textbf{Streams.} \emph{SemCacheLMArena} (60,000 chatbot prompts) and \emph{SemCacheSearchQueries} (150,000 search queries, answers regenerated after a data defect) from vCache (Schroeder et al., 2026), where reuse is correct when two requests share an equivalence class; \emph{Quora Question Pairs} (Iyer et al., 2017), classes rebuilt by union-find, the matched question standing in for the answer; and \emph{comcastcares}, a timestamped Twitter support stream (Axelbrooke, 2017), used in §6.3.
+
+\textbf{Verifiers.} Off-the-shelf \texttt{cross-encoder/ms-marco-MiniLM-L6-v2} (gray-zone AUC 0.72 / 0.61 / 0.60 on LmArena / Quora / SearchQueries); the same model fine-tuned on the first-half labels of LmArena (0.88) and SearchQueries (0.71); and \texttt{cross-encoder/nli-MiniLM2-L6-H768} (§4).
+
+\needspace{8\baselineskip}
+\section{Related Work}\label{related-work}
+
+Paraphrase detectors fail on minimal pairs, which motivated adversarial sets such as PAWS (Zhang et al., 2019); semantic-cache work has documented false hits from near-duplicates with different conditions and routes each request to reuse, verification or regeneration on similarity, calibrated risk and uncertainty (Pan et al., 2026), and has learned thresholds online under a user-set error bound (Schroeder et al., 2026). We propose neither a router nor an online threshold; we measure where the verifier stage fails and when existing mechanisms hold. Classification with a reject option (Chow, 1970; El-Yaniv \& Wiener, 2010; Geifman \& El-Yaniv, 2017), learning to defer (Cortes et al., 2016; Mozannar \& Sontag, 2020) and conformal reject options (Szabadváry et al., 2025) make abstention learnable; §5.1 asks whether the verifier's own score supplies the needed signal. Weighted conformal prediction handles covariate shift with density ratios (Tibshirani et al., 2019), and adaptive conformal inference (ACI) adjusts a threshold online (Gibbs \& Candès, 2021); the companion paper bounds an audited ACI threshold in a cache (Xin \& Abouelseoud, 2026b, Theorem 1), whose full-feedback case we use in §6.3.
+
+\needspace{8\baselineskip}
+\section{Adversarial Queries}\label{adversarial-queries}
+
+\subsection{Red-teaming}\label{red-teaming}
+
+\texttt{deepseek-chat} generated triples (query\_a, query\_b, answer\_b) on five axes (negation, action-verb swap, direction reversal, named-entity swap, quantity swap), with answer\_b correct for query\_b and wrong for query\_a. Pairs were kept if their \texttt{all-MiniLM-L6-v2} similarity is at least \(τ_{\mathrm{low}}\) = 0.80; four rounds of 20 per axis were pooled (306 of 400), because single rounds swung between 58.2\% and 85.2\% false accepts. 136 of the 306 reach \(τ_{\mathrm{high}}\) (66 of 76 direction reversals, 59 of 79 negations) and would be direct hits under default thresholds, so we score the verifier as if every hit were verified (Xin \& Abouelseoud, 2026b, §7), not the deployed pipeline end to end: on the 170 gray-zone pairs the off-the-shelf verifier accepts 80.0\%, and with the direct hits 88.9\% of all 306 pairs are reused. Both LmArena verifiers scored (query\_a, answer\_b): the off-the-shelf one accepts 84.0\% {[}79.7, 87.9{]} (95\% bootstrap) and the fine-tuned one 87.6\% {[}83.7, 91.2{]}; by axis, negation 96.2\% / 98.7\% (79 pairs), quantity 96.2\% / 90.0\% (80), direction 86.8\% / 92.1\% (76), action verb 59.4\% / 68.8\% (32) and entity 48.7\% / 66.7\% (39). The errors are confident (``can I use this gift card on sale items'' against its negation scored 11.32, threshold 0), and natural fine-tuning teaches the stream's noise, not robustness: without a threshold the two models separate correct from wrong edits at AUC 0.58 and 0.60 (§4.3).
+
+\subsection{False accepts alone mislead: two shortcuts}\label{false-accepts-alone-mislead-two-shortcuts}
+
+We first judged repairs by false accepts. Each repair adds 223 separately generated triples, each as a wrong pair (query\_a, answer\_b) and a right pair (query\_b, answer\_b): 446 rows beside 11,271 natural ones (3.8\% of the mix). We tried \emph{targeted data} alone, targeted data plus a \emph{word-level diff} of the cached query (``removed: pause; added: cancel''), and an \emph{NLI starting point} with the same data. At the default threshold false accepts fall from 84.0\% to 53.6\%, to 12.4\% with the diff, and to 3.6--15.7\% with NLI and the diff on three streams, with LmArena natural AUC at 0.86--0.88.
+
+\textbf{Shortcut 1: ``any change, reject''.} In the right pair the new query equals the cached one, so its diff is always ``identical''. On 277 meaning-preserving paraphrases of query\_b (generated and checked by \texttt{deepseek-chat}), the six diff models reject 14--91\%, against 5\% for natural fine-tuning; all six fail the matched test below (AUC 0.56--0.67).
+
+\textbf{Shortcut 2: ``large change, accept''.} Using paraphrases as right pairs creates the opposite shortcut: they change a median of 12 words, adversarial queries 2, so edit size alone separates the classes at AUC 0.995, and the retrained diff models reject 40--69\% of exact repeats. Natural traffic barely carries this signal (edit-size AUC 0.61 LmArena, 0.51 Quora), so correct test edits must be as small, and of the same kind, as the adversarial ones.
+
+\subsection{A matched test}\label{a-matched-test}
+
+\textbf{Construction.} For each test triple, \texttt{deepseek-chat} made a minimal meaning-preserving edit of query\_b along the adversarial axis: a number written differently (12 → twelve), the entity named differently, the negation rephrased (don't → do not), an exact verb synonym (pause → suspend), or a reordered direction phrase. The test and the 223 training triples came from the same five per-axis generation instructions in separate runs, so this is a prompt-family-matched test: it does not show transfer to unseen edit types or templates (overlap is checked below). Edits were kept if they change 1--4 tokens, keep similarity ≥ 0.80, and both \texttt{deepseek-chat} and \texttt{gpt-4o-mini} judge the answer unchanged: 253 of 306 (direction 41 of 76). Against the 306 negatives, edit size gives AUC 0.55 and a rule flagging digits, negation words or non-initial capitals 0.51 (0.67 on synonym-only edits, which is why edits follow the axis); similarity to the cached query gives 0.684, the baseline \(B^*\). For a verifier score \(s\), correct edits \(\mathcal{P}\) and adversarial pairs \(\mathcal{N}\), the matched AUC is
+
+\[\mathrm{AUC} = \Pr\big[s(p) > s(n)\big] + \tfrac{1}{2}\Pr\big[s(p) = s(n)\big], \qquad p \sim \mathcal{P},\ n \sim \mathcal{N}.\]
+
+The decision rule was fixed before generation: a model passes if \(\mathrm{AUC} \ge 0.70\) and \(\mathrm{AUC} - B^* \ge 0.10\) with the lower end of the 99\% triple-level bootstrap interval of \(\mathrm{AUC} - B^*\) above 0.
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\small
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3878}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0918}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3061}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Verifier (LmArena unless stated)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC − \(B^*\) {[}99\% CI{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pass
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+FA at 10\% FR
+\end{minipage} \\
+\midrule\noalign{}
+Off-the-shelf ranker & 0.583 & −0.101 {[}−0.143, −0.057{]} & no & 87.7\% \\
+Natural fine-tune & 0.602 & −0.083 {[}−0.127, −0.037{]} & no & 83.5\% \\
+Ranker + targeted data & 0.709 & +0.025 {[}−0.021, +0.067{]} & no & 77.1\% \\
+Ranker + targeted data + diff & 0.585 & −0.099 {[}−0.149, −0.045{]} & no & 83.5\% \\
+\textbf{NLI + targeted data} & \textbf{0.859} & \textbf{+0.174} {[}+0.131, +0.218{]} & yes & \textbf{40.8\%} \\
+NLI + targeted data + diff & 0.620 & −0.064 {[}−0.117, −0.015{]} & no & 85.7\% \\
+\textbf{NLI + targeted data, Quora} & \textbf{0.835} & \textbf{+0.150} {[}+0.105, +0.194{]} & yes & 44.0\% \\
+\textbf{NLI + targeted data, SearchQueries} & \textbf{0.823} & \textbf{+0.139} {[}+0.091, +0.184{]} & yes & 44.7\% \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+}
+
+\emph{All rows share \(B^*\) = 0.684 (same 306 triples); the stream names the training data. FA at 10\% FR: false accepts when 10\% of correct edits are rejected, cross-fitted over 2,000 random halves (realized 10.6--10.7\%). With paraphrase positives, NLI + targeted data reaches AUC 0.82--0.83 (FA at 10\% FR 49--51\%), 0.73--0.74 with the diff.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The diff hurts} in all eight comparisons (two streams × two bases × two training variants), by 0.05--0.24, every interval below zero (SearchQueries agrees).
+\item
+  \textbf{Targeted data alone does not beat similarity.} The ranker's drop to 53.6\% false accepts is mostly a threshold shift: its rejections of correct edits rise from 13.4\% to 24.5\%.
+\item
+  \textbf{Only the NLI-pretrained configuration passes}, on all three streams and with paraphrase positives, at natural AUC matching the ranker's (0.880 vs 0.875 LmArena, 0.739 vs 0.738 Quora, 0.639 vs 0.653 SearchQueries). It beats the ranker in all eight comparisons of the table below; on SearchQueries, which has no paraphrase arm, it is 0.02 lower with the diff. It is also larger (about 81M vs 23M parameters), so objective and capacity are not separated.
+\item
+  \textbf{By axis} (LmArena NLI): quantity 0.95, negation 0.94, action 0.89, entity 0.71, direction \textbf{0.57} {[}0.50, 0.65{]}; no model exceeds 0.57 on direction.
+\item
+  \textbf{Overlap and trivial edits.} 58 test triples have a query near-identical (cosine ≥ 0.90) to a training query; dropping them moves every margin over \(B^*\) by at most 0.01. 60 negation edits only change case (NOT → not); dropping them lowers \(B^*\) to 0.59 and raises the NLI margins to +0.20--0.24, but NLI's negation AUC falls from 0.94 to 0.83.
+\item
+  \textbf{Gray zone only} (82 correct edits, 170 adversarial pairs, 10 directions): similarity 0.641, NLI + targeted data 0.78--0.87, NLI with diff 0.59--0.78, rankers 0.45--0.66: same ordering, small samples.
+\item
+  \textbf{Still not safe.} At 10\% false rejects the best models accept 41--51\% of adversarial pairs.
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule\noalign{}
+Training stream, positives & NLI − ranker, no diff & NLI − ranker, diff \\
+\midrule\noalign{}
+LmArena, original & +0.150 {[}+0.117, +0.177{]} & +0.035 {[}+0.001, +0.067{]} \\
+Quora, original & +0.105 {[}+0.075, +0.136{]} & +0.031 {[}−0.003, +0.068{]} \\
+LmArena, paraphrase & +0.129 {[}+0.099, +0.157{]} & +0.103 {[}+0.074, +0.132{]} \\
+Quora, paraphrase & +0.104 {[}+0.073, +0.136{]} & +0.069 {[}+0.033, +0.105{]} \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+}
+
+\emph{NLI minus ranker matched AUC, same data; 95\% triple-level paired bootstrap (the pass rule uses 99\%).}
+
+\needspace{8\baselineskip}
+\section{Uncertainty Signals}\label{uncertainty-signals}
+
+\subsection{Does the score's margin tell when to defer?}\label{does-the-scores-margin-tell-when-to-defer}
+
+Deferring a band around the threshold θ to an LLM judge helps trivially with a perfect judge; we ask whether the margin \(|s - \theta|\) locates errors well enough to pay for the call. We tested the raw margin and an isotonic-calibrated distance \(|p - 0.5|\) for the off-the-shelf verifier on three streams and the fine-tuned one on LmArena and SearchQueries, against random and oracle abstention. The judge (\texttt{deepseek-chat}, 160 stratified gray-zone pairs per stream) had false-accept / over-rejection rates of 0.075 / 0.600 (LmArena), 0.000 / 0.975 (Quora) and 0.125 / 0.625 (SearchQueries), uniform across the margin. Two criteria were preregistered. P1 compares the area \(A\) under the error-versus-abstention curve with random and oracle abstention; P2 compares cost against \textbf{no abstention at the cost-optimal single threshold}, since changing the threshold is free:
+
+\[\kappa = \frac{A_{\mathrm{signal}} - A_{\mathrm{random}}}{A_{\mathrm{oracle}} - A_{\mathrm{random}}}, \qquad \mathrm{cost} = r\cdot\mathrm{error} + (1 - \mathrm{hit}) + c_j\cdot\mathrm{judge\ calls},\]
+
+with \(r \in \{0.5, \dots, 50\}\) and \(c_j \in \{0.3, 0.7\}\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Structure is narrow and fragile.} κ is non-trivial only for Quora's and SearchQueries' calibrated signal (0.452, 0.286) and LmArena fine-tuned (0.28--0.30), turns negative at \(τ_{\mathrm{low}}\) = 0.86 and 0.92, and fine-tuning removes it on SearchQueries (0.286 → 0.008). Abstaining on 10\% of LmArena's gray zone lowers error from 6.32\% to 6.23\% (random: 6.29\%).
+\item
+  \emph{It never pays.} Over 5 conditions × 7 values of \(r\) × 2 of \(c_j\), the cost-optimal abstention rate for both signals is 0 in most cells and always 0 at \(c_j = 0.7\); the few wins abstain on \textasciitilde70\% or save under 0.002. Ensemble and conformal-nonconformity signals were not tested.
+\item
+  \emph{Labels.} Rereading the judge--benchmark disagreements with a language model, Quora's 79 are a framing artifact, and on SearchQueries (19 vs 16 of 54) and LmArena (36\% vs 48\% of 77) benchmark and judge err at similar rates; P2 does not depend on this.
+\end{itemize}
+
+\subsection{When does time-ordered CRC fail, and can a per-request gate save it?}\label{when-does-time-ordered-crc-fail-and-can-a-per-request-gate-save-it}
+
+Conformal risk control (CRC) holds α under random splits but overshoots under chronological splits on Quora and SearchQueries (Xin \& Abouelseoud, 2026b, §4). The overshoot is stable (all 28 cells of 7 split points × 4 α levels; reversed by reversing the split; Quora block-bootstrap interval {[}+0.15, +0.37{]} at α = 5\%) but has two different causes.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Quora: an annotation artifact.} Gray-zone error rises along the stream (0.454 → 0.677). On 800 relabelled pairs it rises by +0.16 under the QQP labels but only +0.01 under a judge, and the score distribution does not move. Quora's order is the order of first appearance in the QQP file, so the gradient is a labelling batch effect.
+\item
+  \emph{SearchQueries: covariate shift.} Base error is flat (\textasciitilde0.51), but scores and similarity drift up (5.57 → 6.04; 0.882 → 0.907), so more pairs clear a fixed threshold.
+\end{itemize}
+
+On SearchQueries, calibrating on the first 30\% of the stream, we compared a fixed CRC threshold, a global margin, periodic recalibration, weighted conformal with an estimated density ratio on (score, similarity) (logistic odds between equal-size calibration and recent samples, refitted on rolling windows, mean one; being estimated, it does not inherit the guarantee of Tibshirani et al.), and a per-request gate that declines to certify when that ratio is high. The ratio has no tail (median 1.06--1.10, maximum 2.5--3.2) and its mean is \emph{lower} for certified errors than for correct reuses (1.20 vs 1.28): the estimated ratio does not single out errors. At α = 5\% the fixed threshold reaches 6.3\% risk at 16.9\% certified, the global margin 4.4\% / 12.3\%, periodic recalibration 4.6\% / 13.0\%, weighted conformal 5.9\% (its weights keep ≥ 86\% effective sample size, so it barely moves the threshold); the gate's best setting reduces to the global margin (with a 50/50 split it is dominated: 4.3\% / 11.9\%), and all lie on one trade-off line. Recalibration with a drift alarm handles diffuse drift; a per-request gate adds nothing.
+
+\needspace{8\baselineskip}
+\section{The Signal the Gate Discards}\label{the-signal-the-gate-discards}
+
+\subsection{Joint decisions help when the verifier is weak}\label{joint-decisions-help-when-the-verifier-is-weak}
+
+The gray-zone gate discards the similarity that admitted a request. A rule on the verifier score alone is nested in rules on both signals, though a fitted model need not realize this in finite samples. We replaced the verifier score \(s\) by a logistic score on standardized similarity and verifier score, \(s_{\mathrm{joint}} = \sigma(\beta_0 + \beta_1\,\widetilde{\mathrm{sim}} + \beta_2\,\tilde{s})\), fitted on the calibration half under honest calibration.
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule\noalign{}
+Stream, verifier & Hit-rate gain at matched error & 95\% CI \\
+\midrule\noalign{}
+LmArena, off-the-shelf & −1.05pp & {[}−1.74, −0.54{]} \\
+LmArena, fine-tuned & −0.09pp & {[}−0.17, +0.03{]} \\
+Quora, off-the-shelf & +0.56pp & {[}+0.26, +0.64{]} \\
+SearchQueries, off-the-shelf & +1.69pp & {[}+1.48, +1.85{]} \\
+SearchQueries, fine-tuned & +0.17pp & {[}+0.10, +0.28{]} \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+}
+
+\textbf{Dose-response.} On LmArena, with similarity, labels and splits fixed, Gaussian noise on the off-the-shelf score (σ from 0 to 3 calibration-score SDs, seven levels, 30 independent draws each) lowers its AUC on the test half from 0.739 (0.72 on the whole gray zone, §2) to 0.576, and the joint gain moves from −1.05pp to +1.98pp (SD over draws 0.62pp). It crosses zero between AUC 0.67 (positive in 17\% of draws) and 0.63 (90\%), where the test halves of Quora (0.631) and SearchQueries (0.598) sit. Only the verifier changes in this intervention, so weakening it raises the value of the discarded similarity signal; weakness from capacity, shift or label noise may behave differently. No calibration-time test predicted the held-out sign: the Wald test on the similarity coefficient (p ≈ 0 everywhere), a single internal split (2 of 5 wrong, both harmful), forward-chained cross-validation (right in 3 of 5) and recency weighting all failed.
+
+\subsection{Cascades: a gain that cannot be measured statically}\label{cascades-a-gain-that-cannot-be-measured-statically}
+
+In a two-candidate cascade (Xin \& Abouelseoud, 2026) the second candidate is consulted when the first is rejected. The joint rule there first gave +21.13pp on LmArena, but the requests reaching the second candidate (8.6\% of traffic) have a correct rate that climbs from 0\% to 83\% across deciles of these requests (513--514 each; first 0/513, 95\% CI 0--0.7\%; last 427/514, 80--86\%) as the cache fills (trend test \(\chi^2_1\) = 2,444); meanwhile the share of first candidates rejected falls from 61\% in the first tenth of the stream to 20--24\%. Forward chaining cut the gain to +13.38pp, with folds (+1.6, +8.9, +20.5, +22.6pp) tracking the climb, and a stream-position covariate raised it to +17.42pp; no fit-then-freeze protocol pins it down. SearchQueries (+6.8 to +8.9pp) and Quora (+1 to +1.5pp) were stable. An intervention with labels only, the first candidate rejected by an oracle so that the verifier's rejections cannot drift, points to cache state, not stream order: shuffling the stream leaves the climb unchanged, a fixed 20,000-entry cache removes it, and late requests given a 1,000-entry cache fall to early-stream rates. The cache's contents change which requests reach the second candidate and how often it is right, P(correct \textbar{} second candidate consulted, cache state), which static calibration (§5.2) assumes fixed; the verifier does not change.
+
+\subsection{Online thresholds}\label{online-thresholds}
+
+An ACI-style threshold
+
+\[\theta_{t+1} = \theta_t + \gamma\,(\mathrm{err}_t - \alpha), \qquad \mathrm{err}_t = \mathbb{1}\{\text{request } t \text{ is accepted and the reuse is wrong}\}, \tag{1}\]
+
+with α = 5\%, run after the same warm-up as a frozen threshold: \(\theta_0\) is the frozen threshold, γ is 0.05 × the warm-up SD of the decision score (0.006--0.24), θ is updated after every request with its label, and it is not projected. We compare both at two matched targets. \emph{Per request}: the frozen threshold is the most permissive warm-up threshold with per-request risk ≤ α, and ACI uses (1). \emph{Among accepted hits}: the frozen threshold has warm-up error among accepted hits ≤ α, and ACI uses \(\theta_{t+1} = \theta_t + \gamma(\mathrm{err}_t - \alpha\,\mathrm{acc}_t)\), \(\mathrm{acc}_t\) marking acceptance; its bound is (3) below. Results (SQ = SearchQueries; accepted-hit cells give wrong/accepted with a 95\% Wilson interval):
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\small
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1845}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2330}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1650}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2330}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frozen hit / error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Frozen among hits
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ACI hit / error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ACI among hits
+\end{minipage} \\
+\midrule\noalign{}
+\emph{Per-request target} & & & & \\
+LmArena score & 26.32\% / 6.88\% & 26.1\% & 22.89\% / 4.80\% & 21.0\% \\
+LmArena joint & 68.58\% / 9.47\% & 13.8\% & 59.60\% / 6.42\% & 10.8\% \\
+SQ score & 7.97\% / 4.23\% & 53.1\% & 9.41\% / 4.99\% & 53.0\% \\
+SQ joint & 22.16\% / 8.65\% & 39.0\% & 14.40\% / 5.06\% & 35.2\% \\
+\emph{Accepted-hit target} & & & & \\
+LmArena score & 2.53\% / 0.28\% & 11.1\% {[}7, 18{]} (13/117) & 1.93\% / 0.26\% & 13.5\% {[}8, 22{]} (12/89) \\
+LmArena joint & 10.77\% / 1.33\% & 12.3\% {[}9, 16{]} (41/332) & 3.05\% / 0.36\% & 11.7\% {[}7, 20{]} (11/94) \\
+SQ score & 0.11\% / 0.05\% & 50.0\% {[}34, 66{]} (17/34) & 0.03\% / 0.01\% & 37.5\% {[}14, 69{]} (3/8) \\
+SQ joint & 0.10\% / 0.03\% & 32.3\% {[}19, 50{]} (10/31) & 0.01\% / 0.01\% & 66.7\% {[}21, 94{]} (2/3) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+}
+
+The frozen threshold overshoots α by 1.4--1.9× in three of four conditions, the selection shift of §6.2. ACI lands at 4.8--5.1\% in three and 6.4\% in one, and where the frozen threshold overshoots it accepts fewer requests: it buys the target, not hits. At the accepted-hit target neither comes close: every interval lies above 5\%. ACI shrinks acceptance to 0.01--3\% of requests, where the counts are too small to pin the rate down. Applied to the SearchQueries CRC overshoot (50/50 split), ACI brings it to α (0.0623 → 0.0500 at α = 5\%), though 4--7 of 10 windows still exceed it and hits fall from 16.4\% to 13.4\%; it equally ``corrects'' Quora's label artifact: it tracks observed labels, not true risk. On comcastcares (1,106 held-out rows) it showed no clear gain at three α levels or over a 100× step-size range.
+
+With full feedback, summing (1) over any window of \(W\) requests telescopes:
+
+\[\theta_{t+W} - \theta_t = \gamma \sum_{u=t}^{t+W-1} (\mathrm{err}_u - \alpha) \quad\Longrightarrow\quad \Big|\frac{1}{W}\sum_{u=t}^{t+W-1} \mathrm{err}_u - \alpha\Big| \le \frac{\theta_{\max} - \theta_{\min}}{W\gamma}, \tag{2}\]
+
+the full-feedback case of Xin \& Abouelseoud (2026b, Theorem 1). For the accepted-hit update the same sum gives, over windows with \(N_{\mathrm{acc}} = \sum_u \mathrm{acc}_u \ge 1\),
+
+\[\Big|\frac{\sum_u \mathrm{err}_u}{N_{\mathrm{acc}}} - \alpha\Big| \le \frac{\theta_{\max} - \theta_{\min}}{N_{\mathrm{acc}}\,\gamma}. \tag{3}\]
+
+Both bounds are pathwise and two-sided: \([\theta_{\min}, \theta_{\max}]\) must contain \(\theta_t\) throughout, and our runs are unprojected and use the observed range, so they hold after the fact for realized windows and say nothing about \(\Pr(\mathrm{err}_{t+1} = 1 \mid \text{past})\) or about future accepted hits. A pre-specified guarantee needs \(\theta_t\) confined to a fixed interval, e.g.~by projection (not analysed here). Production feedback is delayed and partial, the setting Xin \& Abouelseoud (2026b) analyse. Since a deviation never exceeds \(\max(\alpha, 1-\alpha)\), (2) is non-trivial only for \(W > W^* = (\theta_{\max} - \theta_{\min}) / (\gamma \max(\alpha, 1-\alpha))\), about 130--161 observations here, and a ±0.01 bound needs \(W \ge 100\,(\theta_{\max} - \theta_{\min})/\gamma\). At the windows used it gives 0.029 on SearchQueries (\(W\) = 4,314) and 0.18 on Quora (\(W\) = 852), one to two orders of magnitude above the observed deviations (Figure~\ref{fig:aci-window-bound}). (3) counts acceptances, not requests, so it is vacuous when ACI drives acceptance toward zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/aci_window_bound.pdf}
+\caption{Bound (2) on the window deviation, capped at max(α, 1 − α), against ACI's observed mean deviation over non-overlapping windows (α = 0.05; zero deviations omitted).}\label{fig:aci-window-bound}
+\end{figure}
+
+\needspace{8\baselineskip}
+\section{Discussion}\label{discussion}
+
+Natural accuracy says little about minimal pairs (fine-tuning lifts LmArena AUC from 0.72 to 0.88 but minimal-pair AUC only to 0.60), so robustness tests must score false rejects as well as false accepts, on correct cases as small as the adversarial ones (confounds of the NLI result in §8). Across §5 and §6 the weak point is static calibration: per-request uncertainty and conformal gates add little over a cost-tuned threshold, scheduled recalibration and a drift alarm, and an online threshold with full feedback reaches a per-request target at a hit-rate cost, with no prospective guarantee. Quora's labels mark question equivalence, not answer correctness, so its rates describe matching rather than served answers. Verification is a state-dependent decision under selection, not a fixed classification.
+
+\needspace{8\baselineskip}
+\section{Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  Adversarial pairs and matched edits are LLM-generated and checked by two models, not humans; direction has only 41 matched edits and the gray-zone subset is small.
+\item
+  The NLI comparison changes objective, architecture and capacity together, and NLI was tested only with targeted data.
+\item
+  Matched-test operating points are cross-fitted on the test triples, for comparison only.
+\item
+  One judge model relabels several experiments and a language model ran the case audits; only comcastcares has real timestamps, and all results are trace replays, with immediate and complete feedback online.
+\end{itemize}
+
+\needspace{8\baselineskip}
+\section{Conclusion}\label{conclusion}
+
+Verifiers that look good on natural traffic fail on minimal pairs; on equally small correct edits a diff hurts, and NLI with targeted data helps but still accepts 41--51\% of adversarial pairs. Margin-based deferral and per-request gates do not beat a cost-tuned threshold with recalibration. The discarded similarity helps when the verifier is weak, and a cache-state-dependent selection shift breaks static thresholds; with full feedback, online thresholds stay near a per-request target, not an accepted-hit one.
+
+\needspace{8\baselineskip}
+\section*{Competing Interests}
+
+Chengyou Xin develops and operates CacheVerifier (\url{https://www.cacheverifier.com}), a commercial hosted verification service for semantic caches. No experiment here uses it.
+
+\needspace{8\baselineskip}
+\section*{References}
+
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}\small
+
+\item
+  Axelbrooke, S. (2017). Customer Support on Twitter. Kaggle dataset.
+\item
+  Chow, C. K. (1970). On optimum recognition error and reject tradeoff. \emph{IEEE Transactions on Information Theory}, 16(1), 41--46.
+\item
+  Cortes, C., DeSalvo, G., \& Mohri, M. (2016). Learning with rejection. \emph{ALT 2016}, 67--82.
+\item
+  El-Yaniv, R., \& Wiener, Y. (2010). On the foundations of noise-free selective classification. \emph{Journal of Machine Learning Research}, 11, 1605--1641.
+\item
+  Geifman, Y., \& El-Yaniv, R. (2017). Selective classification for deep neural networks. \emph{NeurIPS 2017}. arXiv:1705.08500.
+\item
+  Gibbs, I., \& Candès, E. (2021). Adaptive conformal inference under distribution shift. \emph{NeurIPS 2021}. arXiv:2106.00170.
+\item
+  Iyer, S., Dandekar, N., \& Csernai, K. (2017). First Quora dataset release: Question pairs. Quora data release.
+\item
+  Mozannar, H., \& Sontag, D. (2020). Consistent estimators for learning to defer to an expert. \emph{ICML 2020}. arXiv:2006.01862.
+\item
+  Pan, S., Tian, Z., Chen, W., Chen, Z., \& Li, D. (2026). Beyond query similarity: Safety-conditioned cache routing for LLM response reuse. arXiv:2611.10418.
+\item
+  Schroeder, L. G., Desai, A., Cuadron, A., Chu, K., Liu, S., Zhao, M., Krusche, S., Kemper, A., Zaharia, M., \& Gonzalez, J. E. (2026). vCache: Verified semantic prompt caching. \emph{ICLR 2026}. arXiv:2502.03771.
+\item
+  Szabadváry, J. H., Löfström, T., Johansson, U., Sönströd, C., Ahlberg, E., \& Carlsson, L. (2025). Classification with reject option: Distribution-free error guarantees via conformal prediction. \emph{Machine Learning with Applications}, 20. arXiv:2506.21802.
+\item
+  Tibshirani, R. J., Foygel Barber, R., Candès, E. J., \& Ramdas, A. (2019). Conformal prediction under covariate shift. \emph{NeurIPS 2019}. arXiv:1904.06019.
+\item
+  Xin, C., \& Abouelseoud, M. A. M. A. (2026). Synchronous verified semantic caching: An empirical study. arXiv:2611.40702.
+\item
+  Xin, C., \& Abouelseoud, M. A. M. A. (2026b). Risk control for semantic caches under self-selection and one-sided feedback. Submitted to arXiv; Zenodo, \url{https://doi.org/10.5281/zenodo.25803997}.
+\item
+  Zhang, Y., Baldridge, J., \& He, L. (2019). PAWS: Paraphrase adversaries from word scrambling. \emph{NAACL 2019}. arXiv:1904.01130.
+\end{list}
+
+\end{document}

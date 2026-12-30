@@ -76,6 +76,18 @@ Most files are written by a script of the same or a similar name in [`scripts/`]
 | `enterprise_audit_*`, `enterprise_judge_thinking*.json`, `enterprise_thinklow_eval.json`, `enterprise_comparison_human_reweight.json`, `enterprise_human_finetune.json` | 100 blind human labels, judge settings, reweighting and training on the human labels (labels file carries no tweet text) | §5–7 |
 | `enterprise_guarantee_feasibility.json`, `enterprise_allhits_guarantee*.json` | Risk guarantees on the stream and extending them to every hit | §8 |
 
+## Merged arXiv draft ([`arxiv/paper_cd`](../arxiv/paper_cd/PAPER_CD_ARXIV_EN.md), Papers C + D)
+
+| Files | What | Section |
+|---|---|---|
+| `redteam_matched_*.json` | Matched minimal-pair test: correct edits vs adversarial pairs; `crossfit` = false accepts at 10% false rejects over 2,000 random halves; `robustness` = near-duplicate and case-only checks, per-axis intervals | §4.3 |
+| `crc_weighted_ess.json` | Effective sample size of the weighted-conformal weights | §5.2 |
+| `joint_doseresponse_seeds.json` | Dose-response of the joint-decision gain, 30 noise draws per level | §6.1 |
+| `cascade_cache_intervention.json` | Second-candidate correct rate under shuffled, fixed-size and shrunk caches | §6.2 |
+| `aci_matched_targets.json` | Frozen vs ACI thresholds at matched per-request and accepted-hit targets | §6.3 |
+
+Figure 1 (`arxiv/paper_cd/figs/aci_window_bound.pdf`) is drawn by `scripts/plot_aci_window_bound.py` from `aci_window_sweep_causal_test.json`.
+
 ## Exploratory analyses not reported in a paper section
 
 Kept for reproducibility of negative or preliminary results mentioned in passing (for example Paper B §7 item 11).
