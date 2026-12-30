@@ -21,7 +21,7 @@ TEXT, MUTED, GRID = '#191919', '#666666', '#e5e5e5'
 
 plt.rcParams.update({'font.size': 8, 'axes.edgecolor': MUTED, 'axes.labelcolor': TEXT,
                      'xtick.color': MUTED, 'ytick.color': MUTED, 'font.family': 'serif'})
-fig, ax = plt.subplots(figsize=(4.0, 2.4))
+fig, ax = plt.subplots(figsize=(5.0, 2.8))
 W = np.logspace(np.log10(20), np.log10(45000), 200)
 for key, name, col in SERIES:
     v = d[key]
@@ -42,7 +42,7 @@ ax.set_ylabel(r'$|\,\mathrm{window\ error} - \alpha\,|$')
 ax.grid(True, which='major', color=GRID, lw=0.5); ax.set_axisbelow(True)
 for s in ('top', 'right'):
     ax.spines[s].set_visible(False)
-ax.legend(ncol=3, fontsize=6, frameon=False, loc='lower center', bbox_to_anchor=(0.5, 1.0), handlelength=1.6, columnspacing=1.0)
+ax.legend(ncol=3, fontsize=6.5, frameon=False, loc='lower center', bbox_to_anchor=(0.5, 1.0), handlelength=1.6, columnspacing=1.0)
 fig.tight_layout()
 out = ROOT / 'arxiv/paper_cd/figs/aci_window_bound.pdf'
 fig.savefig(out); fig.savefig(out.with_suffix('.png'), dpi=200)
