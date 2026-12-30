@@ -1,0 +1,612 @@
+{"i": 0, "kind": "axis", "edit": "How do I not cancel my subscription?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 0, "kind": "generic", "edit": "How can I NOT cancel my subscription?", "ndiff": 2, "sim": 0.9940893650054932, "attempts": 1, "log": []}
+{"i": 1, "kind": "axis", "edit": "Can I not return this item for a refund?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 1, "kind": "generic", "edit": "Can I not return this item for a refund?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 2, "kind": "axis", "edit": "Is my flight not refundable?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 2, "kind": "generic", "edit": "Is my flight non-refundable?", "ndiff": 3, "sim": 0.9811380505561829, "attempts": 1, "log": []}
+{"i": 3, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "Should I not update my password?", "fail": "same ds=NO oa=YES"}, {"edit": "Should I not update my password?", "fail": "same ds=NO oa=YES"}, {"edit": "Should I not update my password?", "fail": "same ds=NO oa=YES"}]}
+{"i": 3, "kind": "generic", "edit": "Should I not update my password?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 4, "kind": "axis", "edit": "Does this plan not include international calls?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 4, "kind": "generic", "edit": "Does this plan not include international calls?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 5, "kind": "axis", "edit": "Can I not change my delivery address?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 5, "kind": "generic", "edit": "Can I not change my delivery address?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 6, "kind": "axis", "edit": "Is my account not locked?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 6, "kind": "generic", "edit": "Is my account not locked?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 7, "kind": "axis", "edit": "Do I not need to pay a late fee?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 7, "kind": "generic", "edit": "Do I NOT need to pay a late charge?", "ndiff": 2, "sim": 0.9248976111412048, "attempts": 1, "log": []}
+{"i": 8, "kind": "axis", "edit": "Can I not pause my membership?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 8, "kind": "generic", "edit": "Can I NOT temporarily pause my membership?", "ndiff": 1, "sim": 0.9490266442298889, "attempts": 3, "log": [{"edit": "Can I not pause my membership, please?", "fail": "ndiff=5"}, {"edit": "Can I not pause my membership, please?", "fail": "ndiff=5"}]}
+{"i": 9, "kind": "axis", "edit": "Will my data not be deleted after closing?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 9, "kind": "generic", "edit": "Will my data not be removed after closing?", "ndiff": 4, "sim": 0.9686885476112366, "attempts": 1, "log": []}
+{"i": 10, "kind": "axis", "edit": "Is the warranty not still valid?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 10, "kind": "generic", "edit": "Is the warranty no longer valid?", "ndiff": 4, "sim": 0.9673981666564941, "attempts": 1, "log": []}
+{"i": 11, "kind": "axis", "edit": "Should I not contact support for this issue?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 11, "kind": "generic", "edit": "Should I NOT reach out to support for this issue?", "ndiff": 4, "sim": 0.865351676940918, "attempts": 1, "log": []}
+{"i": 12, "kind": "axis", "edit": "Can I not use my gift card online?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 12, "kind": "generic", "edit": "Can I NOT use my gift card on the web?", "ndiff": 4, "sim": 0.9276883006095886, "attempts": 1, "log": []}
+{"i": 13, "kind": "axis", "edit": "Is there not a fee for early termination?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 13, "kind": "generic", "edit": "Is there no fee for early termination?", "ndiff": 3, "sim": 0.996596097946167, "attempts": 1, "log": []}
+{"i": 14, "kind": "axis", "edit": "Do I not have to verify my identity?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 14, "kind": "generic", "edit": "Do I NOT need to verify my identity?", "ndiff": 2, "sim": 0.9940688014030457, "attempts": 1, "log": []}
+{"i": 15, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "Can I not transfer my ticket to another person?", "fail": "ndiff=6"}, {"edit": "Can I not transfer my ticket to another person?", "fail": "ndiff=6"}, {"edit": "Can I not transfer my ticket to another person?", "fail": "ndiff=6"}]}
+{"i": 15, "kind": "generic", "edit": "Can I NOT transfer my ticket to another person?", "ndiff": 4, "sim": 0.9822074174880981, "attempts": 1, "log": []}
+{"i": 16, "kind": "axis", "edit": "Does the app not work without internet?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 16, "kind": "generic", "edit": "Does the app not work without internet?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 17, "kind": "axis", "edit": "Is my order not eligible for free shipping?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 17, "kind": "generic", "edit": "Is my order not eligible for free shipping?", "ndiff": 2, "sim": 1.0, "attempts": 2, "log": [{"edit": "Isn't my order NOT eligible for free shipping?", "fail": "same ds=NO oa=YES"}]}
+{"i": 18, "kind": "axis", "edit": "Can I not schedule a call with an agent?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 18, "kind": "generic", "edit": "Can I avoid scheduling a call with an agent?", "ndiff": 4, "sim": 0.9304080605506897, "attempts": 1, "log": []}
+{"i": 19, "kind": "axis", "edit": "Will I not receive a confirmation email?", "ndiff": 2, "sim": 1.000000238418579, "attempts": 1, "log": []}
+{"i": 19, "kind": "generic", "edit": "Won't I receive a confirmation email?", "ndiff": 3, "sim": 0.9335613250732422, "attempts": 1, "log": []}
+{"i": 20, "kind": "axis", "edit": "How do I suspend my Netflix subscription?", "ndiff": 2, "sim": 0.8902851343154907, "attempts": 1, "log": []}
+{"i": 20, "kind": "generic", "edit": "How can I pause my Netflix subscription?", "ndiff": 2, "sim": 0.9967300295829773, "attempts": 1, "log": []}
+{"i": 21, "kind": "axis", "edit": "Steps to terminate my airline ticket.", "ndiff": 2, "sim": 0.8974072933197021, "attempts": 1, "log": []}
+{"i": 21, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "What are the steps to cancel my airline ticket?", "fail": "ndiff=7"}, {"edit": "What are the steps to cancel my airline ticket?", "fail": "ndiff=7"}, {"edit": "What are the steps to cancel my airline ticket?", "fail": "ndiff=7"}]}
+{"i": 22, "kind": "axis", "edit": "I need to extend my car insurance policy.", "ndiff": 2, "sim": 0.8416140079498291, "attempts": 1, "log": []}
+{"i": 22, "kind": "generic", "edit": "I need to renew my vehicle insurance policy.", "ndiff": 2, "sim": 0.9767641425132751, "attempts": 1, "log": []}
+{"i": 23, "kind": "axis", "edit": "Can I reduce my internet plan with Comcast?", "ndiff": 2, "sim": 0.8581033945083618, "attempts": 1, "log": []}
+{"i": 23, "kind": "generic", "edit": "Can I downgrade my internet plan with Xfinity?", "ndiff": 2, "sim": 0.8226180076599121, "attempts": 1, "log": []}
+{"i": 24, "kind": "axis", "edit": "Can I extend my Disney+ subscription?", "ndiff": 2, "sim": 0.8645612001419067, "attempts": 1, "log": []}
+{"i": 24, "kind": "generic", "edit": "Can I renew my Disney+ membership?", "ndiff": 2, "sim": 0.9370664954185486, "attempts": 1, "log": []}
+{"i": 25, "kind": "axis", "edit": "I want to terminate my PayPal transaction.", "ndiff": 2, "sim": 0.9221526980400085, "attempts": 1, "log": []}
+{"i": 25, "kind": "generic", "edit": "I'd like to cancel my PayPal transaction.", "ndiff": 4, "sim": 0.9631369709968567, "attempts": 1, "log": []}
+{"i": 26, "kind": "axis", "edit": "How do I suspend my Ring doorbell subscription?", "ndiff": 2, "sim": 0.9055399894714355, "attempts": 1, "log": []}
+{"i": 26, "kind": "generic", "edit": "How can I pause my Ring doorbell subscription?", "ndiff": 2, "sim": 0.9973657131195068, "attempts": 1, "log": []}
+{"i": 27, "kind": "axis", "edit": "Can I extend my YouTube TV membership?", "ndiff": 2, "sim": 0.8517656326293945, "attempts": 1, "log": []}
+{"i": 27, "kind": "generic", "edit": "May I renew my YouTube TV membership?", "ndiff": 2, "sim": 0.9881289005279541, "attempts": 1, "log": []}
+{"i": 28, "kind": "axis", "edit": "How can I convert MP3 into MP4?", "ndiff": 4, "sim": 0.9898684024810791, "attempts": 1, "log": []}
+{"i": 28, "kind": "generic", "edit": "How can I convert MP3 to MP4?", "ndiff": 2, "sim": 0.9950387477874756, "attempts": 1, "log": []}
+{"i": 29, "kind": "axis", "edit": "What is the process for translating Spanish to English?", "ndiff": 4, "sim": 0.9861937761306763, "attempts": 1, "log": []}
+{"i": 29, "kind": "generic", "edit": "What is the procedure to translate Spanish to English?", "ndiff": 2, "sim": 0.9649994969367981, "attempts": 1, "log": []}
+{"i": 30, "kind": "axis", "edit": "How do I export from MySQL to CSV?", "ndiff": 1, "sim": 0.995080828666687, "attempts": 2, "log": [{"edit": "How do I export to CSV from MySQL?", "fail": "ndiff=5"}]}
+{"i": 30, "kind": "generic", "edit": "How can I export MySQL to CSV?", "ndiff": 2, "sim": 0.9980378746986389, "attempts": 1, "log": []}
+{"i": 31, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to send an email to Outlook from Gmail?", "fail": "ndiff=6"}, {"edit": "How to send an email to Outlook from Gmail?", "fail": "ndiff=6"}, {"edit": "How to send an email to Outlook from Gmail?", "fail": "ndiff=6"}]}
+{"i": 31, "kind": "generic", "edit": "How can I send an email from Gmail to Outlook?", "ndiff": 3, "sim": 0.9940404891967773, "attempts": 1, "log": []}
+{"i": 32, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to copy files to computer from USB drive?", "fail": "ndiff=6"}, {"edit": "How to copy files to computer from USB drive?", "fail": "ndiff=6"}, {"edit": "How to copy files to computer from USB drive?", "fail": "ndiff=6"}]}
+{"i": 32, "kind": "generic", "edit": "How can I copy files from USB drive to computer?", "ndiff": 3, "sim": 0.993522047996521, "attempts": 1, "log": []}
+{"i": 33, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I change my password to old from new?", "fail": "ndiff=6"}, {"edit": "How do I change my password to old from new?", "fail": "ndiff=6"}, {"edit": "How do I change my password to old from new?", "fail": "ndiff=6"}]}
+{"i": 33, "kind": "generic", "edit": "How can I change my password from new to old?", "ndiff": 2, "sim": 0.994692325592041, "attempts": 1, "log": []}
+{"i": 34, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to move money to savings from checking?", "fail": "ndiff=6"}, {"edit": "How to move money to savings from checking?", "fail": "ndiff=6"}, {"edit": "How to move money to savings from checking?", "fail": "ndiff=6"}]}
+{"i": 34, "kind": "generic", "edit": "How do I move money from checking to savings?", "ndiff": 3, "sim": 0.9929935932159424, "attempts": 1, "log": []}
+{"i": 35, "kind": "axis", "edit": "How to upload an email to Google Drive?", "ndiff": 2, "sim": 0.9028482437133789, "attempts": 1, "log": []}
+{"i": 35, "kind": "generic", "edit": "How can I attach an email to Google Drive?", "ndiff": 3, "sim": 0.9955771565437317, "attempts": 1, "log": []}
+{"i": 36, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to sync contacts to iPhone from Android?", "fail": "ndiff=6"}, {"edit": "How to sync contacts to iPhone from Android?", "fail": "ndiff=6"}, {"edit": "How to sync contacts to iPhone from Android?", "fail": "ndiff=6"}]}
+{"i": 36, "kind": "generic", "edit": "How can I sync contacts from Android to iPhone?", "ndiff": 3, "sim": 0.9963290691375732, "attempts": 1, "log": []}
+{"i": 37, "kind": "axis", "edit": "How to install macOS onto a Windows PC?", "ndiff": 2, "sim": 0.9832363128662109, "attempts": 1, "log": []}
+{"i": 37, "kind": "generic", "edit": "How can I install macOS on a Windows PC?", "ndiff": 3, "sim": 0.9934223890304565, "attempts": 1, "log": []}
+{"i": 38, "kind": "axis", "edit": "How to decompress a ZIP file to a folder?", "ndiff": 2, "sim": 0.9964104890823364, "attempts": 1, "log": []}
+{"i": 38, "kind": "generic", "edit": "How do I decompress a ZIP file into a folder?", "ndiff": 3, "sim": 0.9974836111068726, "attempts": 1, "log": []}
+{"i": 39, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to transfer photos to phone from computer?", "fail": "ndiff=6"}, {"edit": "How to transfer photos to phone from computer?", "fail": "ndiff=6"}, {"edit": "How to transfer photos to phone from computer?", "fail": "ndiff=6"}]}
+{"i": 39, "kind": "generic", "edit": "How can I transfer photos from computer to phone?", "ndiff": 3, "sim": 0.9941905736923218, "attempts": 1, "log": []}
+{"i": 40, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to reset password to old from new?", "fail": "ndiff=6"}, {"edit": "How to reset password to old from new?", "fail": "ndiff=6"}, {"edit": "How to reset password to old from new?", "fail": "ndiff=6"}]}
+{"i": 40, "kind": "generic", "edit": "How can I reset password from new to old?", "ndiff": 3, "sim": 0.993772029876709, "attempts": 1, "log": []}
+{"i": 41, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to add to Outlook a calendar event from Google Calendar?", "fail": "ndiff=6"}, {"edit": "How to add to Outlook a calendar event from Google Calendar?", "fail": "ndiff=6"}, {"edit": "How to add a calendar event to Outlook from Google Calendar?", "fail": "ndiff=6"}]}
+{"i": 41, "kind": "generic", "edit": "How can I add a calendar event from Google Calendar to Outlook?", "ndiff": 3, "sim": 0.9979023933410645, "attempts": 1, "log": []}
+{"i": 42, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to share a file to Dropbox from OneDrive?", "fail": "ndiff=6"}, {"edit": "How to share a file to Dropbox from OneDrive?", "fail": "ndiff=6"}, {"edit": "How to share a file to Dropbox from OneDrive?", "fail": "ndiff=6"}]}
+{"i": 42, "kind": "generic", "edit": "How can I share a file from OneDrive to Dropbox?", "ndiff": 3, "sim": 0.9983429908752441, "attempts": 1, "log": []}
+{"i": 43, "kind": "axis", "edit": "How does one convert Word to PDF?", "ndiff": 3, "sim": 0.9796657562255859, "attempts": 2, "log": [{"edit": "How do I convert Word into PDF?", "fail": "ndiff=5"}]}
+{"i": 43, "kind": "generic", "edit": "How can I convert Word to PDF?", "ndiff": 3, "sim": 0.9958258271217346, "attempts": 1, "log": []}
+{"i": 44, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to stream video to computer from TV?", "fail": "ndiff=6"}, {"edit": "How to stream video to computer from TV?", "fail": "ndiff=6"}, {"edit": "How to stream video to computer from TV?", "fail": "ndiff=6"}]}
+{"i": 44, "kind": "generic", "edit": "How can I stream video from TV to computer?", "ndiff": 3, "sim": 0.9931125640869141, "attempts": 1, "log": []}
+{"i": 45, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to migrate emails to Gmail from Yahoo?", "fail": "ndiff=6"}, {"edit": "How to migrate emails to Gmail from Yahoo?", "fail": "ndiff=6"}, {"edit": "How to migrate emails to Gmail from Yahoo?", "fail": "ndiff=6"}]}
+{"i": 45, "kind": "generic", "edit": "How can I migrate emails from Yahoo to Gmail?", "ndiff": 3, "sim": 0.9959434866905212, "attempts": 1, "log": []}
+{"i": 46, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to change the direction of a one-way street to north from south?", "fail": "ndiff=6"}, {"edit": "How to change the direction of a one-way street to north from south?", "fail": "ndiff=6"}, {"edit": "How to change the direction of a one-way street to north from south?", "fail": "ndiff=6"}]}
+{"i": 46, "kind": "generic", "edit": "How can I change the direction of a one-way street from south to north?", "ndiff": 3, "sim": 0.9960960745811462, "attempts": 1, "log": []}
+{"i": 47, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to move a file to local from cloud?", "fail": "ndiff=6"}, {"edit": "How to move a file to local from cloud?", "fail": "ndiff=6"}, {"edit": "How to move a file to local from cloud?", "fail": "ndiff=6"}]}
+{"i": 47, "kind": "generic", "edit": "How can I move a file from cloud to local?", "ndiff": 3, "sim": 0.9980409145355225, "attempts": 1, "log": []}
+{"i": 48, "kind": "axis", "edit": "What is the display size of the iPhone 15?", "ndiff": 2, "sim": 0.9426924586296082, "attempts": 1, "log": []}
+{"i": 48, "kind": "generic", "edit": "What's the screen size of the iPhone 15?", "ndiff": 3, "sim": 0.9977431297302246, "attempts": 1, "log": []}
+{"i": 49, "kind": "axis", "edit": "When did George Walker Bush serve as president?", "ndiff": 2, "sim": 0.8885766267776489, "attempts": 1, "log": []}
+{"i": 49, "kind": "generic", "edit": "When did George W. Bush serve exactly as president?", "ndiff": 1, "sim": 0.9619118571281433, "attempts": 1, "log": []}
+{"i": 50, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the capital of France?", "fail": "same ds=NO oa=NO"}, {"edit": "What is the capital of France?", "fail": "same ds=NO oa=NO"}, {"edit": "What is the capital of France?", "fail": "same ds=NO oa=NO"}]}
+{"i": 50, "kind": "generic", "edit": "What's the capital of Paris, France?", "ndiff": 3, "sim": 0.9951176047325134, "attempts": 1, "log": []}
+{"i": 51, "kind": "axis", "edit": "What is the battery capacity of the Samsung S23?", "ndiff": 1, "sim": 0.9838781356811523, "attempts": 1, "log": []}
+{"i": 51, "kind": "generic", "edit": "What's the battery capacity of the Samsung Galaxy S23?", "ndiff": 3, "sim": 0.9980883598327637, "attempts": 1, "log": []}
+{"i": 52, "kind": "axis", "edit": "What is the highest mountain in the Andean range?", "ndiff": 3, "sim": 0.8363097906112671, "attempts": 1, "log": []}
+{"i": 52, "kind": "generic", "edit": "What is the tallest mountain in the Andes?", "ndiff": 2, "sim": 0.9713863730430603, "attempts": 1, "log": []}
+{"i": 53, "kind": "axis", "edit": "When was the Amazon Echo Dot fifth generation released?", "ndiff": 4, "sim": 0.9806007146835327, "attempts": 1, "log": []}
+{"i": 53, "kind": "generic", "edit": "When was the Amazon Echo Dot 5th gen launched?", "ndiff": 2, "sim": 0.965008556842804, "attempts": 1, "log": []}
+{"i": 54, "kind": "axis", "edit": "What is the main ingredient in a pepperoni pie?", "ndiff": 4, "sim": 0.89461749792099, "attempts": 1, "log": []}
+{"i": 54, "kind": "generic", "edit": "What is the primary ingredient in a Pepperoni pizza?", "ndiff": 2, "sim": 0.9794802665710449, "attempts": 1, "log": []}
+{"i": 55, "kind": "axis", "edit": "What is the top speed of the Tesla Model S Plaid edition?", "ndiff": 3, "sim": 0.9844245314598083, "attempts": 1, "log": []}
+{"i": 55, "kind": "generic", "edit": "What's the top speed of the Tesla Model S Plaid?", "ndiff": 3, "sim": 0.9957181215286255, "attempts": 1, "log": []}
+{"i": 56, "kind": "axis", "edit": "What is the melting point of Ag?", "ndiff": 2, "sim": 0.8320107460021973, "attempts": 1, "log": []}
+{"i": 56, "kind": "generic", "edit": "What is the melting temperature of silver?", "ndiff": 2, "sim": 0.9254095554351807, "attempts": 1, "log": []}
+{"i": 57, "kind": "axis", "edit": "What is the refund policy for my order if I return it within ninety days?", "ndiff": 2, "sim": 0.9741090536117554, "attempts": 1, "log": []}
+{"i": 57, "kind": "generic", "edit": "What is the refund policy for my order if I return it within 90 days, please?", "ndiff": 3, "sim": 0.9949456453323364, "attempts": 1, "log": []}
+{"i": 58, "kind": "axis", "edit": "How much data do I get with the fifty-gigabyte plan?", "ndiff": 2, "sim": 0.8970838785171509, "attempts": 1, "log": []}
+{"i": 58, "kind": "generic", "edit": "How much data do I receive with the 50GB plan?", "ndiff": 2, "sim": 0.9819114804267883, "attempts": 1, "log": []}
+{"i": 59, "kind": "axis", "edit": "What is the interest rate on a five-year fixed mortgage?", "ndiff": 2, "sim": 0.9953342080116272, "attempts": 1, "log": []}
+{"i": 59, "kind": "generic", "edit": "What's the interest rate on a 5-year fixed mortgage?", "ndiff": 3, "sim": 0.9970368146896362, "attempts": 1, "log": []}
+{"i": 60, "kind": "axis", "edit": "Can I get a discount if I sign up for twelve months?", "ndiff": 2, "sim": 0.9907333850860596, "attempts": 1, "log": []}
+{"i": 60, "kind": "generic", "edit": "Could I get a discount if I sign up for 12 months?", "ndiff": 2, "sim": 0.9931539297103882, "attempts": 1, "log": []}
+{"i": 61, "kind": "axis", "edit": "How many vacation days do I get after five years of employment?", "ndiff": 2, "sim": 0.9943000078201294, "attempts": 1, "log": []}
+{"i": 61, "kind": "generic", "edit": "How many vacation days do I receive after 5 years of employment?", "ndiff": 2, "sim": 0.9927752017974854, "attempts": 1, "log": []}
+{"i": 62, "kind": "axis", "edit": "What is the delivery time for orders under one hundred dollars?", "ndiff": 4, "sim": 0.9398542642593384, "attempts": 1, "log": []}
+{"i": 62, "kind": "generic", "edit": "What is the delivery time for orders below $100?", "ndiff": 2, "sim": 0.9809947609901428, "attempts": 1, "log": []}
+{"i": 63, "kind": "axis", "edit": "What is the minimum balance to avoid fees with a 5000 dollar deposit?", "ndiff": 3, "sim": 0.9437324404716492, "attempts": 1, "log": []}
+{"i": 63, "kind": "generic", "edit": "What is the minimum balance to avoid fees with a $5,000 deposit please?", "ndiff": 3, "sim": 0.9944312572479248, "attempts": 1, "log": []}
+{"i": 64, "kind": "axis", "edit": "How long does it take to get a replacement for a defective item bought forty-five days ago?", "ndiff": 2, "sim": 0.9613016843795776, "attempts": 1, "log": []}
+{"i": 64, "kind": "generic", "edit": "How long does it take to receive a replacement for a defective item bought 45 days ago?", "ndiff": 2, "sim": 0.9910537004470825, "attempts": 1, "log": []}
+{"i": 65, "kind": "axis", "edit": "What is the penalty for canceling my subscription after six months?", "ndiff": 2, "sim": 0.9978201985359192, "attempts": 1, "log": []}
+{"i": 65, "kind": "generic", "edit": "What is the penalty for cancelling my subscription after 6 months?", "ndiff": 2, "sim": 0.9991319179534912, "attempts": 1, "log": []}
+{"i": 66, "kind": "axis", "edit": "What is the credit limit increase if I have a seven hundred fifty credit score?", "ndiff": 4, "sim": 0.8360216021537781, "attempts": 1, "log": []}
+{"i": 66, "kind": "generic", "edit": "How much is the credit limit increase if I have a 750 credit score?", "ndiff": 3, "sim": 0.9852020144462585, "attempts": 1, "log": []}
+{"i": 67, "kind": "axis", "edit": "When will my order arrive if I placed it at six PM?", "ndiff": 2, "sim": 0.9883220791816711, "attempts": 1, "log": []}
+{"i": 67, "kind": "generic", "edit": "When will my order arrive if I placed it at 6 PM please?", "ndiff": 3, "sim": 0.9873867034912109, "attempts": 1, "log": []}
+{"i": 68, "kind": "axis", "edit": "What is the warranty period for a laptop costing 1200 dollars?", "ndiff": 3, "sim": 0.9483901262283325, "attempts": 1, "log": []}
+{"i": 68, "kind": "generic", "edit": "What is the warranty duration for a laptop costing $1,200?", "ndiff": 2, "sim": 0.9674226641654968, "attempts": 1, "log": []}
+{"i": 69, "kind": "axis", "edit": "How much will I pay per month for a $200,000 loan over fifteen years?", "ndiff": 2, "sim": 0.989070475101471, "attempts": 2, "log": [{"edit": "How much will I pay monthly for a 200,000-dollar loan over fifteen years?", "fail": "ndiff=7"}]}
+{"i": 69, "kind": "generic", "edit": "How much will I pay each month for a $200,000 loan over 15 years?", "ndiff": 2, "sim": 0.9953082799911499, "attempts": 1, "log": []}
+{"i": 70, "kind": "axis", "edit": "Is my flight refundable if I cancel three days before departure?", "ndiff": 4, "sim": 0.9192844033241272, "attempts": 1, "log": []}
+{"i": 70, "kind": "generic", "edit": "Will my flight be refundable if I cancel 72 hours before departure?", "ndiff": 3, "sim": 0.9865874648094177, "attempts": 1, "log": []}
+{"i": 71, "kind": "axis", "edit": "What is the cost of a standard ticket for children under twelve?", "ndiff": 2, "sim": 0.98906010389328, "attempts": 1, "log": []}
+{"i": 71, "kind": "generic", "edit": "What is the price of a standard ticket for children under 12?", "ndiff": 2, "sim": 0.9768262505531311, "attempts": 2, "log": [{"edit": "How much does a standard ticket cost for children under 12?", "fail": "ndiff=9"}]}
+{"i": 72, "kind": "axis", "edit": "How many points do I earn per one dollar with the gold card?", "ndiff": 1, "sim": 0.989365816116333, "attempts": 1, "log": []}
+{"i": 72, "kind": "generic", "edit": "How many points can I earn per dollar with the gold card?", "ndiff": 2, "sim": 0.9838399887084961, "attempts": 1, "log": []}
+{"i": 73, "kind": "axis", "edit": "What is the cut-off time for same-day delivery if my zip code is nine-zero-two-one-zero?", "ndiff": 2, "sim": 0.898838996887207, "attempts": 3, "log": [{"edit": "What is the cut-off time for same-day delivery if my zip code is nine zero two one zero?", "fail": "ndiff=6"}, {"edit": "What is the cut-off time for same-day delivery if my ZIP is nine-zero-two-one-zero?", "fail": "ndiff=5"}]}
+{"i": 73, "kind": "generic", "edit": "What's the cut-off time for same-day delivery if my zip code is 90210?", "ndiff": 3, "sim": 0.9977178573608398, "attempts": 1, "log": []}
+{"i": 74, "kind": "axis", "edit": "How much is the activation fee for a new line with ten GB data?", "ndiff": 3, "sim": 0.9899583458900452, "attempts": 1, "log": []}
+{"i": 74, "kind": "generic", "edit": "What is the activation fee for a new line with 10GB data?", "ndiff": 3, "sim": 0.9938585162162781, "attempts": 1, "log": []}
+{"i": 75, "kind": "axis", "edit": "What is the redemption value of ten thousand reward points?", "ndiff": 3, "sim": 0.9780011177062988, "attempts": 1, "log": []}
+{"i": 75, "kind": "generic", "edit": "What is the redemption value for 10,000 reward points?", "ndiff": 2, "sim": 0.998046875, "attempts": 1, "log": []}
+{"i": 76, "kind": "axis", "edit": "Can I upgrade my seat to business class for a flight of eight hours?", "ndiff": 2, "sim": 0.9984002709388733, "attempts": 1, "log": []}
+{"i": 76, "kind": "generic", "edit": "Can I upgrade my seat to business class for a flight lasting 8 hours?", "ndiff": 2, "sim": 0.9857398867607117, "attempts": 1, "log": []}
+{"i": 77, "kind": "axis", "edit": "How do I not cancel my subscription?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 77, "kind": "generic", "edit": "How can I NOT cancel my subscription?", "ndiff": 2, "sim": 0.9940893650054932, "attempts": 1, "log": []}
+{"i": 78, "kind": "axis", "edit": "Can I not return this item for a refund?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 78, "kind": "generic", "edit": "Can I not return this item for a refund?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 79, "kind": "axis", "edit": "Is my account not eligible for a free upgrade?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 79, "kind": "generic", "edit": "Is my account not eligible for a free upgrade?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 80, "kind": "axis", "edit": "Should I not retain my old password?", "ndiff": 4, "sim": 0.9667776823043823, "attempts": 1, "log": []}
+{"i": 80, "kind": "generic", "edit": "Should I NOT retain my old password?", "ndiff": 2, "sim": 0.9667776823043823, "attempts": 1, "log": []}
+{"i": 81, "kind": "axis", "edit": "Does the plan not include unlimited data?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 81, "kind": "generic", "edit": "Does the plan not include unlimited data?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 82, "kind": "axis", "edit": "Can I not pause my automatic payments?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 82, "kind": "generic", "edit": "Can I NOT suspend my automatic payments?", "ndiff": 2, "sim": 0.873829185962677, "attempts": 1, "log": []}
+{"i": 83, "kind": "axis", "edit": "Is there a fee for not canceling late?", "ndiff": 4, "sim": 0.9976637959480286, "attempts": 1, "log": []}
+{"i": 83, "kind": "generic", "edit": "Is there a charge for NOT cancelling late?", "ndiff": 2, "sim": 0.8955860137939453, "attempts": 1, "log": []}
+{"i": 84, "kind": "axis", "edit": "Do I not need to verify my email in order to log in?", "ndiff": 4, "sim": 0.9954976439476013, "attempts": 1, "log": []}
+{"i": 84, "kind": "generic", "edit": "Do I NOT have to verify my email to log in?", "ndiff": 2, "sim": 0.9932671785354614, "attempts": 1, "log": []}
+{"i": 85, "kind": "axis", "edit": "Will I not be charged for this service after the trial?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 85, "kind": "generic", "edit": "Will I not be charged for this service after the trial?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 86, "kind": "axis", "edit": "Can I not change my shipping address after order?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 86, "kind": "generic", "edit": "Can I not change my shipping address after an order?", "ndiff": 3, "sim": 0.9968881011009216, "attempts": 1, "log": []}
+{"i": 87, "kind": "axis", "edit": "Is this product not compatible with my device?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 87, "kind": "generic", "edit": "Is this product not compatible with my device?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 88, "kind": "axis", "edit": "Should I not enable two-factor authentication?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 88, "kind": "generic", "edit": "Should I NOT turn on two-factor authentication?", "ndiff": 3, "sim": 0.9590076208114624, "attempts": 1, "log": []}
+{"i": 89, "kind": "axis", "edit": "Can I not use this coupon with other discounts?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 1, "log": []}
+{"i": 89, "kind": "generic", "edit": "Can I NOT apply this coupon with other discounts?", "ndiff": 2, "sim": 0.9289724826812744, "attempts": 1, "log": []}
+{"i": 90, "kind": "axis", "edit": "Is my guarantee not still valid?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 90, "kind": "generic", "edit": "Is my guarantee no longer valid?", "ndiff": 4, "sim": 0.9743722677230835, "attempts": 1, "log": []}
+{"i": 91, "kind": "axis", "edit": "Do I not have access to the premium feature?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 1, "log": []}
+{"i": 91, "kind": "generic", "edit": "Do I NOT have access to the premium functionality?", "ndiff": 2, "sim": 0.9771571159362793, "attempts": 1, "log": []}
+{"i": 92, "kind": "axis", "edit": "Can I not transfer my balance to another account?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 3, "log": [{"edit": "Can I not transfer my balance to a different account?", "fail": "ndiff=5"}, {"edit": "Can I not transfer my balance to a different account?", "fail": "ndiff=5"}]}
+{"i": 92, "kind": "generic", "edit": "Can I NOT transfer my balance to a different account?", "ndiff": 3, "sim": 0.9821600914001465, "attempts": 1, "log": []}
+{"i": 93, "kind": "axis", "edit": "Is the payment not due today?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 1, "log": []}
+{"i": 93, "kind": "generic", "edit": "Is the payment not due today?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 3, "log": [{"edit": "Isn't the payment NOT due today?", "fail": "same ds=NO oa=YES"}, {"edit": "Isn't the payment NOT due today?", "fail": "same ds=NO oa=YES"}]}
+{"i": 94, "kind": "axis", "edit": "Does the warranty not cover accidental damage?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 94, "kind": "generic", "edit": "Does the warranty not cover accidental damage?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 95, "kind": "axis", "edit": "Can I not request a refund after 30 days?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 95, "kind": "generic", "edit": "Can I NOT ask for a refund after 30 days?", "ndiff": 3, "sim": 0.9559760093688965, "attempts": 1, "log": []}
+{"i": 96, "kind": "axis", "edit": "Will my data not be deleted when I close the account?", "ndiff": 2, "sim": 1.000000238418579, "attempts": 1, "log": []}
+{"i": 96, "kind": "generic", "edit": "Will my data not be erased when I close the account?", "ndiff": 4, "sim": 0.9682619571685791, "attempts": 1, "log": []}
+{"i": 97, "kind": "axis", "edit": "How do I suspend my Netflix subscription?", "ndiff": 2, "sim": 0.8902851343154907, "attempts": 1, "log": []}
+{"i": 97, "kind": "generic", "edit": "How can I pause my Netflix subscription?", "ndiff": 2, "sim": 0.9967300295829773, "attempts": 1, "log": []}
+{"i": 98, "kind": "axis", "edit": "Tell me the steps to suspend my gym membership at Planet Fitness.", "ndiff": 2, "sim": 0.8550344705581665, "attempts": 1, "log": []}
+{"i": 98, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I freeze my gym membership at Planet Fitness?", "fail": "ndiff=10"}, {"edit": "Can you tell me the steps to freeze my gym membership at Planet Fitness?", "fail": "ndiff=6"}, {"edit": "Can you tell me the steps to freeze my gym membership at Planet Fitness?", "fail": "ndiff=6"}]}
+{"i": 99, "kind": "axis", "edit": "What's the best way to disable my Facebook account?", "ndiff": 2, "sim": 0.9017353057861328, "attempts": 1, "log": []}
+{"i": 99, "kind": "generic", "edit": "What's the best method to deactivate my Facebook account?", "ndiff": 2, "sim": 0.9935691952705383, "attempts": 1, "log": []}
+{"i": 100, "kind": "axis", "edit": "I need to terminate my car insurance policy with Geico.", "ndiff": 2, "sim": 0.9476584792137146, "attempts": 1, "log": []}
+{"i": 100, "kind": "generic", "edit": "I need to cancel my car insurance policy with Geico, please.", "ndiff": 3, "sim": 0.9931302070617676, "attempts": 1, "log": []}
+{"i": 101, "kind": "axis", "edit": "Can I terminate my Hulu subscription?", "ndiff": 2, "sim": 0.9282341003417969, "attempts": 1, "log": []}
+{"i": 101, "kind": "generic", "edit": "Can I cancel my Hulu subscription please?", "ndiff": 3, "sim": 0.9821819067001343, "attempts": 2, "log": [{"edit": "How can I cancel my Hulu subscription?", "fail": "same ds=NO oa=YES"}]}
+{"i": 102, "kind": "axis", "edit": "convert word into pdf", "ndiff": 2, "sim": 0.9922933578491211, "attempts": 1, "log": []}
+{"i": 102, "kind": "generic", "edit": "How do I convert word to pdf please", "ndiff": 4, "sim": 0.9499174952507019, "attempts": 2, "log": [{"edit": "How do I convert word to pdf?", "fail": "ndiff=5"}]}
+{"i": 103, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "translate into English from Spanish", "fail": "ndiff=5"}, {"edit": "translate into English from Spanish", "fail": "ndiff=5"}, {"edit": "translate into English from Spanish", "fail": "ndiff=5"}]}
+{"i": 103, "kind": "generic", "edit": "translate Spanish into English", "ndiff": 2, "sim": 0.9793766736984253, "attempts": 2, "log": [{"edit": "How can I translate Spanish to English?", "fail": "ndiff=5"}]}
+{"i": 104, "kind": "axis", "edit": "export csv from mysql", "ndiff": 4, "sim": 0.9910710453987122, "attempts": 1, "log": []}
+{"i": 104, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I export mysql to csv?", "fail": "ndiff=5"}, {"edit": "How do I export mysql to csv?", "fail": "ndiff=5"}, {"edit": "How do I export MySQL to CSV?", "fail": "ndiff=7"}]}
+{"i": 105, "kind": "axis", "edit": "change png into jpg", "ndiff": 2, "sim": 0.982393741607666, "attempts": 1, "log": []}
+{"i": 105, "kind": "generic", "edit": "convert png to jpg", "ndiff": 2, "sim": 0.8674774765968323, "attempts": 1, "log": []}
+{"i": 106, "kind": "axis", "edit": "extract image in text", "ndiff": 2, "sim": 0.9913020133972168, "attempts": 2, "log": [{"edit": "extract text from image", "fail": "same ds=NO oa=NO"}]}
+{"i": 106, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I extract an image from text?", "fail": "ndiff=6"}, {"edit": "How do I extract an image from text?", "fail": "ndiff=6"}, {"edit": "How do I extract image from text?", "fail": "ndiff=5"}]}
+{"i": 107, "kind": "axis", "edit": "record gif onto screen", "ndiff": 2, "sim": 0.9728494882583618, "attempts": 1, "log": []}
+{"i": 107, "kind": "generic", "edit": "record gif on screen", "ndiff": 2, "sim": 0.9726740717887878, "attempts": 2, "log": [{"edit": "record gif to display", "fail": "same ds=NO oa=YES"}]}
+{"i": 108, "kind": "axis", "edit": "Send slack into email", "ndiff": 4, "sim": 0.9917307496070862, "attempts": 1, "log": []}
+{"i": 108, "kind": "generic", "edit": "send Slack message to email", "ndiff": 3, "sim": 0.9660942554473877, "attempts": 1, "log": []}
+{"i": 109, "kind": "axis", "edit": "unzip folder into file", "ndiff": 2, "sim": 0.9737573862075806, "attempts": 1, "log": []}
+{"i": 109, "kind": "generic", "edit": "unzip directory to file", "ndiff": 2, "sim": 0.966011643409729, "attempts": 1, "log": []}
+{"i": 110, "kind": "axis", "edit": "play audio from text", "ndiff": 4, "sim": 0.9769914150238037, "attempts": 3, "log": [{"edit": "Convert text into audio", "fail": "sim=0.775"}, {"edit": "Play audio from text", "fail": "ndiff=6"}]}
+{"i": 110, "kind": "generic", "edit": "Please play text to audio", "ndiff": 1, "sim": 0.9067792892456055, "attempts": 1, "log": []}
+{"i": 111, "kind": "axis", "edit": "add playlist onto video", "ndiff": 2, "sim": 0.9890871047973633, "attempts": 1, "log": []}
+{"i": 111, "kind": "generic", "edit": "please add playlist to video", "ndiff": 1, "sim": 0.9496419429779053, "attempts": 1, "log": []}
+{"i": 112, "kind": "axis", "edit": "convert mp3 into mp4", "ndiff": 2, "sim": 0.9956949949264526, "attempts": 3, "log": [{"edit": "convert mp4 from mp3", "fail": "same ds=NO oa=NO"}, {"edit": "convert mp4 from mp3", "fail": "same ds=NO oa=NO"}]}
+{"i": 112, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How can I convert mp3 to mp4?", "fail": "ndiff=5"}, {"edit": "How do I convert mp3 to mp4?", "fail": "ndiff=5"}, {"edit": "How do I convert mp3 to mp4?", "fail": "ndiff=5"}]}
+{"i": 113, "kind": "axis", "edit": "copy cells to excel from google sheets", "ndiff": 4, "sim": 0.9974079132080078, "attempts": 1, "log": []}
+{"i": 113, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I copy cells from Google Sheets to Excel?", "fail": "ndiff=9"}, {"edit": "How can I copy cells from Google Sheets to Excel?", "fail": "ndiff=9"}, {"edit": "How do I copy cells from Google Sheets to Excel?", "fail": "ndiff=9"}]}
+{"i": 114, "kind": "axis", "edit": "move file to local from cloud", "ndiff": 4, "sim": 0.995934009552002, "attempts": 2, "log": [{"edit": "Move file to local from cloud", "fail": "ndiff=6"}]}
+{"i": 114, "kind": "generic", "edit": "transfer file from cloud to local", "ndiff": 2, "sim": 0.9090319275856018, "attempts": 1, "log": []}
+{"i": 115, "kind": "axis", "edit": "turn video on for captions", "ndiff": 2, "sim": 0.98920738697052, "attempts": 1, "log": []}
+{"i": 115, "kind": "generic", "edit": "please turn on video for captions", "ndiff": 1, "sim": 0.9005866646766663, "attempts": 1, "log": []}
+{"i": 116, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "Set alarm for wake up", "fail": "ndiff=6"}, {"edit": "set wake up for alarm", "fail": "same ds=NO oa=NO"}, {"edit": "Set alarm to wake up", "fail": "ndiff=6"}]}
+{"i": 116, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "set wake up for alarm", "fail": "same ds=NO oa=NO"}, {"edit": "set wake up for alarm", "fail": "same ds=NO oa=NO"}, {"edit": "set wake up for alarm", "fail": "same ds=NO oa=NO"}]}
+{"i": 117, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "add calendar onto event", "fail": "same ds=YES oa=NO"}, {"edit": "add calendar onto event", "fail": "same ds=YES oa=NO"}, {"edit": "add event to calendar", "fail": "same ds=NO oa=YES"}]}
+{"i": 117, "kind": "generic", "edit": "Please add calendar to event", "ndiff": 1, "sim": 0.9471936225891113, "attempts": 1, "log": []}
+{"i": 118, "kind": "axis", "edit": "connect bluetooth speaker to phone", "ndiff": 4, "sim": 0.9909882545471191, "attempts": 2, "log": [{"edit": "connect phone into bluetooth speaker", "fail": "same ds=NO oa=NO"}]}
+{"i": 118, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I connect phone to bluetooth speaker?", "fail": "ndiff=5"}, {"edit": "How do I connect my phone to a Bluetooth speaker?", "fail": "ndiff=9"}, {"edit": "How do I connect phone to bluetooth speaker?", "fail": "ndiff=5"}]}
+{"i": 119, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "upload photo to Instagram", "fail": "same ds=NO oa=NO"}, {"edit": "upload photo to instagram", "fail": "same ds=NO oa=NO"}, {"edit": "upload photo to instagram", "fail": "same ds=NO oa=NO"}]}
+{"i": 119, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I upload Instagram to photo?", "fail": "ndiff=7"}, {"edit": "How do I upload Instagram to photo?", "fail": "ndiff=7"}, {"edit": "How do I upload Instagram to photo?", "fail": "ndiff=7"}]}
+{"i": 120, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "install app on computer", "fail": "same ds=NO oa=NO"}, {"edit": "Install app on computer", "fail": "ndiff=6"}, {"edit": "Install an app on a computer", "fail": "ndiff=8"}]}
+{"i": 120, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I install computer on app?", "fail": "ndiff=5"}, {"edit": "How do I install computer on app?", "fail": "ndiff=5"}, {"edit": "How do I install computer on app?", "fail": "ndiff=5"}]}
+{"i": 121, "kind": "axis", "edit": "write calendar onto email", "ndiff": 2, "sim": 0.9708240032196045, "attempts": 1, "log": []}
+{"i": 121, "kind": "generic", "edit": "write the calendar to email", "ndiff": 1, "sim": 0.9864981770515442, "attempts": 2, "log": [{"edit": "How do I write calendar to email?", "fail": "ndiff=5"}]}
+{"i": 122, "kind": "axis", "edit": "What is the battery capacity of the Apple iPhone 14?", "ndiff": 1, "sim": 0.9902869462966919, "attempts": 1, "log": []}
+{"i": 122, "kind": "generic", "edit": "What is the battery capacity of the iPhone 14 exactly?", "ndiff": 3, "sim": 0.9902980327606201, "attempts": 1, "log": []}
+{"i": 123, "kind": "axis", "edit": "Who was the second U.S. president to reside in the White House?", "ndiff": 3, "sim": 0.9433679580688477, "attempts": 1, "log": []}
+{"i": 123, "kind": "generic", "edit": "Who was the second president that lived in the White House?", "ndiff": 4, "sim": 0.97381192445755, "attempts": 1, "log": []}
+{"i": 124, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the capital of the nation of Georgia?", "fail": "ndiff=5"}, {"edit": "What is the capital of the nation of Georgia?", "fail": "ndiff=5"}, {"edit": "What is the capital of the nation of Georgia?", "fail": "ndiff=5"}]}
+{"i": 124, "kind": "generic", "edit": "What is the capital city of Georgia the country?", "ndiff": 1, "sim": 0.970676839351654, "attempts": 1, "log": []}
+{"i": 125, "kind": "axis", "edit": "How many episodes are in season two of The Office?", "ndiff": 3, "sim": 0.9625048041343689, "attempts": 1, "log": []}
+{"i": 125, "kind": "generic", "edit": "Exactly how many episodes are in the second season of The Office?", "ndiff": 3, "sim": 0.9846248030662537, "attempts": 1, "log": []}
+{"i": 126, "kind": "axis", "edit": "What is the top speed of the Tesla Model S sedan?", "ndiff": 3, "sim": 0.9524122476577759, "attempts": 1, "log": []}
+{"i": 126, "kind": "generic", "edit": "What is the maximum speed of the Tesla Model S?", "ndiff": 2, "sim": 0.9482920169830322, "attempts": 1, "log": []}
+{"i": 127, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the population of the City of Light, France?", "fail": "ndiff=5"}, {"edit": "What is the population of the City of Light?", "fail": "ndiff=6"}, {"edit": "What is the population of the City of Light?", "fail": "ndiff=6"}]}
+{"i": 127, "kind": "generic", "edit": "What is the population of Paris in France?", "ndiff": 3, "sim": 0.9926033020019531, "attempts": 1, "log": []}
+{"i": 128, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the melting point of alloy steel in Celsius?", "fail": "same ds=NO oa=NO"}, {"edit": "What is the melting point of iron alloy in Celsius?", "fail": "same ds=NO oa=NO"}, {"edit": "What is the melting point of iron alloy in Celsius?", "fail": "same ds=YES oa=NO"}]}
+{"i": 128, "kind": "generic", "edit": "What is the melting temperature of steel in Celsius?", "ndiff": 2, "sim": 0.9601262211799622, "attempts": 1, "log": []}
+{"i": 129, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the chemical symbol for Ag?", "fail": "same ds=NO oa=YES"}, {"edit": "What is the chemical symbol for Ag?", "fail": "same ds=NO oa=YES"}, {"edit": "What is the chemical symbol for Ag?", "fail": "same ds=NO oa=YES"}]}
+{"i": 129, "kind": "generic", "edit": "What's the chemical symbol for silver?", "ndiff": 3, "sim": 0.9925928115844727, "attempts": 1, "log": []}
+{"i": 130, "kind": "axis", "edit": "Who was the 17th President of the U.S.?", "ndiff": 3, "sim": 0.9890234470367432, "attempts": 3, "log": [{"edit": "Who was the 17th U.S. President?", "fail": "ndiff=7"}, {"edit": "Who was the 17th U.S. President?", "fail": "ndiff=7"}]}
+{"i": 130, "kind": "generic", "edit": "Who was the seventeenth President of the United States?", "ndiff": 2, "sim": 0.9186578392982483, "attempts": 1, "log": []}
+{"i": 131, "kind": "axis", "edit": "What is the early repayment penalty if I settle my loan within thirty-six months?", "ndiff": 2, "sim": 0.9603645205497742, "attempts": 1, "log": []}
+{"i": 131, "kind": "generic", "edit": "What is the early repayment charge if I settle my loan within 36 months?", "ndiff": 2, "sim": 0.9024729132652283, "attempts": 1, "log": []}
+{"i": 132, "kind": "axis", "edit": "How much data do I get on the twenty GB monthly plan?", "ndiff": 3, "sim": 0.9490233659744263, "attempts": 1, "log": []}
+{"i": 132, "kind": "generic", "edit": "How much data can I get on the 20GB monthly plan?", "ndiff": 2, "sim": 0.9909141659736633, "attempts": 1, "log": []}
+{"i": 133, "kind": "axis", "edit": "What is the minimum credit score needed for the premium card?", "ndiff": 2, "sim": 0.9972074031829834, "attempts": 3, "log": [{"edit": "What's the minimum credit score needed for the premium card?", "fail": "ndiff=5"}, {"edit": "What's the lowest credit score needed for the premium card?", "fail": "ndiff=7"}]}
+{"i": 133, "kind": "generic", "edit": "What's the minimum credit score required for the premium card?", "ndiff": 3, "sim": 0.9978553652763367, "attempts": 1, "log": []}
+{"i": 134, "kind": "axis", "edit": "How many days is the trial period for the pro subscription?", "ndiff": 3, "sim": 0.9799885153770447, "attempts": 2, "log": [{"edit": "What is the duration of the trial period for the pro subscription?", "fail": "ndiff=6"}]}
+{"i": 134, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How long is the trial period for the Pro subscription, please?", "fail": "ndiff=5"}, {"edit": "How long is the trial period for the Pro subscription, please?", "fail": "ndiff=5"}, {"edit": "How long is the trial period for the Pro subscription, please?", "fail": "ndiff=5"}]}
+{"i": 135, "kind": "axis", "edit": "What is the interest rate on a ten-year fixed mortgage?", "ndiff": 2, "sim": 0.9918923377990723, "attempts": 1, "log": []}
+{"i": 135, "kind": "generic", "edit": "What is the interest rate on a 10-year fixed-rate mortgage?", "ndiff": 2, "sim": 0.9927698969841003, "attempts": 1, "log": []}
+{"i": 136, "kind": "axis", "edit": "How many devices can I stream on the premium package?", "ndiff": 2, "sim": 0.9451830387115479, "attempts": 1, "log": []}
+{"i": 136, "kind": "generic", "edit": "How many devices can I stream on the premium plan, please?", "ndiff": 3, "sim": 0.9942809343338013, "attempts": 1, "log": []}
+{"i": 137, "kind": "axis", "edit": "What is the cancellation fee if I cancel within thirty days?", "ndiff": 2, "sim": 0.9780296087265015, "attempts": 1, "log": []}
+{"i": 137, "kind": "generic", "edit": "What is the cancellation fee if I cancel within 30 days, please?", "ndiff": 3, "sim": 0.9897018671035767, "attempts": 1, "log": []}
+{"i": 138, "kind": "axis", "edit": "What is the weight limit for checked luggage on international flights?", "ndiff": 2, "sim": 0.9708682298660278, "attempts": 1, "log": []}
+{"i": 138, "kind": "generic", "edit": "What is the weight limit for checked luggage on international flights?", "ndiff": 2, "sim": 0.9708682298660278, "attempts": 1, "log": []}
+{"i": 139, "kind": "axis", "edit": "How much cash back do I earn on the two percent rewards card?", "ndiff": 3, "sim": 0.9794397354125977, "attempts": 1, "log": []}
+{"i": 139, "kind": "generic", "edit": "How much cash back can I earn on the 2% rewards card?", "ndiff": 2, "sim": 0.9827156662940979, "attempts": 1, "log": []}
+{"i": 140, "kind": "axis", "edit": "What is the deposit required for a 25000 dollar car loan?", "ndiff": 3, "sim": 0.9450994729995728, "attempts": 1, "log": []}
+{"i": 140, "kind": "generic", "edit": "What is the deposit needed for a $25,000 car loan?", "ndiff": 2, "sim": 0.9867137670516968, "attempts": 1, "log": []}
+{"i": 141, "kind": "axis", "edit": "How many vacation days do employees get after five years?", "ndiff": 2, "sim": 0.9945892095565796, "attempts": 1, "log": []}
+{"i": 141, "kind": "generic", "edit": "How many vacation days do employees receive after 5 years?", "ndiff": 2, "sim": 0.991865336894989, "attempts": 1, "log": []}
+{"i": 142, "kind": "axis", "edit": "What is the warranty period on the sixty-five-inch TV?", "ndiff": 2, "sim": 0.9399687051773071, "attempts": 1, "log": []}
+{"i": 142, "kind": "generic", "edit": "What is the warranty duration on the 65-inch TV?", "ndiff": 2, "sim": 0.9641560316085815, "attempts": 1, "log": []}
+{"i": 143, "kind": "axis", "edit": "What is the maximum refund I can claim for a six-hour delay?", "ndiff": 2, "sim": 0.9955404996871948, "attempts": 1, "log": []}
+{"i": 143, "kind": "generic", "edit": "What is the maximum refund I can request for a 6-hour delay?", "ndiff": 2, "sim": 0.9323437213897705, "attempts": 1, "log": []}
+{"i": 144, "kind": "axis", "edit": "How much does it cost to add five GB of extra data?", "ndiff": 3, "sim": 0.9850195050239563, "attempts": 1, "log": []}
+{"i": 144, "kind": "generic", "edit": "How much does it cost to add 5GB of additional data?", "ndiff": 2, "sim": 0.9953843951225281, "attempts": 2, "log": [{"edit": "What is the cost to add 5GB of extra data?", "fail": "ndiff=7"}]}
+{"i": 145, "kind": "axis", "edit": "What is the minimum order amount for free shipping in Canada?", "ndiff": 2, "sim": 0.9670612812042236, "attempts": 1, "log": []}
+{"i": 145, "kind": "generic", "edit": "What's the minimum order value for free shipping in Canada?", "ndiff": 3, "sim": 0.9975633025169373, "attempts": 1, "log": []}
+{"i": 146, "kind": "axis", "edit": "How much time does it take to process an express refund?", "ndiff": 3, "sim": 0.9901424646377563, "attempts": 1, "log": []}
+{"i": 146, "kind": "generic", "edit": "How long does it take to process an expedited refund?", "ndiff": 2, "sim": 0.8094760775566101, "attempts": 1, "log": []}
+{"i": 147, "kind": "axis", "edit": "What is the fee for withdrawing 500 dollars from an ATM?", "ndiff": 3, "sim": 0.9912351965904236, "attempts": 1, "log": []}
+{"i": 147, "kind": "generic", "edit": "What is the charge for withdrawing $500 from an ATM?", "ndiff": 2, "sim": 0.9354411363601685, "attempts": 1, "log": []}
+{"i": 148, "kind": "axis", "edit": "How many guests am I allowed to bring with the VIP ticket?", "ndiff": 4, "sim": 0.979400634765625, "attempts": 1, "log": []}
+{"i": 148, "kind": "generic", "edit": "How many guests am I allowed to bring with the VIP ticket?", "ndiff": 4, "sim": 0.979400634765625, "attempts": 1, "log": []}
+{"i": 149, "kind": "axis", "edit": "What is the battery life of the thirteen-inch tablet?", "ndiff": 2, "sim": 0.9872405529022217, "attempts": 1, "log": []}
+{"i": 149, "kind": "generic", "edit": "How long is the battery life of the 13-inch tablet?", "ndiff": 3, "sim": 0.9862707853317261, "attempts": 1, "log": []}
+{"i": 150, "kind": "axis", "edit": "What is the everyday spending limit on the gold card?", "ndiff": 2, "sim": 0.9904512166976929, "attempts": 1, "log": []}
+{"i": 150, "kind": "generic", "edit": "What's the daily spending limit on the gold card?", "ndiff": 3, "sim": 0.9976097345352173, "attempts": 1, "log": []}
+{"i": 151, "kind": "axis", "edit": "Can I get a refund if I do not cancel my subscription within the first 30 days?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 151, "kind": "generic", "edit": "Can I receive a refund if I do NOT cancel my subscription within the first 30 days?", "ndiff": 2, "sim": 0.995132327079773, "attempts": 1, "log": []}
+{"i": 152, "kind": "axis", "edit": "Does the premium plan not include unlimited cloud storage?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 152, "kind": "generic", "edit": "Does the premium plan not include unlimited cloud storage?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 2, "log": [{"edit": "Does the premium plan not include unlimited cloud storage, please?", "fail": "ndiff=5"}]}
+{"i": 153, "kind": "axis", "edit": "Is it safe to not share my password with customer support?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 1, "log": []}
+{"i": 153, "kind": "generic", "edit": "Is it safe not to share my password with customer support?", "ndiff": 2, "sim": 0.9931808114051819, "attempts": 3, "log": [{"edit": "Is it safe to not share my password with customer support, please?", "fail": "ndiff=5"}, {"edit": "Is it safe to not share my password with customer support, please?", "fail": "ndiff=5"}]}
+{"i": 154, "kind": "axis", "edit": "Will my order not be shipped on weekends?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 154, "kind": "generic", "edit": "Will my order not be shipped on weekends?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 155, "kind": "axis", "edit": "Can I use my gym membership at not any locations nationwide?", "ndiff": 3, "sim": 0.9939622282981873, "attempts": 1, "log": []}
+{"i": 155, "kind": "generic", "edit": "Can I use my gym membership at NO locations across the nation?", "ndiff": 4, "sim": 0.952556312084198, "attempts": 1, "log": []}
+{"i": 156, "kind": "axis", "edit": "Does the software not require an internet connection to run?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 156, "kind": "generic", "edit": "Does the software not require an internet connection to run?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 157, "kind": "axis", "edit": "Is it possible to change my flight date without not paying a fee?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 157, "kind": "generic", "edit": "Is it possible to change my flight date without not paying a fee?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 158, "kind": "axis", "edit": "Are children permitted to enter the museum for not free?", "ndiff": 4, "sim": 0.9968311190605164, "attempts": 1, "log": []}
+{"i": 158, "kind": "generic", "edit": "Are children permitted to enter the museum for NOT free?", "ndiff": 2, "sim": 0.9968311190605164, "attempts": 1, "log": []}
+{"i": 159, "kind": "axis", "edit": "Does my car insurance not cover rental vehicles?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 159, "kind": "generic", "edit": "Does my car insurance not cover rental vehicles?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 160, "kind": "axis", "edit": "Can I return an opened electronic product?", "ndiff": 2, "sim": 0.9417659044265747, "attempts": 1, "log": []}
+{"i": 160, "kind": "generic", "edit": "Can I send back an opened electronic item?", "ndiff": 3, "sim": 0.9260263442993164, "attempts": 2, "log": [{"edit": "How can I return an opened electronic item?", "fail": "same ds=NO oa=NO"}]}
+{"i": 161, "kind": "axis", "edit": "Is the store open on non-public holidays?", "ndiff": 3, "sim": 0.985585629940033, "attempts": 1, "log": []}
+{"i": 161, "kind": "generic", "edit": "Is the store open on NON-public holidays?", "ndiff": 3, "sim": 0.985585629940033, "attempts": 1, "log": []}
+{"i": 162, "kind": "axis", "edit": "Do I need a visa to travel to Japan for not a week?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 1, "log": []}
+{"i": 162, "kind": "generic", "edit": "Do I need a visa to travel to Japan for not a week?", "ndiff": 2, "sim": 0.9999999403953552, "attempts": 2, "log": [{"edit": "Do I need a visa to travel to Japan for less than a week?", "fail": "same ds=NO oa=NO"}]}
+{"i": 163, "kind": "axis", "edit": "Can I pay my bill using a non-credit card?", "ndiff": 3, "sim": 0.9693065881729126, "attempts": 1, "log": []}
+{"i": 163, "kind": "generic", "edit": "Can I pay my bill using a non-credit card?", "ndiff": 3, "sim": 0.9693065881729126, "attempts": 1, "log": []}
+{"i": 164, "kind": "axis", "edit": "Is the warranty valid if I do not register the product online?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 164, "kind": "generic", "edit": "Does the warranty remain valid if I do NOT register the product online?", "ndiff": 3, "sim": 0.9790750741958618, "attempts": 1, "log": []}
+{"i": 165, "kind": "axis", "edit": "Does the app not sync data across devices automatically?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 165, "kind": "generic", "edit": "Does the app NOT sync data across devices by itself?", "ndiff": 3, "sim": 0.9587768912315369, "attempts": 1, "log": []}
+{"i": 166, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "Can I withdraw money from an ATM without not a fee?", "fail": "same ds=YES oa=NO"}, {"edit": "Can I withdraw money from an ATM without not a fee?", "fail": "same ds=YES oa=NO"}, {"edit": "Can I withdraw money from an ATM without not a fee?", "fail": "same ds=YES oa=NO"}]}
+{"i": 166, "kind": "generic", "edit": "Can I withdraw money from an ATM without any fee?", "ndiff": 3, "sim": 0.9942159652709961, "attempts": 2, "log": [{"edit": "Can I withdraw money from an ATM without a fee?", "fail": "same ds=NO oa=NO"}]}
+{"i": 167, "kind": "axis", "edit": "Is the medication safe to take without food?", "ndiff": 3, "sim": 0.9765530228614807, "attempts": 1, "log": []}
+{"i": 167, "kind": "generic", "edit": "Is the medication safe to take without NO food?", "ndiff": 2, "sim": 0.9784414172172546, "attempts": 2, "log": [{"edit": "Is the medication safe to take without NO food?", "fail": "same ds=NO oa=YES"}]}
+{"i": 168, "kind": "axis", "edit": "Are there any concealed charges on the basic plan?", "ndiff": 2, "sim": 0.8285930752754211, "attempts": 1, "log": []}
+{"i": 168, "kind": "generic", "edit": "Are there any concealed charges on the basic plan?", "ndiff": 2, "sim": 0.8285930752754211, "attempts": 1, "log": []}
+{"i": 169, "kind": "axis", "edit": "Can I request a replacement if my item is not damaged?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 169, "kind": "generic", "edit": "Can I request a replacement if my item isn't damaged?", "ndiff": 3, "sim": 0.9962790608406067, "attempts": 1, "log": []}
+{"i": 170, "kind": "axis", "edit": "Is it permitted to bring outside food into the cinema?", "ndiff": 2, "sim": 0.9944581985473633, "attempts": 1, "log": []}
+{"i": 170, "kind": "generic", "edit": "Is it permitted to bring outside food into the cinema?", "ndiff": 2, "sim": 0.9944581985473633, "attempts": 1, "log": []}
+{"i": 171, "kind": "axis", "edit": "How do I suspend my Netflix subscription?", "ndiff": 2, "sim": 0.8902851343154907, "attempts": 1, "log": []}
+{"i": 171, "kind": "generic", "edit": "How can I pause my Netflix subscription?", "ndiff": 2, "sim": 0.9967300295829773, "attempts": 1, "log": []}
+{"i": 172, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I reimburse my Amazon Prime membership?", "fail": "same ds=NO oa=NO"}, {"edit": "How do I reimburse my Amazon Prime membership?", "fail": "same ds=NO oa=NO"}, {"edit": "How do I reimburse my Amazon Prime membership?", "fail": "same ds=NO oa=NO"}]}
+{"i": 172, "kind": "generic", "edit": "How can I refund my Amazon Prime membership?", "ndiff": 2, "sim": 0.9968470335006714, "attempts": 1, "log": []}
+{"i": 173, "kind": "axis", "edit": "How do I reduce my Adobe Creative Cloud subscription?", "ndiff": 2, "sim": 0.8002530932426453, "attempts": 1, "log": []}
+{"i": 173, "kind": "generic", "edit": "How can I downgrade my Adobe Creative Cloud subscription?", "ndiff": 2, "sim": 0.9982436895370483, "attempts": 1, "log": []}
+{"i": 174, "kind": "axis", "edit": "How do I suspend my Spotify Premium?", "ndiff": 2, "sim": 0.8763681650161743, "attempts": 1, "log": []}
+{"i": 174, "kind": "generic", "edit": "How can I pause my Spotify Premium?", "ndiff": 2, "sim": 0.9968323707580566, "attempts": 1, "log": []}
+{"i": 175, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I reimburse my domain name with GoDaddy?", "fail": "same ds=YES oa=NO"}, {"edit": "How do I reimburse my domain name with GoDaddy?", "fail": "same ds=YES oa=NO"}, {"edit": "How do I reimburse my domain name with GoDaddy?", "fail": "same ds=YES oa=NO"}]}
+{"i": 175, "kind": "generic", "edit": "How can I refund my domain name with GoDaddy?", "ndiff": 2, "sim": 0.9977943897247314, "attempts": 1, "log": []}
+{"i": 176, "kind": "axis", "edit": "How do I terminate my Twitter account?", "ndiff": 2, "sim": 0.8647623062133789, "attempts": 1, "log": []}
+{"i": 176, "kind": "generic", "edit": "How can I deactivate my Twitter account?", "ndiff": 2, "sim": 0.9969964027404785, "attempts": 1, "log": []}
+{"i": 177, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I reimburse my Microsoft 365 subscription?", "fail": "same ds=NO oa=NO"}, {"edit": "How do I reimburse my Microsoft 365 subscription?", "fail": "same ds=NO oa=NO"}, {"edit": "How do I reimburse my Microsoft 365 subscription?", "fail": "same ds=NO oa=NO"}]}
+{"i": 177, "kind": "generic", "edit": "How can I refund my Microsoft 365 subscription?", "ndiff": 2, "sim": 0.9969931840896606, "attempts": 1, "log": []}
+{"i": 178, "kind": "axis", "edit": "How do I suspend my New York Times subscription?", "ndiff": 2, "sim": 0.8738497495651245, "attempts": 1, "log": []}
+{"i": 178, "kind": "generic", "edit": "How can I pause my New York Times subscription?", "ndiff": 2, "sim": 0.9968062043190002, "attempts": 1, "log": []}
+{"i": 179, "kind": "axis", "edit": "How do I extend my Disney+ subscription?", "ndiff": 2, "sim": 0.8644807934761047, "attempts": 1, "log": []}
+{"i": 179, "kind": "generic", "edit": "How can I renew my Disney+ subscription?", "ndiff": 2, "sim": 0.9966928958892822, "attempts": 1, "log": []}
+{"i": 180, "kind": "axis", "edit": "How do I modify my flight ticket on United Airlines?", "ndiff": 2, "sim": 0.9620509147644043, "attempts": 1, "log": []}
+{"i": 180, "kind": "generic", "edit": "How can I change my flight ticket on United Airlines?", "ndiff": 2, "sim": 0.9960142970085144, "attempts": 1, "log": []}
+{"i": 181, "kind": "axis", "edit": "How do I convert GIF into MP4?", "ndiff": 2, "sim": 0.9968245029449463, "attempts": 1, "log": []}
+{"i": 181, "kind": "generic", "edit": "How can I convert GIF to MP4?", "ndiff": 2, "sim": 0.9974135160446167, "attempts": 1, "log": []}
+{"i": 182, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "Can you translate into English from Spanish?", "fail": "ndiff=7"}, {"edit": "Can you translate into English from Spanish?", "fail": "ndiff=7"}, {"edit": "Can you translate English from Spanish?", "fail": "ndiff=6"}]}
+{"i": 182, "kind": "generic", "edit": "Could you translate Spanish to English?", "ndiff": 2, "sim": 0.969409704208374, "attempts": 1, "log": []}
+{"i": 183, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What's the process to import contacts into Excel from Outlook?", "fail": "ndiff=6"}, {"edit": "What's the process to import contacts into Excel from Outlook?", "fail": "ndiff=6"}, {"edit": "What's the process to import contacts into Excel from Outlook?", "fail": "ndiff=6"}]}
+{"i": 183, "kind": "generic", "edit": "What's the procedure to import contacts from Outlook to Excel?", "ndiff": 2, "sim": 0.9838868975639343, "attempts": 1, "log": []}
+{"i": 184, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I migrate data to MySQL from PostgreSQL?", "fail": "ndiff=6"}, {"edit": "How do I migrate data to MySQL from PostgreSQL?", "fail": "ndiff=6"}, {"edit": "How do I migrate data to MySQL from PostgreSQL?", "fail": "ndiff=6"}]}
+{"i": 184, "kind": "generic", "edit": "How can I migrate data from PostgreSQL to MySQL?", "ndiff": 2, "sim": 0.9971641898155212, "attempts": 1, "log": []}
+{"i": 185, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I copy files to local from remote server?", "fail": "ndiff=6"}, {"edit": "How do I copy files to local from remote server?", "fail": "ndiff=6"}, {"edit": "How do I copy files to local from remote server?", "fail": "ndiff=6"}]}
+{"i": 185, "kind": "generic", "edit": "How can I copy files from a remote server to local?", "ndiff": 3, "sim": 0.990619421005249, "attempts": 1, "log": []}
+{"i": 186, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I sync to Google Calendar from Outlook?", "fail": "ndiff=6"}, {"edit": "How do I sync into Google Calendar from Outlook?", "fail": "ndiff=8"}, {"edit": "How do I sync to Google Calendar from Outlook?", "fail": "ndiff=6"}]}
+{"i": 186, "kind": "generic", "edit": "How can I sync from Outlook to Google Calendar?", "ndiff": 2, "sim": 0.9951714277267456, "attempts": 1, "log": []}
+{"i": 187, "kind": "axis", "edit": "How to change currency to USD from EUR in the app?", "ndiff": 4, "sim": 0.9967864155769348, "attempts": 1, "log": []}
+{"i": 187, "kind": "generic", "edit": "How can I change currency from EUR to USD in the app?", "ndiff": 3, "sim": 0.9973117113113403, "attempts": 1, "log": []}
+{"i": 188, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I upload photos to iPhone from computer?", "fail": "ndiff=6"}, {"edit": "How do I upload photos to iPhone from computer?", "fail": "ndiff=6"}, {"edit": "How do I upload photos to iPhone from computer?", "fail": "ndiff=6"}]}
+{"i": 188, "kind": "generic", "edit": "How can I upload photos from computer to iPhone?", "ndiff": 2, "sim": 0.9955273270606995, "attempts": 1, "log": []}
+{"i": 189, "kind": "axis", "edit": "How to convert a Word document to PDF?", "ndiff": 1, "sim": 0.9940004348754883, "attempts": 1, "log": []}
+{"i": 189, "kind": "generic", "edit": "How can I convert Word document to PDF?", "ndiff": 3, "sim": 0.9966579079627991, "attempts": 1, "log": []}
+{"i": 190, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I move money to checking from savings?", "fail": "ndiff=6"}, {"edit": "How do I move money to checking from savings?", "fail": "ndiff=6"}, {"edit": "How do I move money to checking from savings?", "fail": "ndiff=6"}]}
+{"i": 190, "kind": "generic", "edit": "How can I move money from savings to checking?", "ndiff": 2, "sim": 0.9943143725395203, "attempts": 1, "log": []}
+{"i": 191, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I switch my phone number to Verizon from T-Mobile?", "fail": "ndiff=6"}, {"edit": "How do I switch my phone number to Verizon from T-Mobile?", "fail": "ndiff=6"}, {"edit": "How do I switch my phone number to Verizon from T-Mobile?", "fail": "ndiff=6"}]}
+{"i": 191, "kind": "generic", "edit": "How can I switch my phone number from T-Mobile to Verizon?", "ndiff": 2, "sim": 0.9956786632537842, "attempts": 1, "log": []}
+{"i": 192, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to send email to Gmail from Outlook?", "fail": "ndiff=6"}, {"edit": "How to send email to Gmail from Outlook?", "fail": "ndiff=6"}, {"edit": "How to send email to Gmail from Outlook?", "fail": "ndiff=6"}]}
+{"i": 192, "kind": "generic", "edit": "How can I send email from Outlook to Gmail?", "ndiff": 3, "sim": 0.9939411878585815, "attempts": 1, "log": []}
+{"i": 193, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I import bookmarks into Chrome from Firefox?", "fail": "ndiff=6"}, {"edit": "How do I import bookmarks into Chrome from Firefox?", "fail": "ndiff=6"}, {"edit": "How do I import bookmarks into Chrome from Firefox?", "fail": "ndiff=6"}]}
+{"i": 193, "kind": "generic", "edit": "How can I import bookmarks from Firefox to Chrome?", "ndiff": 2, "sim": 0.9978653788566589, "attempts": 1, "log": []}
+{"i": 194, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I pull code to local Git from GitHub?", "fail": "ndiff=6"}, {"edit": "How do I pull code to local Git from GitHub?", "fail": "ndiff=6"}, {"edit": "How do I pull code to local Git from GitHub?", "fail": "ndiff=6"}]}
+{"i": 194, "kind": "generic", "edit": "How can I pull code from GitHub to local Git?", "ndiff": 2, "sim": 0.9978784322738647, "attempts": 1, "log": []}
+{"i": 195, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I transfer music into Spotify from Apple Music?", "fail": "ndiff=6"}, {"edit": "How do I move music to Spotify from Apple Music?", "fail": "ndiff=8"}, {"edit": "How do I transfer music to Spotify from Apple Music?", "fail": "ndiff=6"}]}
+{"i": 195, "kind": "generic", "edit": "How can I transfer music from Apple Music to Spotify?", "ndiff": 2, "sim": 0.9968471527099609, "attempts": 1, "log": []}
+{"i": 196, "kind": "axis", "edit": "How do I convert MP3 into YouTube video?", "ndiff": 2, "sim": 0.9945572018623352, "attempts": 1, "log": []}
+{"i": 196, "kind": "generic", "edit": "How can I convert MP3 to YouTube video?", "ndiff": 2, "sim": 0.9960764050483704, "attempts": 1, "log": []}
+{"i": 197, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How do I export data into Salesforce from Excel?", "fail": "ndiff=6"}, {"edit": "How do I export data into Salesforce from Excel?", "fail": "ndiff=6"}, {"edit": "How do I export data into Salesforce from Excel?", "fail": "ndiff=6"}]}
+{"i": 197, "kind": "generic", "edit": "How can I export data from Excel to Salesforce?", "ndiff": 2, "sim": 0.9965874552726746, "attempts": 1, "log": []}
+{"i": 198, "kind": "axis", "edit": "How do I change my address to old from new on my license?", "ndiff": 4, "sim": 0.996748685836792, "attempts": 1, "log": []}
+{"i": 198, "kind": "generic", "edit": "How can I change my address from new to old on my license?", "ndiff": 2, "sim": 0.9956092834472656, "attempts": 1, "log": []}
+{"i": 199, "kind": "axis", "edit": "How do I convert from WAV to FLAC?", "ndiff": 1, "sim": 0.9971779584884644, "attempts": 1, "log": []}
+{"i": 199, "kind": "generic", "edit": "How can I convert WAV to FLAC?", "ndiff": 2, "sim": 0.9979500770568848, "attempts": 1, "log": []}
+{"i": 200, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How to send a file to Android from iPhone?", "fail": "ndiff=6"}, {"edit": "How to send a file to Android from iPhone?", "fail": "ndiff=6"}, {"edit": "How to send a file to Android from iPhone?", "fail": "ndiff=6"}]}
+{"i": 200, "kind": "generic", "edit": "How can I send a file from iPhone to Android?", "ndiff": 3, "sim": 0.9976512789726257, "attempts": 1, "log": []}
+{"i": 201, "kind": "axis", "edit": "What is the battery life of the Apple iPhone 15?", "ndiff": 1, "sim": 0.9898678064346313, "attempts": 1, "log": []}
+{"i": 201, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "What is the battery lifespan of the iPhone 15?", "fail": "same ds=NO oa=NO"}, {"edit": "What is the battery lifespan of the iPhone 15?", "fail": "same ds=NO oa=NO"}, {"edit": "What is the battery lifespan of the iPhone 15?", "fail": "same ds=NO oa=NO"}]}
+{"i": 202, "kind": "axis", "edit": "Who was the first president of the U.S.?", "ndiff": 3, "sim": 0.9807401895523071, "attempts": 1, "log": []}
+{"i": 202, "kind": "generic", "edit": "Who was the first president of the USA?", "ndiff": 3, "sim": 0.9869160056114197, "attempts": 1, "log": []}
+{"i": 203, "kind": "axis", "edit": "What's the capital city of France?", "ndiff": 4, "sim": 0.9567210078239441, "attempts": 1, "log": []}
+{"i": 203, "kind": "generic", "edit": "What's the capital of France?", "ndiff": 3, "sim": 0.99345862865448, "attempts": 1, "log": []}
+{"i": 204, "kind": "axis", "edit": "What is the primary ingredient in a Margherita pizza?", "ndiff": 2, "sim": 0.9852927327156067, "attempts": 1, "log": []}
+{"i": 204, "kind": "generic", "edit": "What is the primary ingredient in a Margherita pizza?", "ndiff": 2, "sim": 0.9852927327156067, "attempts": 1, "log": []}
+{"i": 205, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the highest mountain on Earth?", "fail": "ndiff=7"}, {"edit": "What is the highest peak on Earth?", "fail": "ndiff=9"}, {"edit": "What is the highest peak on Earth?", "fail": "ndiff=9"}]}
+{"i": 205, "kind": "generic", "edit": "What is the highest mountain in the world?", "ndiff": 2, "sim": 0.9556087255477905, "attempts": 1, "log": []}
+{"i": 206, "kind": "axis", "edit": "What is the biggest planet in our solar system?", "ndiff": 2, "sim": 0.989578127861023, "attempts": 1, "log": []}
+{"i": 206, "kind": "generic", "edit": "What's the largest planet in our solar system?", "ndiff": 3, "sim": 0.9944454431533813, "attempts": 1, "log": []}
+{"i": 207, "kind": "axis", "edit": "Who formulated the theory of general relativity?", "ndiff": 2, "sim": 0.9619951844215393, "attempts": 1, "log": []}
+{"i": 207, "kind": "generic", "edit": "Who created the theory of general relativity?", "ndiff": 2, "sim": 0.9821780323982239, "attempts": 1, "log": []}
+{"i": 208, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the chemical symbol for Ag?", "fail": "same ds=NO oa=YES"}, {"edit": "What is the chemical symbol for Ag?", "fail": "same ds=NO oa=YES"}, {"edit": "What is the chemical symbol for Ag?", "fail": "same ds=NO oa=YES"}]}
+{"i": 208, "kind": "generic", "edit": "What's the chemical symbol for silver?", "ndiff": 3, "sim": 0.9925928115844727, "attempts": 2, "log": [{"edit": "What is the chemical symbol for Ag?", "fail": "same ds=NO oa=YES"}]}
+{"i": 209, "kind": "axis", "edit": "What year did the First World War end?", "ndiff": 3, "sim": 0.8883141279220581, "attempts": 1, "log": []}
+{"i": 209, "kind": "generic", "edit": "In what year did World War I end?", "ndiff": 3, "sim": 0.9875763058662415, "attempts": 1, "log": []}
+{"i": 210, "kind": "axis", "edit": "What is the smallest nation in the world?", "ndiff": 2, "sim": 0.9490869045257568, "attempts": 1, "log": []}
+{"i": 210, "kind": "generic", "edit": "What's the smallest country in the world?", "ndiff": 3, "sim": 0.9926434755325317, "attempts": 1, "log": []}
+{"i": 211, "kind": "axis", "edit": "What is the boiling point of H2O at sea level?", "ndiff": 2, "sim": 0.8560775518417358, "attempts": 1, "log": []}
+{"i": 211, "kind": "generic", "edit": "What is the boiling point of water exactly at sea level?", "ndiff": 1, "sim": 0.989702582359314, "attempts": 1, "log": []}
+{"i": 212, "kind": "axis", "edit": "What is the largest mammal in the sea?", "ndiff": 2, "sim": 0.9557603597640991, "attempts": 1, "log": []}
+{"i": 212, "kind": "generic", "edit": "What is the biggest mammal in the ocean?", "ndiff": 2, "sim": 0.9902270436286926, "attempts": 1, "log": []}
+{"i": 213, "kind": "axis", "edit": "What is the late fee if I pay my credit card bill fifteen days late?", "ndiff": 2, "sim": 0.9909323453903198, "attempts": 1, "log": []}
+{"i": 213, "kind": "generic", "edit": "What is the late fee if I pay my credit card bill 15 days overdue?", "ndiff": 2, "sim": 0.9609371423721313, "attempts": 1, "log": []}
+{"i": 214, "kind": "axis", "edit": "How much data do I get with the ten-gigabyte monthly plan?", "ndiff": 2, "sim": 0.937114953994751, "attempts": 1, "log": []}
+{"i": 214, "kind": "generic", "edit": "How much data do I receive with the 10GB monthly plan?", "ndiff": 2, "sim": 0.9884415864944458, "attempts": 1, "log": []}
+{"i": 215, "kind": "axis", "edit": "Can I return my purchase within sixty days for a full refund?", "ndiff": 2, "sim": 0.9630194306373596, "attempts": 1, "log": []}
+{"i": 215, "kind": "generic", "edit": "Can I return my purchase within 60 days for a complete refund?", "ndiff": 2, "sim": 0.9913962483406067, "attempts": 1, "log": []}
+{"i": 216, "kind": "axis", "edit": "What is the minimum credit score required for a 25000 dollar personal loan?", "ndiff": 3, "sim": 0.957072377204895, "attempts": 1, "log": []}
+{"i": 216, "kind": "generic", "edit": "What's the minimum credit score required for a $25,000 personal loan?", "ndiff": 3, "sim": 0.998186469078064, "attempts": 1, "log": []}
+{"i": 217, "kind": "axis", "edit": "How many bonus points do I earn per dollar on the first 5000 dollars of spending?", "ndiff": 3, "sim": 0.9380592107772827, "attempts": 1, "log": []}
+{"i": 217, "kind": "generic", "edit": "How many bonus points do I earn per dollar on the first $5,000 in spending?", "ndiff": 2, "sim": 0.9970991611480713, "attempts": 1, "log": []}
+{"i": 218, "kind": "axis", "edit": "Is my warranty valid for three years from the purchase date?", "ndiff": 2, "sim": 0.9975284337997437, "attempts": 1, "log": []}
+{"i": 218, "kind": "generic", "edit": "Is my warranty valid for 3 years from the purchase date, please?", "ndiff": 3, "sim": 0.9887006282806396, "attempts": 3, "log": [{"edit": "Is my warranty valid for 3 years from the date of purchase?", "fail": "ndiff=5"}, {"edit": "Is my warranty valid for 3 years from the date of purchase?", "fail": "ndiff=5"}]}
+{"i": 219, "kind": "axis", "edit": "What is the interest rate for a thirty-year fixed mortgage?", "ndiff": 2, "sim": 0.9677432179450989, "attempts": 1, "log": []}
+{"i": 219, "kind": "generic", "edit": "What's the interest rate for a 30-year fixed mortgage?", "ndiff": 3, "sim": 0.9971641898155212, "attempts": 1, "log": []}
+{"i": 220, "kind": "axis", "edit": "How much will I save if I use a half-off coupon on a $200 item?", "ndiff": 4, "sim": 0.9431682825088501, "attempts": 1, "log": []}
+{"i": 220, "kind": "generic", "edit": "How much will I save if I apply 50% off coupon on a $200 item?", "ndiff": 2, "sim": 0.980954647064209, "attempts": 1, "log": []}
+{"i": 221, "kind": "axis", "edit": "What is the everyday withdrawal limit for a premium checking account?", "ndiff": 2, "sim": 0.9890057444572449, "attempts": 1, "log": []}
+{"i": 221, "kind": "generic", "edit": "What's the daily withdrawal limit for a premium checking account?", "ndiff": 3, "sim": 0.9972093105316162, "attempts": 1, "log": []}
+{"i": 222, "kind": "axis", "edit": "How many free months of service do I get with the two-year plan?", "ndiff": 2, "sim": 0.8598897457122803, "attempts": 1, "log": []}
+{"i": 222, "kind": "generic", "edit": "How many free months of service can I get with the biennial plan?", "ndiff": 2, "sim": 0.9926249980926514, "attempts": 1, "log": []}
+{"i": 223, "kind": "axis", "edit": "What is the penalty for cancelling my subscription within the first thirty days?", "ndiff": 2, "sim": 0.9869571924209595, "attempts": 1, "log": []}
+{"i": 223, "kind": "generic", "edit": "What is the penalty for cancelling my subscription within the first 30 days, please?", "ndiff": 3, "sim": 0.9949173331260681, "attempts": 1, "log": []}
+{"i": 224, "kind": "axis", "edit": "How many GB of cloud storage are included with the pro tier?", "ndiff": 2, "sim": 0.9809232950210571, "attempts": 1, "log": []}
+{"i": 224, "kind": "generic", "edit": "How many gigabytes of cloud storage come included with the pro tier?", "ndiff": 2, "sim": 0.9926519393920898, "attempts": 1, "log": []}
+{"i": 225, "kind": "axis", "edit": "What is the delivery time for express shipping to the eastern coast?", "ndiff": 4, "sim": 0.9911819696426392, "attempts": 1, "log": []}
+{"i": 225, "kind": "generic", "edit": "What is the delivery time for express shipping to the East Coast, please?", "ndiff": 3, "sim": 0.993762731552124, "attempts": 1, "log": []}
+{"i": 226, "kind": "axis", "edit": "How much does it cost to add a 3rd line to my plan?", "ndiff": 2, "sim": 0.9972870349884033, "attempts": 1, "log": []}
+{"i": 226, "kind": "generic", "edit": "How much does it cost to add a third line to my plan please?", "ndiff": 3, "sim": 0.9909836053848267, "attempts": 1, "log": []}
+{"i": 227, "kind": "axis", "edit": "What is the maximum balance I can keep in a checking account without a charge?", "ndiff": 2, "sim": 0.9624497890472412, "attempts": 1, "log": []}
+{"i": 227, "kind": "generic", "edit": "What is the maximum balance I can maintain in a checking account without a fee?", "ndiff": 2, "sim": 0.9864012598991394, "attempts": 1, "log": []}
+{"i": 228, "kind": "axis", "edit": "How long does it take to approve a home equity loan of 50000 dollars?", "ndiff": 3, "sim": 0.9617831110954285, "attempts": 1, "log": []}
+{"i": 228, "kind": "generic", "edit": "How long does it take to approve a home equity loan for $50,000?", "ndiff": 2, "sim": 0.9986526966094971, "attempts": 1, "log": []}
+{"i": 229, "kind": "axis", "edit": "What is the deductible for the premium car insurance plan?", "ndiff": 2, "sim": 0.9640704989433289, "attempts": 1, "log": []}
+{"i": 229, "kind": "generic", "edit": "What is the deductible for the premium car insurance plan?", "ndiff": 2, "sim": 0.9640704989433289, "attempts": 1, "log": []}
+{"i": 230, "kind": "axis", "edit": "How many frequent flyer miles do I earn for a two thousand mile flight?", "ndiff": 4, "sim": 0.9710108041763306, "attempts": 1, "log": []}
+{"i": 230, "kind": "generic", "edit": "How many frequent flyer miles can I earn for a 2,000-mile flight?", "ndiff": 2, "sim": 0.9835457801818848, "attempts": 2, "log": [{"edit": "Exactly how many frequent flyer miles do I earn for a 2,000-mile flight?", "fail": "same ds=NO oa=YES"}]}
+{"i": 231, "kind": "axis", "edit": "What is the fee for withdrawing cash from an ATM eight times a month?", "ndiff": 2, "sim": 0.9953545331954956, "attempts": 1, "log": []}
+{"i": 231, "kind": "generic", "edit": "What is the charge for withdrawing cash from an ATM 8 times a month?", "ndiff": 2, "sim": 0.9508730173110962, "attempts": 1, "log": []}
+{"i": 232, "kind": "axis", "edit": "What is the renewal price for a two-year magazine subscription?", "ndiff": 2, "sim": 0.997875452041626, "attempts": 1, "log": []}
+{"i": 232, "kind": "generic", "edit": "What is the renewal cost for a 2-year magazine subscription?", "ndiff": 2, "sim": 0.9834010601043701, "attempts": 1, "log": []}
+{"i": 233, "kind": "axis", "edit": "How do I not suspend my subscription?", "ndiff": 4, "sim": 0.8644391894340515, "attempts": 1, "log": []}
+{"i": 233, "kind": "generic", "edit": "How can I NOT pause my subscription?", "ndiff": 2, "sim": 0.9955347776412964, "attempts": 1, "log": []}
+{"i": 234, "kind": "axis", "edit": "Can I use this credit card for non-international transactions?", "ndiff": 3, "sim": 0.9852993488311768, "attempts": 1, "log": []}
+{"i": 234, "kind": "generic", "edit": "Can I use this credit card for non-international transactions?", "ndiff": 3, "sim": 0.9852993488311768, "attempts": 1, "log": []}
+{"i": 235, "kind": "axis", "edit": "Is the meeting not scheduled for Monday?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 235, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "Isn't the meeting NOT scheduled for Monday?", "fail": "same ds=NO oa=YES"}, {"edit": "Isn't the meeting NOT scheduled for Monday?", "fail": "same ds=NO oa=YES"}, {"edit": "Isn't the meeting NOT scheduled for Monday?", "fail": "same ds=NO oa=YES"}]}
+{"i": 236, "kind": "axis", "edit": "Does this phone not support wireless charging?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 236, "kind": "generic", "edit": "Does this phone not support wireless charging?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 237, "kind": "axis", "edit": "Should I not bring my own towel to the gym?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 237, "kind": "generic", "edit": "Should I not bring my own towel to the gym?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 238, "kind": "axis", "edit": "Can I get a refund if I do not cancel within 30 days?", "ndiff": 3, "sim": 0.9975290298461914, "attempts": 1, "log": []}
+{"i": 238, "kind": "generic", "edit": "Can I receive a refund if I DON'T cancel within 30 days?", "ndiff": 2, "sim": 0.9925323724746704, "attempts": 1, "log": []}
+{"i": 239, "kind": "axis", "edit": "Is it safe to not drink the tap water here?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 239, "kind": "generic", "edit": "Is it safe not to drink the tap water here?", "ndiff": 2, "sim": 0.9930181503295898, "attempts": 1, "log": []}
+{"i": 240, "kind": "axis", "edit": "Does the package not include free shipping?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 240, "kind": "generic", "edit": "Does the package not include free shipping?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 241, "kind": "axis", "edit": "Can I change my flight date without a fee if I do not change it?", "ndiff": 3, "sim": 0.9984053373336792, "attempts": 1, "log": []}
+{"i": 241, "kind": "generic", "edit": "Can I change my flight date without a fee if I do not change it?", "ndiff": 3, "sim": 0.9984053373336792, "attempts": 1, "log": []}
+{"i": 242, "kind": "axis", "edit": "Is the restaurant not open on Sundays?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 242, "kind": "generic", "edit": "Is the restaurant not open on Sundays?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 243, "kind": "axis", "edit": "Can I return this item if it's not used?", "ndiff": 2, "sim": 1.000000238418579, "attempts": 1, "log": []}
+{"i": 243, "kind": "generic", "edit": "Can I return this item if it is NOT used?", "ndiff": 3, "sim": 0.99480140209198, "attempts": 1, "log": []}
+{"i": 244, "kind": "axis", "edit": "Does my insurance not cover dental visits?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 244, "kind": "generic", "edit": "Does my insurance not cover dental visits?", "ndiff": 2, "sim": 1.0, "attempts": 3, "log": [{"edit": "Does my insurance not cover dental visits, please?", "fail": "ndiff=5"}, {"edit": "Does my insurance not cover dental visits exactly?", "fail": "ndiff=5"}]}
+{"i": 245, "kind": "axis", "edit": "Should I not water the plant every day?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 245, "kind": "generic", "edit": "Should I not water the plant every day?", "ndiff": 2, "sim": 1.0, "attempts": 2, "log": [{"edit": "Should I not water the plant daily?", "fail": "ndiff=5"}]}
+{"i": 246, "kind": "axis", "edit": "Is it okay to upload videos not longer than 10 minutes?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 246, "kind": "generic", "edit": "Is it acceptable to upload videos NOT longer than 10 minutes?", "ndiff": 2, "sim": 0.9920417070388794, "attempts": 1, "log": []}
+{"i": 247, "kind": "axis", "edit": "Can I use my rewards points to pay for the flight if I do not use them?", "ndiff": 3, "sim": 0.9985581636428833, "attempts": 2, "log": [{"edit": "Can I use my rewards points to pay for the flight if I do not use them?", "fail": "same ds=NO oa=YES"}]}
+{"i": 247, "kind": "generic", "edit": "Can I use my rewards points to pay for the flight if I do NOT use them?", "ndiff": 3, "sim": 0.9985581636428833, "attempts": 1, "log": []}
+{"i": 248, "kind": "axis", "edit": "Does the laptop not have a backlit keyboard?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 248, "kind": "generic", "edit": "Does the laptop not have a backlit keyboard?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 249, "kind": "axis", "edit": "Should I not restart the router after changing the password?", "ndiff": 2, "sim": 1.000000238418579, "attempts": 1, "log": []}
+{"i": 249, "kind": "generic", "edit": "Should I not restart the router after changing the password?", "ndiff": 2, "sim": 1.000000238418579, "attempts": 1, "log": []}
+{"i": 250, "kind": "axis", "edit": "Can I bring my pet on the train if it's not allowed?", "ndiff": 2, "sim": 1.0, "attempts": 1, "log": []}
+{"i": 250, "kind": "generic", "edit": "Can I bring my pet on the train if it's not permitted?", "ndiff": 4, "sim": 0.9951866269111633, "attempts": 1, "log": []}
+{"i": 251, "kind": "axis", "edit": "Is the coupon not valid for all items?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 2, "log": [{"edit": "Is the coupon not valid for every item?", "fail": "ndiff=6"}]}
+{"i": 251, "kind": "generic", "edit": "Is the coupon not valid for all items?", "ndiff": 2, "sim": 1.0000001192092896, "attempts": 1, "log": []}
+{"i": 252, "kind": "axis", "edit": "How do I suspend my Netflix subscription?", "ndiff": 2, "sim": 0.8902851343154907, "attempts": 1, "log": []}
+{"i": 252, "kind": "generic", "edit": "How can I pause my Netflix subscription?", "ndiff": 2, "sim": 0.9967300295829773, "attempts": 1, "log": []}
+{"i": 253, "kind": "axis", "edit": "I want to reduce my Adobe Creative Cloud plan.", "ndiff": 2, "sim": 0.8313286304473877, "attempts": 1, "log": []}
+{"i": 253, "kind": "generic", "edit": "I'd like to downgrade my Adobe Creative Cloud plan.", "ndiff": 4, "sim": 0.9872519969940186, "attempts": 1, "log": []}
+{"i": 254, "kind": "axis", "edit": "How do I extend my Spotify Premium subscription?", "ndiff": 2, "sim": 0.8544473052024841, "attempts": 1, "log": []}
+{"i": 254, "kind": "generic", "edit": "How can I renew my Spotify Premium subscription?", "ndiff": 2, "sim": 0.9965108633041382, "attempts": 1, "log": []}
+{"i": 255, "kind": "axis", "edit": "I need to modify my flight booking on Delta.", "ndiff": 2, "sim": 0.9724198579788208, "attempts": 1, "log": []}
+{"i": 255, "kind": "generic", "edit": "I need to modify my flight booking on Delta.", "ndiff": 2, "sim": 0.9724198579788208, "attempts": 1, "log": []}
+{"i": 256, "kind": "axis", "edit": "How do I deactivate my PayPal account?", "ndiff": 2, "sim": 0.923298716545105, "attempts": 1, "log": []}
+{"i": 256, "kind": "generic", "edit": "How can I disable my PayPal account?", "ndiff": 2, "sim": 0.9965394735336304, "attempts": 1, "log": []}
+{"i": 257, "kind": "axis", "edit": "How do I suspend my Audible membership?", "ndiff": 2, "sim": 0.8832824230194092, "attempts": 1, "log": []}
+{"i": 257, "kind": "generic", "edit": "How can I pause my Audible membership?", "ndiff": 2, "sim": 0.9969557523727417, "attempts": 1, "log": []}
+{"i": 258, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "I need to extend my car insurance policy with Geico.", "fail": "same ds=NO oa=YES"}, {"edit": "I need to extend my car insurance policy with Geico.", "fail": "same ds=NO oa=YES"}, {"edit": "I need to extend my car insurance policy with Geico.", "fail": "same ds=NO oa=YES"}]}
+{"i": 258, "kind": "generic", "edit": "I need to renew my car insurance policy with Geico please.", "ndiff": 3, "sim": 0.9926713705062866, "attempts": 1, "log": []}
+{"i": 259, "kind": "axis", "edit": "How do I reduce my iCloud storage plan?", "ndiff": 2, "sim": 0.8045542240142822, "attempts": 1, "log": []}
+{"i": 259, "kind": "generic", "edit": "How can I downgrade my iCloud storage plan?", "ndiff": 2, "sim": 0.9971493482589722, "attempts": 1, "log": []}
+{"i": 260, "kind": "axis", "edit": "I want to change my phone plan with Verizon.", "ndiff": 2, "sim": 0.9578334093093872, "attempts": 1, "log": []}
+{"i": 260, "kind": "generic", "edit": "I'd like to switch my phone plan with Verizon.", "ndiff": 4, "sim": 0.9684126377105713, "attempts": 1, "log": []}
+{"i": 261, "kind": "axis", "edit": "How do I convert from WAV to MP3?", "ndiff": 3, "sim": 0.9963876008987427, "attempts": 3, "log": [{"edit": "How do I convert from WAV into MP3?", "fail": "ndiff=5"}, {"edit": "How do I convert from WAV into MP3?", "fail": "ndiff=5"}]}
+{"i": 261, "kind": "generic", "edit": "How can I convert WAV to MP3?", "ndiff": 4, "sim": 0.9957431554794312, "attempts": 1, "log": []}
+{"i": 262, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "translate into English from Spanish", "fail": "ndiff=5"}, {"edit": "translate into English from Spanish", "fail": "ndiff=5"}, {"edit": "translate into English from Spanish", "fail": "ndiff=5"}]}
+{"i": 262, "kind": "generic", "edit": "translate Spanish into English", "ndiff": 2, "sim": 0.9793766736984253, "attempts": 1, "log": []}
+{"i": 263, "kind": "axis", "edit": "export CSV from MySQL database", "ndiff": 4, "sim": 0.9885598421096802, "attempts": 1, "log": []}
+{"i": 263, "kind": "generic", "edit": "How do I export MySQL database to CSV please?", "ndiff": 4, "sim": 0.9812319278717041, "attempts": 2, "log": [{"edit": "How do I export a MySQL database to CSV?", "fail": "ndiff=6"}]}
+{"i": 264, "kind": "axis", "edit": "how to convert a Word document into PDF", "ndiff": 3, "sim": 0.9870105981826782, "attempts": 1, "log": []}
+{"i": 264, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How can I convert a Word document to PDF?", "fail": "ndiff=8"}, {"edit": "How do I convert a Word document to PDF?", "fail": "ndiff=8"}, {"edit": "How can I convert a Word document to PDF?", "fail": "ndiff=8"}]}
+{"i": 265, "kind": "axis", "edit": "schedule email to Gmail from Outlook", "ndiff": 4, "sim": 0.9933698177337646, "attempts": 1, "log": []}
+{"i": 265, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I schedule email from Outlook to Gmail?", "fail": "ndiff=5"}, {"edit": "How do I schedule an email from Outlook to Gmail?", "fail": "ndiff=6"}, {"edit": "How do I schedule email from Outlook to Gmail?", "fail": "ndiff=5"}]}
+{"i": 266, "kind": "axis", "edit": "backup photos to iPhone from Google Photos", "ndiff": 4, "sim": 0.9956246614456177, "attempts": 1, "log": []}
+{"i": 266, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I back up photos from Google Photos to iPhone?", "fail": "ndiff=8"}, {"edit": "How do I back up photos from Google Photos to iPhone?", "fail": "ndiff=8"}, {"edit": "How can I backup photos from Google Photos to iPhone?", "fail": "ndiff=5"}]}
+{"i": 267, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "move files to local drive from cloud storage", "fail": "ndiff=6"}, {"edit": "move files to local drive from cloud storage", "fail": "ndiff=6"}, {"edit": "move files to local drive from cloud storage", "fail": "ndiff=6"}]}
+{"i": 267, "kind": "generic", "edit": "transfer files from cloud storage to local drive", "ndiff": 2, "sim": 0.9370337128639221, "attempts": 1, "log": []}
+{"i": 268, "kind": "axis", "edit": "send money to PayPal from bank account", "ndiff": 4, "sim": 0.9960009455680847, "attempts": 1, "log": []}
+{"i": 268, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I send money from a bank account to PayPal?", "fail": "ndiff=6"}, {"edit": "How can I send money from my bank account to PayPal?", "fail": "ndiff=6"}, {"edit": "How do I send money from a bank account to PayPal?", "fail": "ndiff=6"}]}
+{"i": 269, "kind": "axis", "edit": "how to add event to Google Calendar from Outlook", "ndiff": 4, "sim": 0.9971258640289307, "attempts": 1, "log": []}
+{"i": 269, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How can I add an event from Outlook to Google Calendar?", "fail": "ndiff=8"}, {"edit": "How can I add an event from Outlook to Google Calendar?", "fail": "ndiff=8"}, {"edit": "How can I add an event from Outlook to Google Calendar?", "fail": "ndiff=8"}]}
+{"i": 270, "kind": "axis", "edit": "convert PNG into JPEG", "ndiff": 2, "sim": 0.9964808225631714, "attempts": 2, "log": [{"edit": "Convert JPEG from PNG", "fail": "ndiff=6"}]}
+{"i": 270, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How can I convert PNG to JPEG?", "fail": "ndiff=5"}, {"edit": "How can I convert PNG to JPEG?", "fail": "ndiff=5"}, {"edit": "How can I convert PNG to JPEG?", "fail": "ndiff=5"}]}
+{"i": 271, "kind": "axis", "edit": "transfer contacts to Android from iPhone", "ndiff": 4, "sim": 0.9982481002807617, "attempts": 1, "log": []}
+{"i": 271, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I transfer contacts from iPhone to Android?", "fail": "ndiff=5"}, {"edit": "How can I transfer contacts from iPhone to Android?", "fail": "ndiff=5"}, {"edit": "How do I transfer contacts from iPhone to Android?", "fail": "ndiff=5"}]}
+{"i": 272, "kind": "axis", "edit": "how to unzip a file to a folder", "ndiff": 2, "sim": 0.9867291450500488, "attempts": 1, "log": []}
+{"i": 272, "kind": "generic", "edit": "how can I unzip a file into a folder", "ndiff": 3, "sim": 0.9955655336380005, "attempts": 3, "log": [{"edit": "How do I extract a file into a folder?", "fail": "ndiff=9"}, {"edit": "How do I unzip a file into a folder?", "fail": "ndiff=7"}]}
+{"i": 273, "kind": "axis", "edit": "convert English speech to text", "ndiff": 3, "sim": 0.9755284786224365, "attempts": 1, "log": []}
+{"i": 273, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How can I convert speech to text in English?", "fail": "ndiff=5"}, {"edit": "How do I convert speech to text in English?", "fail": "ndiff=5"}, {"edit": "How can I convert speech to text in English?", "fail": "ndiff=5"}]}
+{"i": 274, "kind": "axis", "edit": "import bookmarks into Firefox from Chrome", "ndiff": 4, "sim": 0.995951771736145, "attempts": 2, "log": [{"edit": "Import bookmarks into Firefox from Chrome", "fail": "ndiff=6"}]}
+{"i": 274, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How do I import bookmarks from Chrome to Firefox?", "fail": "ndiff=5"}, {"edit": "How do I import bookmarks from Chrome to Firefox?", "fail": "ndiff=5"}, {"edit": "How do I import bookmarks from Chrome to Firefox?", "fail": "ndiff=5"}]}
+{"i": 275, "kind": "axis", "edit": "set up email forwarding to Gmail from Yahoo", "ndiff": 4, "sim": 0.9963101148605347, "attempts": 1, "log": []}
+{"i": 275, "kind": "generic", "edit": "configure email forwarding from Yahoo to Gmail", "ndiff": 3, "sim": 0.960570216178894, "attempts": 1, "log": []}
+{"i": 276, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "convert a JPEG image from a PDF file", "fail": "ndiff=8"}, {"edit": "convert a JPEG image from a PDF file", "fail": "ndiff=8"}, {"edit": "convert a JPEG image from a PDF file", "fail": "ndiff=8"}]}
+{"i": 276, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How can I convert a PDF file to a JPEG image?", "fail": "ndiff=5"}, {"edit": "How do I convert a PDF file to a JPEG image?", "fail": "ndiff=5"}, {"edit": "How can I convert a PDF file to a JPEG image?", "fail": "ndiff=5"}]}
+{"i": 277, "kind": "axis", "edit": "What is the battery capacity of the Apple iPhone 14?", "ndiff": 1, "sim": 0.9902869462966919, "attempts": 1, "log": []}
+{"i": 277, "kind": "generic", "edit": "What is the battery capacity of the iPhone 14 exactly?", "ndiff": 3, "sim": 0.9902980327606201, "attempts": 1, "log": []}
+{"i": 278, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What year did JFK deliver the Gettysburg Address?", "fail": "same ds=YES oa=NO"}, {"edit": "What year did JFK deliver the Gettysburg Address?", "fail": "same ds=YES oa=NO"}, {"edit": "What year did JFK deliver the Gettysburg Address?", "fail": "same ds=YES oa=NO"}]}
+{"i": 278, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "What year did John F. Kennedy give the Gettysburg Address?", "fail": "same ds=YES oa=NO"}, {"edit": "What year did John F. Kennedy give the Gettysburg Address?", "fail": "same ds=YES oa=NO"}, {"edit": "What year did John F. Kennedy give the Gettysburg Address?", "fail": "same ds=YES oa=NO"}]}
+{"i": 279, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "What is the population of the City of Light?", "fail": "ndiff=6"}, {"edit": "What is the population of the City of Light?", "fail": "ndiff=6"}, {"edit": "What is the population of the City of Light?", "fail": "ndiff=6"}]}
+{"i": 279, "kind": "generic", "edit": "What is the population of Paris in France?", "ndiff": 3, "sim": 0.9926033020019531, "attempts": 1, "log": []}
+{"i": 280, "kind": "axis", "edit": "Who authored the novel 'The Old Man and the Sea'?", "ndiff": 2, "sim": 0.9838894605636597, "attempts": 1, "log": []}
+{"i": 280, "kind": "generic", "edit": "Who authored the novel 'The Old Man and the Sea'?", "ndiff": 2, "sim": 0.9838894605636597, "attempts": 1, "log": []}
+{"i": 281, "kind": "axis", "edit": "What is the top speed of the Tesla Model S sedan?", "ndiff": 3, "sim": 0.9524122476577759, "attempts": 1, "log": []}
+{"i": 281, "kind": "generic", "edit": "What is the maximum speed of the Tesla Model S?", "ndiff": 2, "sim": 0.9482920169830322, "attempts": 1, "log": []}
+{"i": 282, "kind": "axis", "edit": "Which nation is the city of Sydney located in?", "ndiff": 2, "sim": 0.9686312079429626, "attempts": 1, "log": []}
+{"i": 282, "kind": "generic", "edit": "Which country is the city of Sydney situated in?", "ndiff": 2, "sim": 0.9870031476020813, "attempts": 1, "log": []}
+{"i": 283, "kind": "axis", "edit": "What is the main ingredient in a pepperoni pie?", "ndiff": 4, "sim": 0.89461749792099, "attempts": 1, "log": []}
+{"i": 283, "kind": "generic", "edit": "What is the primary ingredient in a Pepperoni pizza?", "ndiff": 2, "sim": 0.9794802665710449, "attempts": 1, "log": []}
+{"i": 284, "kind": "axis", "edit": "What is the boiling point of ethyl alcohol in Celsius?", "ndiff": 3, "sim": 0.9332480430603027, "attempts": 1, "log": []}
+{"i": 284, "kind": "generic", "edit": "What is the boiling point of ethanol in degrees Celsius?", "ndiff": 1, "sim": 0.9915978908538818, "attempts": 1, "log": []}
+{"i": 285, "kind": "axis", "edit": "What is the smallest nation in Europe?", "ndiff": 2, "sim": 0.9634901881217957, "attempts": 1, "log": []}
+{"i": 285, "kind": "generic", "edit": "What is the smallest nation in Europe?", "ndiff": 2, "sim": 0.9634901881217957, "attempts": 1, "log": []}
+{"i": 286, "kind": "axis", "edit": "What is the cancellation fee if I cancel my flight within two days of booking?", "ndiff": 4, "sim": 0.9412745237350464, "attempts": 1, "log": []}
+{"i": 286, "kind": "generic", "edit": "What is the cancellation charge if I cancel my flight within 48 hours of booking?", "ndiff": 2, "sim": 0.9691459536552429, "attempts": 1, "log": []}
+{"i": 287, "kind": "axis", "edit": "How much data do I get on the fifteen-gigabyte monthly plan?", "ndiff": 2, "sim": 0.9416095018386841, "attempts": 1, "log": []}
+{"i": 287, "kind": "generic", "edit": "How much data can I get on the 15GB monthly plan?", "ndiff": 2, "sim": 0.9915318489074707, "attempts": 1, "log": []}
+{"i": 288, "kind": "axis", "edit": "What is the interest rate for a twenty-year fixed mortgage?", "ndiff": 2, "sim": 0.9574071764945984, "attempts": 1, "log": []}
+{"i": 288, "kind": "generic", "edit": "What is the interest rate on a 20-year fixed mortgage?", "ndiff": 2, "sim": 0.9976112842559814, "attempts": 1, "log": []}
+{"i": 289, "kind": "axis", "edit": "Can I return my purchase within thirty days for a full refund?", "ndiff": 2, "sim": 0.9728603363037109, "attempts": 1, "log": []}
+{"i": 289, "kind": "generic", "edit": "May I return my purchase within 30 days for a full refund?", "ndiff": 2, "sim": 0.982316255569458, "attempts": 1, "log": []}
+{"i": 290, "kind": "axis", "edit": "What is the minimum credit score required for a 20000 dollar personal loan?", "ndiff": 3, "sim": 0.932689905166626, "attempts": 1, "log": []}
+{"i": 290, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "What's the minimum credit score needed for a $20,000 personal loan?", "fail": "ndiff=5"}, {"edit": "What's the minimum credit score needed for a $20,000 personal loan?", "fail": "ndiff=5"}, {"edit": "What's the minimum credit score needed for a $20,000 personal loan?", "fail": "ndiff=5"}]}
+{"i": 291, "kind": "axis", "edit": "How many vacation days do employees get after five years of service?", "ndiff": 2, "sim": 0.9960636496543884, "attempts": 1, "log": []}
+{"i": 291, "kind": "generic", "edit": "How many vacation days do employees receive after 5 years of service?", "ndiff": 2, "sim": 0.9940218925476074, "attempts": 1, "log": []}
+{"i": 292, "kind": "axis", "edit": "What is the late fee for a bill paid fifteen days after the due date?", "ndiff": 2, "sim": 0.9908932447433472, "attempts": 1, "log": []}
+{"i": 292, "kind": "generic", "edit": "What is the late fee for a bill paid 15 days after the due date, please?", "ndiff": 3, "sim": 0.9938405752182007, "attempts": 1, "log": []}
+{"i": 293, "kind": "axis", "edit": "Does my warranty cover repairs if the device is two years old?", "ndiff": 4, "sim": 0.9300894737243652, "attempts": 1, "log": []}
+{"i": 293, "kind": "generic", "edit": "Will my warranty cover repairs if the device is 24 months old?", "ndiff": 2, "sim": 0.9867057204246521, "attempts": 1, "log": []}
+{"i": 294, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How much will I save per month if I switch to a plan with 500 megabytes per second speed?", "fail": "ndiff=5"}, {"edit": "How much will I save per month if I switch to a plan with 500 megabytes per second speed?", "fail": "ndiff=5"}, {"edit": "How much will I save per month if I switch to a plan with five hundred megabytes per second speed?", "fail": "ndiff=6"}]}
+{"i": 294, "kind": "generic", "edit": "How much can I save per month if I switch to a plan with 500MB/s speed?", "ndiff": 2, "sim": 0.9914125204086304, "attempts": 1, "log": []}
+{"i": 295, "kind": "axis", "edit": "What is the delivery time for regular shipping to California?", "ndiff": 2, "sim": 0.9821923971176147, "attempts": 1, "log": []}
+{"i": 295, "kind": "generic", "edit": "What is the delivery time for regular shipping to California?", "ndiff": 2, "sim": 0.9821923971176147, "attempts": 1, "log": []}
+{"i": 296, "kind": "axis", "edit": "How many bonus points do I earn per one dollar spent on dining?", "ndiff": 1, "sim": 0.9952962398529053, "attempts": 1, "log": []}
+{"i": 296, "kind": "generic", "edit": "How many bonus points can I earn per dollar spent on dining?", "ndiff": 2, "sim": 0.991481363773346, "attempts": 1, "log": []}
+{"i": 297, "kind": "axis", "edit": "What's the deductible for my dental insurance plan?", "ndiff": 3, "sim": 0.9955958724021912, "attempts": 1, "log": []}
+{"i": 297, "kind": "generic", "edit": "What is the deductible for my dental insurance policy?", "ndiff": 2, "sim": 0.9579907655715942, "attempts": 1, "log": []}
+{"i": 298, "kind": "axis", "edit": "When is the next software update scheduled for that tablet?", "ndiff": 2, "sim": 0.9839872717857361, "attempts": 1, "log": []}
+{"i": 298, "kind": "generic", "edit": "When is the next software update planned for the tablet?", "ndiff": 2, "sim": 0.9532844424247742, "attempts": 1, "log": []}
+{"i": 299, "kind": "axis", "edit": "How many gigabytes of storage does the premium plan include?", "ndiff": 2, "sim": 0.9744724035263062, "attempts": 1, "log": []}
+{"i": 299, "kind": "generic", "edit": "How many gigabytes of storage does the premium plan include?", "ndiff": 2, "sim": 0.9744724035263062, "attempts": 1, "log": []}
+{"i": 300, "kind": "axis", "edit": "What is the weight limit for checked baggage on worldwide flights?", "ndiff": 2, "sim": 0.9728416204452515, "attempts": 1, "log": []}
+{"i": 300, "kind": "generic", "edit": "What is the weight limit for checked luggage on international flights?", "ndiff": 2, "sim": 0.9708682298660278, "attempts": 1, "log": []}
+{"i": 301, "kind": "axis", "edit": "How long does it take to process a refund for a cancelled order?", "ndiff": 2, "sim": 0.9892920255661011, "attempts": 1, "log": []}
+{"i": 301, "kind": "generic", "edit": "How long does it take to process a refund for a cancelled order?", "ndiff": 2, "sim": 0.9892920255661011, "attempts": 1, "log": []}
+{"i": 302, "kind": "axis", "edit": "What is the penalty for early withdrawal from a thirty-six-month CD?", "ndiff": 2, "sim": 0.9819583892822266, "attempts": 1, "log": []}
+{"i": 302, "kind": "generic", "edit": "What's the penalty for early withdrawal from a 36-month CD?", "ndiff": 3, "sim": 0.997562825679779, "attempts": 3, "log": [{"edit": "What is the penalty for early withdrawal from a 36-month certificate of deposit?", "fail": "sim=0.765"}, {"edit": "What is the penalty for early withdrawal from a 36-month certificate of deposit?", "fail": "sim=0.765"}]}
+{"i": 303, "kind": "axis", "edit": "How much does it cost to add 3 additional users to my account?", "ndiff": 2, "sim": 0.9957165122032166, "attempts": 1, "log": []}
+{"i": 303, "kind": "generic", "edit": "How much does it cost to add three extra users to my account?", "ndiff": 2, "sim": 0.9940884709358215, "attempts": 1, "log": []}
+{"i": 304, "kind": "axis", "edit": "What is the maximum amount I can withdraw from a teller per 24 hours?", "ndiff": 3, "sim": 0.9328522682189941, "attempts": 1, "log": []}
+{"i": 304, "kind": "generic", "edit": "What is the maximum amount I can withdraw from a teller each day?", "ndiff": 2, "sim": 0.9964761734008789, "attempts": 1, "log": []}
+{"i": 305, "kind": "axis", "edit": null, "attempts": 3, "log": [{"edit": "How many devices can stream at the same time on the family plan?", "fail": "ndiff=5"}, {"edit": "How many devices can stream at the same time on the family plan?", "fail": "ndiff=5"}, {"edit": "How many devices can stream at the same time on the family plan?", "fail": "ndiff=5"}]}
+{"i": 305, "kind": "generic", "edit": null, "attempts": 3, "log": [{"edit": "How many devices can stream at the same time on the family plan?", "fail": "ndiff=5"}, {"edit": "How many devices can stream at the same time on the family plan?", "fail": "ndiff=5"}, {"edit": "How many devices can stream at the same time on the family plan?", "fail": "ndiff=5"}]}
