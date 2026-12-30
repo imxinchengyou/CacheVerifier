@@ -120,7 +120,7 @@ The gray-zone gate discards the similarity that admitted a request. A rule on th
 | SearchQueries, off-the-shelf | +1.69pp | [+1.48, +1.85] |
 | SearchQueries, fine-tuned | +0.17pp | [+0.10, +0.28] |
 
-**Dose-response.** On LmArena, with similarity, labels and splits fixed, Gaussian noise on the off-the-shelf score (σ from 0 to 3 calibration-score SDs, seven levels, 30 independent draws each) lowers its AUC on the test half from 0.739 (0.72 on the whole gray zone, §2) to 0.576, and the joint gain moves from −1.05pp to +1.98pp (SD over draws 0.62pp). It crosses zero between AUC 0.67 (positive in 17% of draws) and 0.63 (90%), where Quora (0.631) and SearchQueries (0.598) sit. Only the verifier changes in this intervention, so weakening it raises the value of the discarded similarity signal; weakness from capacity, shift or label noise may behave differently. No calibration-time test predicted the held-out sign: the Wald test on the similarity coefficient (p ≈ 0 everywhere), a single internal split (2 of 5 wrong, both harmful), forward-chained cross-validation (right in 3 of 5) and recency weighting all failed.
+**Dose-response.** On LmArena, with similarity, labels and splits fixed, Gaussian noise on the off-the-shelf score (σ from 0 to 3 calibration-score SDs, seven levels, 30 independent draws each) lowers its AUC on the test half from 0.739 (0.72 on the whole gray zone, §2) to 0.576, and the joint gain moves from −1.05pp to +1.98pp (SD over draws 0.62pp). It crosses zero between AUC 0.67 (positive in 17% of draws) and 0.63 (90%), where the test halves of Quora (0.631) and SearchQueries (0.598) sit. Only the verifier changes in this intervention, so weakening it raises the value of the discarded similarity signal; weakness from capacity, shift or label noise may behave differently. No calibration-time test predicted the held-out sign: the Wald test on the similarity coefficient (p ≈ 0 everywhere), a single internal split (2 of 5 wrong, both harmful), forward-chained cross-validation (right in 3 of 5) and recency weighting all failed.
 
 ### 6.2 Cascades: a gain that cannot be measured statically
 
@@ -174,7 +174,7 @@ Natural accuracy says little about minimal pairs (fine-tuning lifts LmArena AUC 
 
 ## 9. Conclusion
 
-Verifiers that look good on natural traffic fail on minimal pairs; on equally small correct edits a diff hurts, and NLI with targeted data helps but still accepts 41–51% of adversarial pairs. Margin-based deferral and per-request gates add nothing over a cost-tuned threshold with recalibration. The discarded similarity helps when the verifier is weak, and a cache-state-dependent selection shift breaks static thresholds; with full feedback, online thresholds stay near a per-request target, not an accepted-hit one.
+Verifiers that look good on natural traffic fail on minimal pairs; on equally small correct edits a diff hurts, and NLI with targeted data helps but still accepts 41–51% of adversarial pairs. Margin-based deferral and per-request gates do not beat a cost-tuned threshold with recalibration. The discarded similarity helps when the verifier is weak, and a cache-state-dependent selection shift breaks static thresholds; with full feedback, online thresholds stay near a per-request target, not an accepted-hit one.
 
 ## Competing Interests
 
