@@ -44,6 +44,7 @@ Most files are written by a script of the same or a similar name in [`scripts/`]
 | `crc_closed_loop_self_selection_*`, `crc_closed_loop_write_probability_sweep_*` | Self-selection closed loop | 5.16 (B §4.2) |
 | `cost_sensitive_reanalysis*.json`, `denoised_cost_sensitive.json`, `denoised_cost_curve_for_site.json` | Cost-ratio reanalysis (`_fair` = after the 2026-09-24 erratum, `denoised_` = after 2026-09-27) | 5.17 (B §4.3) |
 | `crc_closed_loop_calibration_sources_*` | Which labels online recalibration can use | B §4.4 |
+| `crc_closed_loop_s2prime_*` | S2′: audited weighted CRC with the window extended until the correction is at most α/2 (verdict CLOSE; `_summary` = verdict) | B §4.4, arXiv draft §6.1 |
 | `audited_aci_*.json`, `iaci_bound_counterexample.json` | Audited ACI bound checks and the I-ACI counterexample | B §4.5, [`AUDITED_ACI_PROOF_DRAFT.md`](../AUDITED_ACI_PROOF_DRAFT.md) |
 
 ## Adversarial robustness and verifier inputs (§5.18–5.23; Papers C and D)
