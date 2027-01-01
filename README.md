@@ -31,9 +31,10 @@ English | [简体中文](README_ZH.md)
 | Paper | Question | arXiv / DOI | Read |
 |---|---|---|---|
 | Core: Synchronous Verified Semantic Caching | Does a real verifier help, and when? | [arXiv:2611.40702](https://arxiv.org/abs/2611.40702) · [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [EN](PAPER_CORE_STANDALONE_EN.md) · [中文](PAPER_CORE_STANDALONE.md) |
+| C+D merged: Where Semantic Cache Verifiers Break | Where do verifiers fail: minimal pairs, uncertainty, drift? | [arXiv:2612.49380](https://arxiv.org/abs/2612.49380) | [EN](arxiv/paper_cd/PAPER_CD_ARXIV_EN.md) · [PDF](arxiv/paper_cd/paper_cd.pdf) |
 | B: Finite-sample risk control | Can the error rate be certified, and what does it cost? | [10.5281/zenodo.22663724](https://doi.org/10.5281/zenodo.22663724) | [EN](PAPER_B_FORMAL_RISK_CONTROL_EN.md) · [中文](PAPER_B_FORMAL_RISK_CONTROL.md) |
-| C: Adversarial robustness | What fools it, and how much does training fix? | [10.5281/zenodo.22661311](https://doi.org/10.5281/zenodo.22661311) | [EN](PAPER_C_ADVERSARIAL_ROBUSTNESS_EN.md) · [中文](PAPER_C_ADVERSARIAL_ROBUSTNESS.md) |
-| D: Integration & non-stationarity | Which signals help online, and how to adapt to drift? | [10.5281/zenodo.22665784](https://doi.org/10.5281/zenodo.22665784) | [EN](PAPER_D_INTEGRATION_NONSTATIONARY_EN.md) · [中文](PAPER_D_INTEGRATION_NONSTATIONARY.md) |
+| C: Adversarial robustness | What fools it, and how much does training fix? | [10.5281/zenodo.22661311](https://doi.org/10.5281/zenodo.22661311) · condensed in [arXiv:2612.49380](https://arxiv.org/abs/2612.49380) | [EN](PAPER_C_ADVERSARIAL_ROBUSTNESS_EN.md) · [中文](PAPER_C_ADVERSARIAL_ROBUSTNESS.md) |
+| D: Integration & non-stationarity | Which signals help online, and how to adapt to drift? | [10.5281/zenodo.22665784](https://doi.org/10.5281/zenodo.22665784) · condensed in [arXiv:2612.49380](https://arxiv.org/abs/2612.49380) | [EN](PAPER_D_INTEGRATION_NONSTATIONARY_EN.md) · [中文](PAPER_D_INTEGRATION_NONSTATIONARY.md) |
 | Full technical report | Every experiment in one document | [10.5281/zenodo.21703364](https://doi.org/10.5281/zenodo.21703364) | [EN](PAPER_EN.md) · [中文](PAPER.md) · [LaTeX](PAPER_EN.tex) |
 
 **Reproduce:** `pip install -r requirements.txt && pytest tests/ -q`, then the per-dataset
@@ -330,6 +331,20 @@ Chengyou Xin (LoopDot AI Research) and Maryam Aly Mohamed Aly Abouelseoud (Alexa
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2611.40702}
+}
+```
+
+Papers C and D, merged and condensed, are on arXiv as *Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift*:
+
+```bibtex
+@misc{xin2026break,
+  author        = {Xin, Chengyou and Abouelseoud, Maryam Aly Mohamed Aly},
+  title         = {Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift},
+  year          = {2026},
+  eprint        = {2612.49380},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.49380}
 }
 ```
 
