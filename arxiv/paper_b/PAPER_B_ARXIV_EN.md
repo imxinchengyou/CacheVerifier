@@ -2,37 +2,33 @@
 
 Chengyou Xin (LoopDot AI Research) · Maryam Aly Mohamed Aly Abouelseoud (Alexandria University)
 
-*2026-12-18.*
+*2027-01-01.*
 
 Code and experimental artifacts: https://github.com/imxinchengyou/CacheVerifier
 
 ## Abstract
 
-A semantic cache that verifies borderline hits can be given a risk budget: the per-request probability of serving a wrong answer should not exceed α. Conformal risk control (CRC) gives this guarantee in finite samples under exchangeability, which deployment breaks. We measure the breaks on three benchmark streams and two real customer-support streams.
-(1) **Time order.** CRC holds α under random splits with almost no loss of utility. Deployed forward in time, it holds on the support streams but overshoots one benchmark by up to 80%, an annotation artifact.
-(2) **Decisions shape the cache.** If the cache is written only on misses, the gate's approvals decide what later requests can match. On the most redundant stream this triples risk, and online recalibration removes only part of the harm.
-(3) **One-sided feedback.** Only rejected requests get free labels. Recalibrating on them alone drives risk to 4.8–13.9× α while the hit rate rises. Auditing 1–5% of approvals restores α at 0.01–0.46% extra LLM calls. Training the verifier on reject-side labels is harmless.
+A semantic cache that verifies borderline hits can be given a risk budget: the per-request probability of serving a wrong answer should not exceed α. Conformal risk control (CRC) gives this guarantee in finite samples under exchangeability, which deployment breaks. We measure the breaks on three benchmark and two real customer-support streams.
+(1) **Time order.** CRC holds α under random splits with little loss of utility. Deployed forward in time, it holds on the support streams but overshoots one benchmark by up to 80%, an annotation artifact.
+(2) **Decisions shape the cache.** If the cache is written only on misses, the gate's approvals decide what later requests can match. On the most redundant stream this triples risk, and online recalibration removes only part of it.
+(3) **One-sided feedback.** Only rejected requests get free labels. Recalibrating on them alone drives risk to 4.8–13.9× α while the hit rate rises. A random audit of approvals restores α: at 5% for 0.07–0.46% extra LLM calls, at 1–2% mostly by falling back to rejection (0.37–0.89× full-label reuse). Training the verifier on reject-side labels is harmless.
 (4) **Coverage.** Unverified direct hits cause 2–7× more wrong replies per request than the certified gray zone. Verifying every hit restores a per-request guarantee for about 2.5 extra verifier calls per 100 requests.
-(5) **Online bound.** For an audited ACI-type threshold we prove a time-uniform high-probability bound that needs no distributional assumption and covers self-selection. Its rate matches known lower bounds, but at our scale it is too wide to use. A concurrent budget-gated cache (Wang et al., 2026) has a stronger, prefix-wise guarantee; in our loop it holds α but reuses 0.23–1.21× as much as audited CRC.
+(5) **Online bound.** For an audited ACI-type threshold we prove a time-uniform high-probability bound that needs no distributional assumption and covers self-selection. Its rate matches the order of related lower bounds, but at our scale it is too wide to use. A concurrent budget-gated cache (Wang et al., 2026) has a stronger, prefix-wise guarantee; in our loop it holds α but reuses 0.23–1.21× as much as audited CRC.
 All guarantees are relative to the label source; we give the transfer to true correctness.
 
 ## 1. Introduction
 
 A deployer who adds verification to a semantic cache eventually asks: *can you guarantee that at most 1% of served answers are wrong?* A threshold tuned on held-out data answers a different question, namely what the error was on that data.
 
-CRC (Angelopoulos et al., 2024) answers the deployer's question: choose the verifier threshold from a calibration set so that expected risk on a new request is at most α, exactly, at any sample size. The guarantee assumes that calibration and future requests are exchangeable. A cache violates this in three ways that are specific to caching:
-
-- **Traffic drifts.** Calibration data come from the past.
-- **The cache is written by its own decisions.** What is in the cache tomorrow depends on what the gate approved today.
-- **Feedback is one-sided.** Only rejected requests, which call the LLM anyway, yield a label (§2).
+CRC (Angelopoulos et al., 2024) answers the deployer's question: choose the verifier threshold from a calibration set so that expected risk on a new request is at most α, exactly, at any sample size. The guarantee assumes that calibration and future requests are exchangeable. A cache violates this in three ways specific to caching: traffic drifts, so calibration data come from the past; the cache is written by its own decisions, so what it holds tomorrow depends on what the gate approved today; and feedback is one-sided, since only rejected requests, which call the LLM anyway, yield a label (§2).
 
 This paper measures how much each violation costs and what repairs it. The contributions are:
 
 - **C1.** Offline guarantees: CRC and its high-probability variant (Learn-then-Test) on three benchmark streams and two time-stamped support streams, under random and temporal splits (§4).
 - **C2.** A closed-loop test of self-selection, which standard benchmark harnesses cannot exhibit, with a dose-response over three streams and a mechanism audit (§5).
-- **C3.** Under one-sided feedback, recalibrating on reject-side labels ratchets the threshold loose while the hit rate rises, so the failure looks like an improvement. Randomly audited approvals with inverse weights, the known remedy for selective observation (Bai et al., 2026), repair it cheaply inside the closed loop. The same selection is harmless for training the verifier (§6).
+- **C3.** Under one-sided feedback, recalibrating on reject-side labels ratchets the threshold loose while the hit rate rises, so the failure looks like an improvement. Randomly audited approvals with inverse weights, the known remedy for selective observation (Bai et al., 2026), repair it inside the closed loop; at low audit rates mainly through the finite-sample correction, at a large cost in reuse. The same selection is harmless for training the verifier (§6).
 - **C4.** The unverified direct-hit zone dominates per-request error. One threshold over all hits closes the gap (§7).
-- **C5.** A time-uniform high-probability bound for an audited ACI-type threshold under adversarial, self-selected streams. AstralCache (Wang et al., 2026), posted concurrently, already proves a prefix-wise bound for a budget-gated cache, so our contribution is narrower: the analysis of a tracking update, its relation to label-efficient prediction and betting, a closed-loop comparison with AstralCache's rule, and an example showing that an inverse-weighted update admits no pathwise $O(1/T)$ bound on realized error (§8, Appendix C).
+- **C5.** A time-uniform high-probability bound for an audited ACI-type threshold under adversarial, self-selected streams. AstralCache (Wang et al., 2026), posted concurrently, already proves a prefix-wise bound for a budget-gated cache, so our contribution is narrower: the analysis of a tracking update, its relation to label-efficient prediction and betting, a closed-loop comparison with AstralCache's rule, and an example ruling out a pathwise $O(1/T)$ bound under inverse weighting (§8, Appendix C).
 
 This paper builds on the setting, datasets and verifiers of Xin & Abouelseoud (2026), hereafter *the core paper*, and restates only what is needed.
 
@@ -49,12 +45,7 @@ $$R(\lambda) = P(w = 1 \wedge \mathrm{served}_\lambda),$$
 
 per gray-zone request (§4–§6) or per request (§7). This is not a false discovery rate: the denominator is all requests, not approvals. The accept rule must be strict ($\mathrm{score} > \lambda$) for $R$ to be right-continuous, as CRC requires.
 
-**Feedback.**
-- A rejected request calls the LLM; the fresh and cached answers can be compared, so $w$ is observed at no extra cost, and no error is served.
-- An approved request serves the cached answer, and $w$ is unobserved.
-- An *audit* turns an approval into a forced miss with known probability $p$: the fresh answer is served, $w$ is observed, and no error is served.
-
-This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one action reveals the label for free, the mirror image of apple tasting (Helmbold et al., 2000), where the label comes from accepting.
+**Feedback.** A rejected request calls the LLM; the fresh and cached answers can be compared, so $w$ is observed at no extra cost, and no error is served. An approved request serves the cached answer, and $w$ is unobserved. An *audit* turns an approval into a forced miss with known probability $p$: the fresh answer is served, $w$ is observed, and no error is served. This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one action reveals the label for free, the mirror image of apple tasting (Helmbold et al., 2000), where the label comes from accepting.
 
 **Guarantees used.**
 
@@ -79,46 +70,21 @@ This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one acti
 
 ## 3. Related Work
 
-**Verified semantic caching.**
-- vCache (Schroeder et al., 2026) learns a threshold per cache entry to meet a user-specified error rate, using a parametric model of correctness given similarity. Verification is asynchronous: it informs future decisions, not the current one.
-- Krites (Singh et al., 2026) promotes entries to a static tier with an asynchronous LLM judge.
-- SafeCache (Pan et al., 2026) routes among reuse, verify and regenerate using condition sets. The authors describe its α as an empirical operating target on the calibration subset, not a distribution-free guarantee.
-- AstralCache (Wang et al., 2026), posted concurrently with this draft, selects among cached candidates and gates admission on an error budget. With all rejections verified and each admission audited with probability ε, it proves $\Pr(\forall t: F_t \le B_t \le \delta t) \ge 1-\alpha_{ctl}$, where $F_t$ counts served erroneous reuses, $t$ counts all processed requests, and $\delta$ is an error budget (in Theorem 1 below, δ is instead a failure probability). The proof needs only fresh audit coins. Its experiments use ε = 0.1 on vCache's benchmarks, among others; correctness is the benchmark's matching rule or equivalence annotation, with no judge or human labels and no model of label error. It is the closest prior work to Sections 6 and 8.
-- The core paper compares synchronous gating with static thresholds and with a port of vCache's policy.
-- Of the deployment conditions studied here, only one-sided feedback with audits is shared with AstralCache, which studies neither offline CRC nor self-selection nor what a label-relative guarantee means.
+**Verified semantic caching.** vCache (Schroeder et al., 2026) learns a threshold per cache entry to meet a user-specified error rate, using a parametric model of correctness given similarity; its verification is asynchronous and informs only future decisions. Krites (Singh et al., 2026) promotes entries to a static tier with an asynchronous LLM judge. SafeCache (Pan et al., 2026) routes among reuse, verify and regenerate using condition sets; its authors describe its α as an empirical operating target, not a distribution-free guarantee. The core paper compares synchronous gating with static thresholds and with a port of vCache's policy.
 
-**Risk control.**
-- CRC (Angelopoulos et al., 2024) and Learn-then-Test (Angelopoulos et al., 2021) give offline guarantees.
-- Adaptive conformal inference (ACI; Gibbs & Candès, 2021) gives long-run guarantees for arbitrary sequences under full feedback.
-- Anytime-valid variants of CRC exist (Hultberg et al., 2026).
-- Conformal guarantees have also been applied to cache eviction for agentic inference (Luo et al., 2027).
+AstralCache (Wang et al., 2026), posted concurrently with this draft, is the closest prior work to Sections 6 and 8. It selects among cached candidates and gates admission on an error budget. With all rejections verified and each admission audited with probability ε, it proves $\Pr(\forall t: F_t \le B_t \le \delta t) \ge 1-\alpha_{ctl}$, where $F_t$ counts served erroneous reuses among all $t$ processed requests and $\delta$ is an error budget (in Theorem 1 below, δ is instead a failure probability). The proof needs only fresh audit coins. Its experiments use ε = 0.1 on vCache's benchmarks, among others, with the benchmarks' own correctness labels and no model of label error. Of the conditions studied here it shares only one-sided feedback with audits; it studies neither offline CRC nor self-selection nor what a label-relative guarantee means.
 
-**Partial feedback.**
-- Zhao et al. (2025; I-ACI) and Wang et al. (2025; IM-OCP) run online conformal updates with intermittent, inverse-propensity-weighted labels; IM-OCP's guarantee is in expectation.
-- Lee et al. (2026; ExAUL) control a conditional FDR when feedback arrives only on answering.
-- Qiao et al. (2026, Thm 5.1, 5.4) prove a high-probability coverage bound for inverse-propensity online conformal prediction at a fixed horizon, of order $\sqrt{\log(K/\delta)/(T\pi_{min})}$, with a matching lower bound in expectation.
-- Bai et al. (2026) control the risk of predictive sets when outcomes are observed only after an alert or a randomized audit of silent periods. They show that alert-side labels alone do not identify the risk, and bound the inverse-weighted risk with a time-uniform martingale-mixture inequality. Section 6 is the closed-loop counterpart in a cache: the same identification failure appears as a ratchet that the hit rate disguises.
-- Xu et al. (2024; A-RCPS) give anytime-valid risk-controlling prediction sets by betting, with an active labelling policy under a label budget and a predictor that reduces variance; they characterize the optimal labelling policy.
-- Khosravi & Huo (2026; CSA) certify an action threshold for an LLM with one e-process per candidate threshold and act at the most permissive certified one. Their verifier may run only on acted rounds or on a random fraction of rounds, and the policy is updated in a closed loop.
-- Einbinder et al. (2024) use prediction-powered inference on unlabelled data to make offline risk control less conservative.
-- Our setting differs in three ways:
-  - labels on one side are free, and the cache is written by its own decisions;
-  - an audit removes the risk of that round;
-  - the target is marginal risk, not coverage or FDR.
-- Our bound is uniform in time, as are the betting-based guarantees above and AstralCache's. We analyse an ACI-type update; in the closed loop we compare it with budget gating (§6, S6) but not with betting (§11).
+**Risk control.** CRC (Angelopoulos et al., 2024) and Learn-then-Test (Angelopoulos et al., 2021) give offline guarantees. Adaptive conformal inference (ACI; Gibbs & Candès, 2021) gives long-run guarantees for arbitrary sequences under full feedback. Anytime-valid variants of CRC exist (Hultberg et al., 2026), and conformal guarantees have been applied to cache eviction for agentic inference (Luo et al., 2027).
 
-**Where cache errors come from.**
-- Under Zipf demand a single wrong cached answer can be reused hundreds of times (Allahwerdi et al., 2026).
-- Threshold policies tuned to an error budget often leave much of it unspent (Cui et al., 2026).
-- Benchmark equivalence labels are noisy at high similarity (core paper): an estimated 81–88% of direct hits labelled wrong are servable. This affects what any guarantee means (§9).
+**Partial feedback.** Zhao et al. (2025; I-ACI) and Wang et al. (2025; IM-OCP) run online conformal updates with intermittent, inverse-propensity-weighted labels; IM-OCP's guarantee is in expectation. Lee et al. (2026; ExAUL) control a conditional FDR when feedback arrives only on answering. Qiao et al. (2026, Thm 5.1, 5.4) prove a high-probability coverage bound for inverse-propensity online conformal prediction at a fixed horizon, of order $\sqrt{\log(K/\delta)/(T\pi_{min})}$, with a matching lower bound in expectation. Bai et al. (2026) control the risk of predictive sets when outcomes are observed only after an alert or a randomized audit of silent periods; they show that alert-side labels alone do not identify the risk and bound the inverse-weighted risk with a time-uniform martingale-mixture inequality. Section 6 is the closed-loop counterpart in a cache, where the same identification failure appears as a ratchet that the hit rate disguises. Betting-based methods give anytime-valid risk control with sparse labels: A-RCPS (Xu et al., 2024) with an active labelling policy under a label budget and a variance-reducing predictor, and CSA (Khosravi & Huo, 2026) with one e-process per candidate threshold, a verifier run on acted or randomly sampled rounds, and a closed-loop policy. Einbinder et al. (2024) use prediction-powered inference on unlabelled data to make offline risk control less conservative.
+
+Our setting differs in three ways: labels on one side are free and the cache is written by its own decisions; an audit removes the risk of that round; and the target is marginal risk, not coverage or FDR. Our bound is uniform in time, as are the betting-based guarantees and AstralCache's. We analyse an ACI-type update; in the closed loop we compare it with budget gating (§6, S6) but not with betting (§11).
+
+**Where cache errors come from.** Under Zipf demand a single wrong cached answer can be reused hundreds of times (Allahwerdi et al., 2026). Threshold policies tuned to an error budget often leave much of it unspent (Cui et al., 2026). Benchmark equivalence labels are noisy at high similarity: an estimated 81–88% of direct hits labelled wrong are servable (core paper), which affects what any guarantee means (§9).
 
 ## 4. Offline Guarantees and Exchangeability
 
-**Procedure.**
-- CRC selects $\hat\lambda = \inf\{\lambda : \frac{n}{n+1}\hat R_n(\lambda) + \frac{1}{n+1} \le \alpha\}$ on $n$ calibration points, rejecting the whole gray zone if no $\lambda$ qualifies.
-- This needs $n \ge \lceil 1/\alpha - 1 \rceil$ (199 at $\alpha = 0.5\%$), far below every calibration set used here (8,051–43,140).
-- *Protocol R* splits each stream uniformly at random, 50/50, 200 times. *Protocol T* calibrates on the first half and tests on the second.
-- η is utility relative to the oracle threshold on the full pool.
+**Procedure.** CRC selects $\hat\lambda = \inf\{\lambda : \frac{n}{n+1}\hat R_n(\lambda) + \frac{1}{n+1} \le \alpha\}$ on $n$ calibration points, rejecting the whole gray zone if no $\lambda$ qualifies. This needs $n \ge \lceil 1/\alpha - 1 \rceil$ (199 at $\alpha = 0.5\%$), far below every calibration set used here (8,051–43,140). *Protocol R* splits each stream uniformly at random, 50/50, 200 times; *Protocol T* calibrates on the first half and tests on the second. η is utility relative to the oracle threshold on the full pool.
 
 **Random splits (the theorem applies).**
 
@@ -136,11 +102,8 @@ This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one acti
 
 *200 random splits per cell.*
 
-- Mean risk sits on α, because CRC picks the loosest admissible threshold. A single run therefore exceeds α about half the time (0.435–0.525); the guarantee is on the mean.
-- The finite-sample correction costs at most 3% of oracle utility.
-- AUC does not order risk-constrained utility: SearchQueries has the lowest AUC but serves more than Quora at every α.
-- On the support streams the same holds (300 splits; mean risk 0.0491–0.0499 at α = 5%, 0.0196–0.0203 at 2%, 0.0098–0.0104 at 1%).
-- On the support streams, Learn-then-Test (one-sided Clopper–Pearson, δ = 0.1, fixed-sequence testing) exceeds α in 1.7–6.3% of splits, below δ. It costs 12–26% of gray-zone acceptances at α = 2%.
+- Mean risk sits on α, because CRC picks the loosest admissible threshold, so a single run exceeds α about half the time (0.435–0.525); the guarantee is on the mean. The finite-sample correction costs at most 3% of oracle utility. AUC does not order risk-constrained utility: SearchQueries has the lowest AUC but serves more than Quora at every α.
+- On the support streams the same holds (300 splits; mean risk 0.0491–0.0499 at α = 5%, 0.0196–0.0203 at 2%, 0.0098–0.0104 at 1%). Learn-then-Test (one-sided Clopper–Pearson, δ = 0.1, fixed-sequence testing) exceeds α in 1.7–6.3% of splits, below δ, and costs 12–26% of gray-zone acceptances at α = 2%.
 
 **Time order (the theorem does not apply).**
 
@@ -151,10 +114,11 @@ This is label-efficient prediction (Cesa-Bianchi et al., 2005) in which one acti
 | Quora | 0.551 → 0.656 | Above α at all α, up to 80% at α = 0.5% |
 | AmazonHelp, comcastcares (2 label versions × 3 α) | — | 0.14–1.04× α; 1 of 12 above α |
 
-- **Quora.** The Quora overshoot is not drift. Relabelling its gray zone with an independent judge, stratified by stream position, removes the early-to-late error gradient (+0.16 under QQP labels, +0.01 under the judge; Xin, 2026a). The gradient is a batch effect of the crowdsourced annotation.
+- **Quora.** The overshoot is not drift. Relabelling its gray zone with an independent judge, stratified by stream position, removes the early-to-late error gradient (+0.16 under QQP labels, +0.01 under the judge; Xin, 2026a): it is a batch effect of the crowdsourced annotation.
 - **SearchQueries.** The overshoot comes from a real shift in the score distribution that recalibration absorbs (Xin, 2026a).
-- **Support streams.** These are the only streams with real timestamps, and over their 2–4-week test windows a forward-deployed CRC threshold mostly stays within α.
-- **Conclusion.** Exchangeability is the binding assumption. Sample size is not: the limit on reuse at a given α is the verifier's discrimination.
+- **Support streams.** The only streams with real timestamps: over their 2–4-week test windows a forward-deployed CRC threshold mostly stays within α.
+
+Exchangeability is the binding assumption. Sample size is not: the limit on reuse at a given α is the verifier's discrimination.
 
 ## 5. When Decisions Shape the Cache
 
@@ -206,43 +170,32 @@ We keep Section 5's closed loop (write on miss, recalibrate every 500 observatio
 
   $$\hat\lambda = \inf\Big\{\lambda : \frac{W}{W + w^*}\hat R_w(\lambda) + \frac{w^*}{W + w^*} \le \alpha\Big\}.$$
 
-  The unseen test point gets the largest weight in the window ($w^* = 1/p$ once it contains an audit), the conservative choice. With all weights 1 this is CRC. Inverse weights make the risk estimate unbiased, but the closed loop is not exchangeable, so S2 carries no finite-sample guarantee;
+  The unseen test point gets the largest weight in the window ($w^* = 1/p$ once it contains an audit), the conservative choice. With all weights 1 this is CRC. Inverse weights make the risk estimate unbiased, but the closed loop is not exchangeable, so S2 carries no finite-sample guarantee. If no $\lambda$ qualifies, the threshold falls back to the highest score in the window, which rejects almost the whole gray zone;
 - **S3:** a random holdout at rate $h$; holdout requests bypass the gate, are served fresh, and alone form the calibration set.
 
 S0 reproduces Section 5's self_select_recal exactly. The comparisons below were preregistered.
 
 | Calibration source | Quora | SearchQueries | LmArena |
 |---|---|---|---|
-| S0 all labels | 2.07% / 4.9% / 0 | 2.05% / 28.8% / 0 | 2.03% / 70.2% / 0 |
-| **S1 reject-only** | **13.38%** / 10.1% / 0 | **27.73%** / 58.9% / 0 | **9.51%** / 88.6% / 0 |
-| S2 audit 1% | 1.93% / 4.7% / 0.01% | 1.01% / 27.5% / 0.03% | 0.53% / 69.3% / 0.05% |
-| S2 audit 2% | 0.98% / 4.3% / 0.02% | 0.78% / 27.3% / 0.04% | 0.45% / 69.3% / 0.07% |
-| S2 audit 5% | 1.55% / 4.6% / 0.07% | 1.27% / 27.9% / 0.14% | 1.63% / 71.8% / 0.46% |
-| S3 holdout 1% | 2.64% / 5.1% / 0.04% | 1.74% / 27.9% / 0.27% | 3.69% / 72.4% / 0.72% |
-| S3 holdout 5% | 2.11% / 4.4% / 0.25% | 1.82% / 26.6% / 1.40% | 2.40% / 66.9% / 3.40% |
+| S0 all labels | 2.07% / 4.4% / 0 | 2.05% / 6.8% / 0 | 2.03% / 18.4% / 0 |
+| **S1 reject-only** | **13.38%** / 25.0% / 0 | **27.73%** / 64.5% / 0 | **9.51%** / 83.0% / 0 |
+| S2 audit 1% | 1.93% / 3.9% / 0.01% | 1.01% / 3.3% / 0.03% | 0.53% / 8.7% / 0.05% |
+| S2 audit 2% | 0.98% / 2.0% / 0.02% | 0.78% / 2.5% / 0.04% | 0.45% / 8.3% / 0.07% |
+| S2 audit 5% | 1.55% / 3.5% / 0.07% | 1.27% / 4.3% / 0.14% | 1.63% / 24.8% / 0.46% |
+| S3 holdout 1% | 2.64% / 5.4% / 0.04% | 1.74% / 5.9% / 0.27% | 3.69% / 37.2% / 0.72% |
+| S3 holdout 5% | 2.11% / 4.3% / 0.25% | 1.82% / 6.4% / 1.40% | 2.40% / 21.5% / 3.40% |
 
-*Cells: gate risk / hit rate over all requests / extra LLM calls per request. α = 2%. S2 rows are seed 0.*
+*Cells: gate risk / share of gray-zone requests approved / extra LLM calls per request. α = 2%. S2 rows are seed 0.*
 
-- **Reject-only labels ratchet.**
-  - Every labelled point lies below the current threshold, so the region above it looks error-free and CRC loosens the threshold. The labelled set then shrinks and moves lower, and the next recalibration loosens it again.
-  - Risk reaches 6.7×, 13.9× and 4.8× α. This is worse than not recalibrating at all (self_select: 2.62%, 4.00%, 4.42%).
-  - The hit rate rises at the same time (SearchQueries 28.8% → 58.9%), so an operator would read the failure as an improvement.
-- **Audits are sufficient and cheap.**
-  - A 1–5% audit holds α on all three streams for 0.01–0.46% extra calls.
-  - At 1–2% the conservative test weight often forces the strictest threshold, so these settings run below α. At 5% risk sits near α.
-- **Holdouts are worse at every budget.**
-  - At matched hit rates an audit has lower risk and fewer extra calls on every stream.
-  - On LmArena even a 5% holdout, at 7× the extra calls of a 5% audit, stays above α.
-  - Risk comes only from approvals, and an audit spends its whole budget there; a holdout spends much of it on requests the gate would reject.
+- **Reject-only labels ratchet.** Every labelled point lies below the current threshold, so the region above it looks error-free and CRC loosens the threshold; the labelled set then shrinks and moves lower, and the next recalibration loosens it again. Risk reaches 6.7×, 13.9× and 4.8× α, worse than not recalibrating at all (self_select: 2.62%, 4.00%, 4.42%). The hit rate over all requests rises at the same time (SearchQueries 28.8% → 58.9%), so an operator would read the failure as an improvement.
+- **At a 5% audit rate, audits work as intended.** Risk holds α on all three streams (1.27–1.63%) for 0.07–0.46% extra calls, almost no recalibration falls back (0–1 of 32–178), and gray-zone reuse is 0.80×, 0.63× and 1.35× that of full labels (S0).
+- **At 1–2%, α holds for a different reason.** The correction term $w^*/(W + w^*)$ with $w^* = 1/p$ exceeds α unless the 2,000-point window holds at least 30 audits at 1%, or 10 at 2%, but whole runs contain only 9–55 audits. A window with an audit but too few of them falls back to the strictest threshold (21–22 of 32 recalibrations on Quora, 129–130 of 177 on SearchQueries, 27–30 of 37 on LmArena), and a window without one applies S1's reject-only rule. S2 at these rates is therefore S1's ratchet, reset to near-total rejection whenever an audit enters the window. It holds α (0.45–1.93%) at 0.37–0.89× the gray-zone reuse of full labels, a loss that the hit rate over all requests hides (LmArena 69.3% vs 70.2%) because direct hits dominate it.
+- **A longer window recovers reuse but is not uniformly safe (S2$'$).** In a follow-up preregistered after this analysis, S2$'$ extends the calibration window backwards whenever it holds an audit, until the correction is at most α/2 (about 10,000 gray-zone requests at 1%, 5,000 at 2%); everything else is S2's. Over 3 seeds per cell, fallbacks drop to 1–12 per run, and at 1–2% gray-zone reuse rises 1.17–1.99× over S2 (SearchQueries 3.9% → 6.4% at 1%, LmArena 8.6% → 17.1%), 0.6–2.9 percentage points of all requests on those two streams. But on Quora at 1% the 3-seed mean risk is 2.34% (runs 1.80–2.63%), above the preregistered limit of 2.2%, so S2$'$ fails its validity criterion; one SearchQueries run at 1% also reached 2.32%. A longer window replaces the fallback with staler labels. At 5% the window is extended at most once per run, and S2$'$ matches S2.
+- **Holdouts do not dominate audits.** On Quora and LmArena a holdout stays above α at every budget; on LmArena even a 5% holdout, at 7× the extra calls of a 5% audit, reaches 2.40%. On SearchQueries a holdout holds α with more gray-zone reuse than S2 (5.9–6.4% vs 2.5–4.3%), at 2–10× the extra calls. Risk comes only from approvals: an audit spends its whole budget there, a holdout much of it on requests the gate would reject.
 
 ### 6.2 Covered Alternatives: Audited ACI and Budget Gating (S4, S6)
 
-**The algorithm Theorem 1 covers (S4).** S2 is not the algorithm analysed in Section 8. We therefore also ran that algorithm (S4) in the same closed loop, with the same streams, warm-up, frozen threshold and audit coins:
-- the audited ACI update of Section 8 with $f \equiv 0$, $\gamma = 0.01$ and $\theta_{lo} = 0$;
-- scores normalized by the empirical CDF of the warm-up gray-zone scores, fixed afterwards;
-- 3 seeds per audit rate, for both S2 and S4.
-
-The verdict rule was preregistered: S4 holds α if every cell's 3-seed mean risk is at most $1.1\alpha$ (2.2%).
+**The algorithm Theorem 1 covers (S4).** S2 is not the algorithm analysed in Section 8, so we also ran that algorithm (S4) in the same closed loop, with the same streams, warm-up, frozen threshold and audit coins: the audited ACI update of Section 8 with $f \equiv 0$, $\gamma = 0.01$ and $\theta_{lo} = 0$, on scores normalized by the empirical CDF of the warm-up gray-zone scores, fixed afterwards, with 3 seeds per audit rate for both S2 and S4. The verdict rule was preregistered: S4 holds α if every cell's 3-seed mean risk is at most $1.1\alpha$ (2.2%).
 
 | Stream, arm | Audit 1% | Audit 2% | Audit 5% |
 |---|---|---|---|
@@ -256,18 +209,17 @@ The verdict rule was preregistered: S4 holds α if every cell's 3-seed mean risk
 | SearchQueries S6 | 0.96 / 2.9 (2.6–3.2) | 1.05 / 3.3 (2.6–4.0) | 1.49 / 4.5 (4.0–4.9) |
 | LmArena S6 | 0.12 / 2.0 | 0.26 / 5.5 (2.0–7.2) | 0.89 / 21.0 (10.1–28.4) |
 
-*Cells: gate risk % (S4: range over seeds) / share of gray-zone requests approved % (S6: range over seeds). 3-seed means. α = 2%. S2 differs slightly from the table above, which shows seed 0 and the hit rate over all requests. Per-seed results, with audit counts, are in Appendix B.*
+*Cells: gate risk % (S4: range over seeds) / share of gray-zone requests approved % (S6: range over seeds). 3-seed means. α = 2%. S2 differs slightly from the table above, which shows seed 0. Per-seed results, with audit counts, are in Appendix B.*
 
-- **S4 does not hold α at low audit rates.** On LmArena at 1% and 2% audits its mean risk exceeds 2.2%, and one run reaches 6.86% (3.4α).
-- **Theorem 1 itself is never violated.** None of the 45 S4 runs (27 above and 18 with $\gamma \in \{0.003, 0.03\}$) exceeds its bound. But over 15,000–89,000 post-warm-up gray-zone requests per run the bound is 3.0–9.7%, or 1.5–4.9α, so it permits these overshoots.
-- **S2 is conservative.** On SearchQueries and LmArena it spends only 20–80% of α. S4 approves 1.2–4.4× as many gray-zone requests in 8 of 9 cells.
+- **S4 does not hold α at low audit rates.** On LmArena at 1% and 2% audits its mean risk exceeds 2.2%, and one run reaches 6.86% (3.4α). Theorem 1 itself is never violated in 45 S4 runs (27 above and 18 with $\gamma \in \{0.003, 0.03\}$), but over 15,000–89,000 post-warm-up gray-zone requests per run its bound is 3.0–9.7% (1.5–4.9α), so it permits these overshoots.
+- **S2 is conservative.** On SearchQueries and LmArena it spends only 20–80% of α, at 1–2% audits mostly because of the fallback (§6.1). S4 approves 1.2–4.4× as many gray-zone requests in 8 of 9 cells.
 
 **A budget-gated rule with a prefix-wise guarantee (S6).** We also ran AstralCache's admission rule (Wang et al., 2026, Eqs. 8–9) in the same loop, with the same verifier and frozen threshold as its proposal and its own constants ($\alpha_{ctl} = 0.05$, audit rate $\varepsilon = p$). A proposal is admitted only if a running upper confidence bound on served errors, built from audited errors, still fits within $\delta t$, where $\delta = \alpha$ and $t$ counts post-warm-up gray-zone requests. The rule and the verdict (valid if every 3-seed mean is at most 2.2%; worse than S2 if its approval share is at most 0.9× S2's in 6 of 9 cells) were preregistered.
-- **S6 holds α everywhere**: the largest cell mean is 1.49% and the largest single run 1.62%. Its theorem event ($F_t > B_t$ for some $t$) occurred in none of 45 runs.
-- **It is more conservative than S2**: 7 of 9 cells approve at most 0.9× as many gray-zone requests (ratio 0.23–1.21; 0.06–0.85 of S4).
+- **S6 holds α everywhere** (largest cell mean 1.49%, largest run 1.62%), and its theorem event ($F_t > B_t$ for some $t$) occurred in none of 45 runs. **It is more conservative than S2**: 7 of 9 cells approve at most 0.9× as many gray-zone requests (ratio 0.23–1.21; 0.06–0.85 of S4).
 - The reason is arithmetic. The certificate starts at $\log(1/\alpha_{ctl})/a$ errors, where ${a = -\tfrac12\log(1-\varepsilon) \approx p/2}$, that is about $2\log(20)/p$ (596 at 1%, 297 at 2%). This is of the order of $\delta T$ on the short streams (311 on Quora, about 360 on LmArena). Until audited errors make the certificate bind, the gate caps reuse at $\delta t$, that is 2% of gray-zone requests. Only the long SearchQueries stream and 5% audits escape the cap, and whether LmArena escapes at 2–5% depends on the seed.
 - Counting $t$ over all requests, as AstralCache does, loosens the budget (LmArena at 5% audits: 37.7% approved) but no longer bounds gray-zone risk (2.26–2.62% on Quora and SearchQueries). Removing the verifier and gating every proposal on the budget alone approves no more and errs more.
-- The three arms show the same limit from three sides. Labels in the approved region come only from audits, so at $p \le 2\%$ a method must either act conservatively (S2, S6) or accept large deviations (S4). Only S6 is both covered by a guarantee and safe in our runs; we keep S2 as the recommendation because it reuses more at the same audit rate.
+
+The three arms show the same limit from three sides. Labels in the approved region come only from audits, so at $p \le 2\%$ a method must either act conservatively (S2, S6) or accept large deviations (S4). Only S6 is both covered by a guarantee and safe in our runs; we keep S2 as the recommendation because it reuses more at the same audit rate.
 
 ### 6.3 Verifier Training
 
@@ -280,7 +232,7 @@ The same selection might bias the verifier itself if it is fine-tuned online on 
 | AmazonHelp | +0.077 | +0.072 | 0.94 |
 | comcastcares | +0.045 | +0.043 | 0.96 |
 
-The verifier only needs a roughly correct ranking. Hiding high-score labels barely moves the attainable frontier, and the number of labels matters an order of magnitude more than how they are selected (LmArena: all labels, seed 0, +0.18 vs T0-sub +0.14). SearchQueries was not completed; it cannot change the verdict.
+The verifier only needs a roughly correct ranking. Hiding high-score labels barely moves the attainable frontier, and the number of labels matters an order of magnitude more than how they are selected (LmArena: all labels, seed 0, +0.18 vs T0-sub +0.14). SearchQueries was not completed; it cannot change the verdict. Quora passes at the boundary ($\rho = 0.9004$; the 95% interval for $G(\mathrm{T0\text{-}sub}) - G(\mathrm{T1})$ is $[-0.0001, +0.0046]$), so the conclusion rests mainly on the other three streams.
 
 **Conclusion.** The cache's feedback structure is harmful at the threshold and harmless at the model. Free labels can train the verifier; only audited labels should set its threshold.
 
@@ -293,15 +245,9 @@ A gray-zone guarantee says nothing about direct hits ($s \ge 0.97$), which are s
 | Gray zone under CRC, α = 2%, time order | 0.14–0.19% | 0.20–0.21% |
 | Direct hits, unverified | 0.41% (0.94% with the thinking-mode judge) | 0.36–0.46% |
 
-- Direct hits contribute 2–7× more errors per request than the certified gray zone.
-- Typical cases are short follow-ups ("ok", "any update?") that match an earlier message almost verbatim but need a reply that depends on their own conversation.
-- The direct-hit error alone (0.36–0.94% per request) exceeds the strictest per-request targets, which are therefore unreachable while direct hits bypass the verifier.
+Direct hits contribute 2–7× more errors per request than the certified gray zone. Typical cases are short follow-ups ("ok", "any update?") that match an earlier message almost verbatim but need a reply that depends on their own conversation. The direct-hit error alone (0.36–0.94% per request) exceeds the strictest per-request targets, which are therefore unreachable while direct hits bypass the verifier.
 
-**Four policies, per-request risk.**
-- **Gray only:** the usual setup.
-- **Plug-in:** the gray-zone budget is α minus the direct-hit error estimated on calibration data. No guarantee.
-- **Verify all:** one CRC threshold over every candidate with $s \ge 0.80$.
-- **Split budget:** separate CRC thresholds for direct hits ($f\alpha$) and the gray zone ($(1-f)\alpha$), with $f$ fixed in advance.
+**Four policies, per-request risk.** *Gray only* is the usual setup. *Plug-in* sets the gray-zone budget to α minus the direct-hit error estimated on calibration data, with no guarantee. *Verify all* uses one CRC threshold over every candidate with $s \ge 0.80$. *Split budget* uses separate CRC thresholds for direct hits ($f\alpha$) and the gray zone ($(1-f)\alpha$), with $f$ fixed in advance.
 
 | Policy | Random splits, risk / α | Time order, risk / α | Verifier calls per request |
 |------------|--------------|--------------------|------------|
@@ -312,12 +258,7 @@ A gray-zone guarantee says nothing about direct hits ($s \ge 0.97$), which are s
 
 *Ranges cover 2 streams × 2 label versions × $\alpha \in \{1\%, 0.5\%, 0.25\%\}$. Verifier calls are AmazonHelp / comcastcares.*
 
-- **Verify all** holds the per-request target on random splits in all 12 settings, for about 2.5 extra verifier calls per 100 requests.
-- It rejects 24–63% of former direct hits, and still serves 1.4–2.6% of requests at α = 0.25%, a target the gray-only and plug-in policies cannot meet.
-- In time order it overshoots by up to 1.46×, mostly at α = 0.25%, where the calibration half holds only 9–17 errors. Strict per-request targets need recalibration with audits (§6) and longer calibration windows.
-- The verifier should be fine-tuned on direct-hit pairs as well. One trained on the gray zone alone still yields a valid guarantee, but on comcastcares at α = 0.25% serves 1.36% of requests instead of 2.59%.
-
-These labels are judge labels (§9).
+**Verify all** holds the per-request target on random splits in all 12 settings, for about 2.5 extra verifier calls per 100 requests. It rejects 24–63% of former direct hits and still serves 1.4–2.6% of requests at α = 0.25%, a target the gray-only and plug-in policies cannot meet. In time order it overshoots by up to 1.46×, mostly at α = 0.25%, where the calibration half holds only 9–17 errors; strict per-request targets need recalibration with audits (§6) and longer calibration windows. The verifier should be fine-tuned on direct-hit pairs as well: one trained on the gray zone alone still yields a valid guarantee, but on comcastcares at α = 0.25% serves 1.36% of requests instead of 2.59%. These labels are judge labels (§9).
 
 ## 8. Online Control with Audits
 
@@ -353,15 +294,9 @@ $$\frac{1}{T}\sum_{t\le T} e_t \;\le\; \alpha + \frac{1-\theta_1+\gamma/p_{min}}
 $$\frac{1}{T}\sum_{t\le T} e_t \le \alpha + 2\sqrt{\frac{\alpha(1-p)L}{pT}} + O\Big(\frac{L}{pT} + \frac{1}{\gamma T}\Big).$$
 This bound contains no unobserved quantity, so a deployer can compute it. With $p = 1$ the martingale term vanishes and the deterministic $O(1/T)$ ACI bound is recovered.
 
-**Rate.**
-- The leading term matches the first-order label-efficient bound of Cesa-Bianchi et al. (2005, Thm 10) with $L^* \approx \alpha T$ and $pT$ queries.
-- Their lower-bound construction (Thm 13) with $\mathrm{Bernoulli}(\alpha)$ in place of $\mathrm{Bernoulli}(1/2)$ gives $\Omega(\sqrt{\alpha/(pT)})$.
-- Qiao et al. (2026) prove a fixed-horizon high-probability rate for inverse-propensity online conformal prediction and a matching lower bound.
-- The rate is therefore not new. Our contribution is the risk-constraint form with free reject-side labels and a forced-miss audit, and uniformity in time for a tracking update.
-- Betting-based constructions (Xu et al., 2024; Khosravi & Huo, 2026) give anytime-valid risk control with active or sparse labels. They certify a threshold instead of tracking one, so a bad period cannot be offset by a good one, at the price of acting conservatively until enough evidence accrues. They are the natural alternative to the update analysed here.
-- AstralCache (Wang et al., 2026) takes the certifying route inside a cache. Its guarantee holds at every prefix, which ours does not; the price is reuse withheld while evidence accrues (§3, §6.2).
+**Rate.** The leading term matches the first-order label-efficient bound of Cesa-Bianchi et al. (2005, Thm 10) with $L^* \approx \alpha T$ and $pT$ queries. Their lower-bound construction (Thm 13), with $\mathrm{Bernoulli}(\alpha)$ in place of $\mathrm{Bernoulli}(1/2)$, suggests $\Omega(\sqrt{\alpha/(pT)})$ for regret; we do not prove a lower bound for the risk-constraint problem studied here. Qiao et al. (2026) prove a fixed-horizon high-probability rate for inverse-propensity online conformal prediction and a matching lower bound. The order of the rate is therefore not new. Our contribution is the risk-constraint form with free reject-side labels and a forced-miss audit, and uniformity in time for a tracking update. Betting-based constructions (Xu et al., 2024; Khosravi & Huo, 2026) certify a threshold instead of tracking one, so a bad period cannot be offset by a good one, at the price of acting conservatively until enough evidence accrues. AstralCache (Wang et al., 2026) takes this certifying route inside a cache; its guarantee holds at every prefix, which ours does not (§3, §6.2).
 
-**Why the rate is $1/\sqrt{T}$ and not $1/T$.** With full feedback, ACI's telescoping bounds the realized error at rate $O(1/T)$ on every path. With intermittent, inverse-weighted feedback (the update also used by Zhao et al., 2025, for intermittent conformal prediction), the same telescoping bounds only the weighted estimate (step 1 above); the realized error differs from it by a martingale, so no pathwise or almost-sure $O(1/T)$ bound on the realized error is possible. Appendix C gives an elementary example and shows that typical paths, not only rare ones, leave the $O(1/T)$ envelope. The extra cost comes from the label budget: by the lower bounds above, no choice of step size removes it.
+**Why the rate is $1/\sqrt{T}$ and not $1/T$.** With full feedback, ACI's telescoping bounds the realized error at rate $O(1/T)$ on every path. With inverse-weighted feedback (the update also used by Zhao et al., 2025), the same telescoping bounds only the weighted estimate; the realized error differs from it by a martingale, so no pathwise $O(1/T)$ bound on the realized error is possible, and typical paths, not only rare ones, leave the $O(1/T)$ envelope (Appendix C). The extra cost comes from the label budget, and the related lower bounds above suggest that no choice of step size removes it.
 
 **Reducing V_T.** A control variate and Neyman allocation of audits can shrink V_T (Appendix C). On the real streams almost all of the saving comes from a constant $f$ equal to the recent error rate among approvals. Use that, or $f \equiv 0$ under drift, and always set p_min.
 
@@ -373,52 +308,31 @@ Every guarantee above is relative to the label source: benchmark equivalence cla
 
 $$e \le \frac{\hat e}{1-\beta_S},$$
 
-with equality when the proxy never wrongly rejects inside $S$.
-- The bound does not assume that noise is independent of similarity.
-- Without knowledge of β_S, a proxy guarantee places no constraint on $e$.
-- β_S depends on the threshold and may grow as the threshold tightens, because the remaining served errors are the ones that fool both verifier and proxy.
-- Estimating β_S needs true errors inside $S$, roughly $\alpha$ of it: about 3,000 audited items for 30 errors at α = 1%. Those same audits already bound $e$ directly.
+with equality when the proxy never wrongly rejects inside $S$. The bound does not assume that noise is independent of similarity, but without knowledge of β_S a proxy guarantee places no constraint on $e$. β_S depends on the threshold and may grow as it tightens, because the remaining served errors are the ones that fool both verifier and proxy. Estimating β_S needs true errors inside $S$, roughly $\alpha$ of it: about 3,000 audited items for 30 errors at α = 1%. Those same audits already bound $e$ directly.
 
-**Evidence on the label sources.**
-- On the benchmarks, 81–88% of direct hits labelled wrong are servable (core paper). Gray-zone labels are mostly reliable on LmArena, but about 40% of gray-zone requests labelled wrong on SearchQueries are servable, which makes SearchQueries thresholds conservative.
-- On LmArena, a language model (not human annotators) reread the full text of the 77 items where benchmark and judge disagree and judged the benchmark wrong in 36% and the judge wrong in 48% (Xin, 2026a).
-- AstralCache's Arena and Search results (Wang et al., 2026) use the same vCache equivalence annotations, so its guarantee is relative to the same labels. The transfer bound above applies to it unchanged.
-- On the support streams the judge's YES agrees with a human 82% of the time, and the judge is stricter than the human.
+**Evidence on the label sources.** On the benchmarks, 81–88% of direct hits labelled wrong are servable (core paper). Gray-zone labels are mostly reliable on LmArena, but about 40% of gray-zone requests labelled wrong on SearchQueries are servable, which makes SearchQueries thresholds conservative. On LmArena, a language model (not human annotators) reread the full text of the 77 items where benchmark and judge disagree and judged the benchmark wrong in 36% and the judge wrong in 48% (Xin, 2026a). AstralCache's Arena and Search results (Wang et al., 2026) use the same vCache equivalence annotations, so its guarantee is relative to the same labels, and the transfer bound above applies to it unchanged. On the support streams the judge's YES agrees with a human 82% of the time, and the judge is stricter than the human.
 
 ## 10. Deployment Recipe
 
 1. Calibrate the gray-zone threshold with CRC, or with Learn-then-Test when a per-calibration guarantee is needed.
 2. Verify every hit, including direct hits, if the target is per request.
-3. Recalibrate periodically on reject-side labels **plus** a random audit of 2–5% of approvals, with inverse-probability weights. Never recalibrate on reject-side labels alone.
+3. Recalibrate periodically on reject-side labels **plus** a random audit of approvals, with inverse-probability weights. Use an audit rate of about 5%. At 1–2%, weighted CRC with a fixed window mostly falls back to rejecting the gray zone, and lengthening the window to avoid this recovers reuse but overshot α on one stream (§6.1). Never recalibrate on reject-side labels alone.
 4. Fine-tuning the verifier on reject-side labels is safe.
 5. Write on miss only if the stream's direct-hit rate is low; with high redundancy, expect self-selection harm that recalibration only partly removes.
 6. Report the guarantee as relative to its label source, and audit the label source on served items.
 
-**Economics.** Verification pays only when a served error costs more than a miss. Re-analysing the core paper's operating points, verification beats the best static threshold once the cost ratio of an error to a miss exceeds roughly 1.3–3.6 with a fine-tuned verifier and 3.2–12.6 with an untuned one, depending on the stream. After removing benchmark label noise from direct hits, a middle range of cost ratios appears on some streams where the static threshold wins.
+**Economics.** Verification pays only when a served error costs more than a miss. Re-analysing the core paper's operating points, it beats the best static threshold once the cost ratio of an error to a miss exceeds roughly 1.3–3.6 with a fine-tuned verifier and 3.2–12.6 with an untuned one, depending on the stream.
 
 ## 11. Limitations
 
-- **Labels.** Labels are benchmark equivalence classes or LLM judges, not human judgments, except for small audits.
-- **Simulation.** The closed-loop experiments (§5, §6) are trace-driven simulations at α = 2%, with fixed warm-up, cadence and window sizes.
-- **Verifiers.** One verifier family is used.
-- **Timestamps.** The benchmark streams have no real timestamps. The support streams have short test windows (2–4 weeks).
-- **Theorem 1.**
-  - It controls a long-run average, so a bad period can be offset by a good one, and it says nothing about hit rate.
-  - It assumes labels arrive immediately.
-  - With a general control variate $V_T$ is not observable; with $f \equiv 0$ and constant $p$ the Corollary removes it, but at our scale that bound is no tighter than the one reported in §8.
-  - Its proof has been checked by simulation and by a human reviewer, but not yet peer-reviewed.
-- **Theory–practice gap.** The recommended method (S2) has no guarantee and leaves 20–80% of the risk budget unused on two streams; the method Theorem 1 covers (S4) overshoots α at $p \le 2\%$; the method with a prefix-wise guarantee (S6) is safe but reuses less (§6.2). A method that is valid and less conservative at low audit rates is open.
+- **Setup.** Labels are benchmark equivalence classes or LLM judges, not human judgments, except for small audits. The closed-loop experiments (§5, §6) are trace-driven simulations at α = 2%, with fixed warm-up, cadence and window sizes, and one verifier family. The benchmark streams have no real timestamps; the support streams have short test windows (2–4 weeks).
+- **Theorem 1** controls a long-run average, so a bad period can be offset by a good one, and it says nothing about hit rate. It assumes labels arrive immediately. With a general control variate $V_T$ is not observable; with $f \equiv 0$ and constant $p$ the Corollary removes it, but at our scale that bound is no tighter than the one reported in §8. The proof has been checked by simulation and by a human reviewer, but not yet peer-reviewed.
+- **Theory–practice gap.** The recommended method (S2) has no guarantee, leaves 20–80% of the risk budget unused on two streams, and at 1–2% audits holds α mainly through its fallback to rejection; lengthening its window recovers reuse but overshoots α on Quora (§6.1). The method Theorem 1 covers (S4) overshoots α at $p \le 2\%$, and the method with a prefix-wise guarantee (S6) is safe but reuses less (§6.2). A method that is valid and less conservative at low audit rates is open.
 - **Certifying alternatives.** We do not run anytime-valid betting methods (Xu et al., 2024; Khosravi & Huo, 2026) in our closed loop. AstralCache's budget-gated admission (S6) was run with our verifier as its proposal, not with its own candidate selection and learned admission.
 
 ## 12. Conclusion
 
-Finite-sample risk control for semantic caching is cheap when its assumptions hold, and each way deployment breaks them can be measured.
-
-- Drift mattered less than expected on real support traffic. The worst benchmark case was an annotation artifact.
-- Self-selection is real and scales with redundancy.
-- One-sided feedback is the sharpest hazard: the free labels make a recalibrated cache look better as it gets worse. A small random audit removes the hazard, and the same free labels are safe for training.
-- Guarantees on the gray zone leave the largest error source, unverified direct hits, uncovered.
-- Online guarantees under audits exist at a rate matching known lower bounds but are not yet tight enough to quote; a prefix-wise certifying rule is safe in the same loop but reuses less.
+Finite-sample risk control for semantic caching is cheap when its assumptions hold, and each way deployment breaks them can be measured. Drift mattered less than expected on real support traffic, and the worst benchmark case was an annotation artifact. Self-selection is real and scales with redundancy. One-sided feedback is the sharpest hazard: the free labels make a recalibrated cache look better as it gets worse. A random audit removes the hazard, at a 5% rate with a modest loss of reuse and at 1–2% mainly by falling back to rejection; the same free labels are safe for training. Guarantees on the gray zone leave the largest error source, unverified direct hits, uncovered. Online guarantees under audits exist, at the order of related lower bounds, but are not yet tight enough to quote; a prefix-wise certifying rule is safe in the same loop but reuses less.
 
 ## Competing Interests
 

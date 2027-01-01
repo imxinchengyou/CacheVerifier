@@ -76,9 +76,12 @@ assert 'NARROWTABLE' not in tex_body
 tex_body = re.sub(r'\\section\{(Competing Interests|References)\}(\\label\{[^}]*\})?', r'\\section*{\1}', tex_body)
 tex_body = re.sub(r'\\section\{Appendix A\. ([^}]*)\}', lambda m: '\\clearpage\n\\appendix\n\\section{' + m.group(1) + '}', tex_body)
 tex_body = re.sub(r'\\section\{Appendix [B-Z]\. ([^}]*)\}', lambda m: '\\section{' + m.group(1) + '}', tex_body)
+tex_body = re.sub(r'\\section\{\\texorpdfstring\{Appendix [B-Z]\. ', r'\\section{\\texorpdfstring{', tex_body)
+tex_body = re.sub(r'\}\{Appendix [B-Z]\. ', '}{', tex_body)
 
 pre = open(pre_src, encoding='utf-8').read()
 pre = pre[:pre.index('\\newcommand{\\taulow}')]
+pre = pre.replace('\\documentclass[11pt]{article}', '\\documentclass[10pt]{article}').replace('\\usepackage[margin=1.15in]{geometry}', '\\usepackage[margin=1in]{geometry}')
 pre = pre.replace('\\usepackage{hyperref}', '\\usepackage{longtable}\n\\usepackage{fvextra}\n\\usepackage{calc}\n'
                   '\\usepackage{newunicodechar}\n\\usepackage{needspace}\n\\usepackage{hyperref}')
 pre = pre.replace('pdftitle={Synchronous Online Verification Gating in Semantic Caches}', 'pdftitle={' + title + '}')
@@ -102,7 +105,7 @@ uni = '\n' + '\n'.join('\\newunicodechar{%s}{%s}' % kv for kv in U.items()) + r'
 \usepackage{etoolbox}
 \AtBeginEnvironment{longtable}{\small}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.55\baselineskip plus 2pt minus 1pt}
+\setlength{\parskip}{0.4\baselineskip plus 2pt minus 1pt}
 \raggedbottom
 '''
 head = (r'''\title{\textbf{''' + title + r'''}}
@@ -155,6 +158,7 @@ def unbreak_tables(t):
 
 
 t = unbreak_tables(t)
+t = re.sub(r'\{\\def\\LTcaptype\{none\} % do not increment counter\n(\\begin\{center\}\\small\n\\begin\{tabular\}.*?\\end\{tabular\}\n\\end\{center\})\s*\n\}', r'\1', t, flags=re.S)  # tabulars need no LTcaptype group; dropping it lets the note stay with its table
 
 # Keep a run-in heading that introduces a table, the table, and its italic note on the same page.
 _TAB = re.compile(r'(\\textbf\{[^{}\n]*\}\s*\n\n)?((?:\{\\def\\LTcaptype\{none\}[^\n]*\n)?)(\\begin\{center\}\\small\n\\begin\{tabular\}.*?\\end\{tabular\}\n\\end\{center\})(\s*\n\n\\emph\{[^\n]*\}[^\n]*\n)?', re.S)
