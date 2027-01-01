@@ -29,9 +29,10 @@
 | 论文 | 研究问题 | arXiv / DOI | 阅读 |
 |---|---|---|---|
 | 核心论文:Synchronous Verified Semantic Caching | 真实验证器有没有用、什么时候有用? | [arXiv:2611.40702](https://arxiv.org/abs/2611.40702) · [10.5281/zenodo.22660440](https://doi.org/10.5281/zenodo.22660440) | [中文](PAPER_CORE_STANDALONE.md) · [EN](PAPER_CORE_STANDALONE_EN.md) |
+| C+D 合并版:Where Semantic Cache Verifiers Break | 验证器在哪里失效:最小对、不确定性、漂移? | [arXiv:2612.49380](https://arxiv.org/abs/2612.49380) | [EN](arxiv/paper_cd/PAPER_CD_ARXIV_EN.md) · [PDF](arxiv/paper_cd/paper_cd.pdf) |
 | B:有限样本风险控制 | 错误率能不能被认证,代价是什么? | [10.5281/zenodo.22663724](https://doi.org/10.5281/zenodo.22663724) | [中文](PAPER_B_FORMAL_RISK_CONTROL.md) · [EN](PAPER_B_FORMAL_RISK_CONTROL_EN.md) |
-| C:对抗鲁棒性 | 什么能骗过它,训练能补上多少? | [10.5281/zenodo.22661311](https://doi.org/10.5281/zenodo.22661311) | [中文](PAPER_C_ADVERSARIAL_ROBUSTNESS.md) · [EN](PAPER_C_ADVERSARIAL_ROBUSTNESS_EN.md) |
-| D:整合与非平稳性 | 哪些信号在线上有用,如何适应漂移? | [10.5281/zenodo.22665784](https://doi.org/10.5281/zenodo.22665784) | [中文](PAPER_D_INTEGRATION_NONSTATIONARY.md) · [EN](PAPER_D_INTEGRATION_NONSTATIONARY_EN.md) |
+| C:对抗鲁棒性 | 什么能骗过它,训练能补上多少? | [10.5281/zenodo.22661311](https://doi.org/10.5281/zenodo.22661311) · 精简版见 [arXiv:2612.49380](https://arxiv.org/abs/2612.49380) | [中文](PAPER_C_ADVERSARIAL_ROBUSTNESS.md) · [EN](PAPER_C_ADVERSARIAL_ROBUSTNESS_EN.md) |
+| D:整合与非平稳性 | 哪些信号在线上有用,如何适应漂移? | [10.5281/zenodo.22665784](https://doi.org/10.5281/zenodo.22665784) · 精简版见 [arXiv:2612.49380](https://arxiv.org/abs/2612.49380) | [中文](PAPER_D_INTEGRATION_NONSTATIONARY.md) · [EN](PAPER_D_INTEGRATION_NONSTATIONARY_EN.md) |
 | 完整技术报告 | 全部实验合在一份文档里 | [10.5281/zenodo.21703364](https://doi.org/10.5281/zenodo.21703364) | [中文](PAPER.md) · [EN](PAPER_EN.md) · [LaTeX](PAPER_EN.tex) |
 
 **复现:** `pip install -r requirements.txt && pytest tests/ -q`,然后按各数据集的配置运行,见[复现步骤](#复现步骤)。
@@ -119,7 +120,21 @@ Oracle 理论上限(机制本身的上界,两个基准数据集均适用):相同
 
 | 文件 | 是什么 |
 |---|---|
-| `PAPER.md` · `PAPER_EN.md` · `PAPER_EN.tex` | 完整技术报告:全部实验,所有勘误在文首 |
+| `PAPER.md` · `PAPER_EN.md` · `PAPER_EN.tex` | 论文 C 和 D 合并精简后发表在 arXiv:*Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift*。
+
+```bibtex
+@misc{xin2026break,
+  author        = {Xin, Chengyou and Abouelseoud, Maryam Aly Mohamed Aly},
+  title         = {Where Semantic Cache Verifiers Break: Minimal Pairs, Uncertainty, and Calibration Drift},
+  year          = {2026},
+  eprint        = {2612.49380},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.49380}
+}
+```
+
+完整技术报告:全部实验,所有勘误在文首 |
 | `PAPER_CORE_STANDALONE.md` · `PAPER_CORE_STANDALONE_EN.md` | 核心论文 *Synchronous Verified Semantic Caching: An Empirical Study*(最短的入口) |
 | `PAPER_B_FORMAL_RISK_CONTROL*.md` | 论文 B,有限样本风险控制 |
 | `PAPER_C_ADVERSARIAL_ROBUSTNESS*.md` | 论文 C,对抗鲁棒性 |
